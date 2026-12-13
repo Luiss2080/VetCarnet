@@ -12,6 +12,16 @@
 
 ---
 
+## 💡 Propuesta
+
+La veterinaria envía recordatorios y el dueño reserva la vacuna desde el carnet.
+
+**Para:** Veterinarias · **Estado:** propuesta, aún sin construir
+
+📋 [Especificación](docs/SPEC.md) · 🗺️ [Plan de trabajo](docs/PLAN.md)
+
+> La especificación y el plan amplían las características y el roadmap de abajo. Las funciones compartidas entre varios dispositivos necesitarán un servidor.
+
 ## 🚀 Características
 
 - Dueños y mascotas con especie, raza y fecha de nacimiento.
