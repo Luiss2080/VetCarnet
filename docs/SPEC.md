@@ -1,288 +1,208 @@
-# Especificación del MVP — VetCarnet
+# Especificación — VetCarnet
 
 > Documento vivo. Si una decisión cambia, se actualiza acá primero y después en el código.
 
 ## 1. Resumen
 
-**Propuesta de valor:** Que cada mascota tenga su carnet de vacunas al día y que nadie olvide la próxima dosis.
+**Propuesta de valor:** La veterinaria envía recordatorios y el dueño reserva la vacuna desde el carnet.
 
-**Problema:** Las vacunas y consultas se anotan en carnets de papel que se pierden; la veterinaria no sabe a quién avisar y los dueños olvidan las fechas.
+**Cliente objetivo:** Veterinarias. **Usuario principal:** veterinario.
 
-**Cómo se resuelve hoy:** Carnets de papel, fichas en cuaderno y llamadas.
+**Problema (por validar con entrevistas):** hoy se resuelve con cuaderno, planillas o mensajes sueltos, y cuesta:
+- Ver las vacunas de cada mascota.
+- Saber cuándo toca.
+- Que no se pasen las dosis.
+- Reservar desde el carnet.
+- Planificar la semana.
 
-**Usuario objetivo:** Veterinaria pequeña o veterinario independiente con 50 a 500 pacientes, y dueños que quieren su carnet siempre a mano.
+**Métricas de éxito**
+- Cargar un registro nuevo en menos de 1 minuto.
+- Encontrar un registro existente en menos de 10 segundos.
+- Al menos un cliente del piloto acepta pagar después de dos semanas de uso.
 
-**Métricas de éxito del MVP:**
+## 2. Alcance
 
-- Registrar una vacuna con su próxima dosis en menos de 30 segundos.
-- Ver qué mascotas tienen vacunas por vencer esta semana.
-- Compartir el carnet de una mascota en PDF.
+### Ya programado
+- Lista principal: ver registros y abrir uno.
+- Alta: cargar un registro nuevo con validación.
+- Detalle: ver el registro, sus movimientos y el total.
 
-## 2. Alcance del MVP
+### Incluido en la 1.0
+- Editar y borrar registros.
+- Fichas y carnet.
+- Calendario de dosis.
+- Recordatorios.
+- Solicitud de reserva (requiere servidor).
+- Panel de la clínica (requiere servidor).
+- Respaldo y restauración de la base.
 
-### Incluido
-
-- Dueños y mascotas con especie, raza y fecha de nacimiento.
-- Carnet de vacunas con fecha de aplicación y próxima dosis.
-- Historial de consultas, tratamientos y costos.
-- Recordatorios de próxima vacuna por notificación y WhatsApp.
-- Carnet de la mascota en PDF para compartir.
-
-### Fuera del MVP
-
-- Cuentas de usuario, inicio de sesión y multiusuario.
-- Servidor propio, nube o sincronización entre dispositivos.
-- Pagos en línea o pasarelas de cobro.
-- Publicación en App Store (iOS).
-- Cualquier servicio de pago o con costo recurrente.
+### Fuera de la 1.0
+- Facturación fiscal.
+- Cobros o pagos en línea dentro de la app.
+- Publicación en App Store.
+- Varios negocios en una misma instalación.
 
 ## 3. Reglas de negocio
 
-Reglas que el código **debe** cumplir. Cada una se cubre con pruebas automáticas cuando es lógica pura.
+### Generales
+- **RB-01** Ningún registro se guarda sin sus campos obligatorios.
+- **RB-02** Los montos son números mayores o iguales a cero, en bolivianos.
+- **RB-03** Las fechas se guardan en formato ISO y se muestran en formato local.
+- **RB-04** Toda acción que borra o anula pide confirmación.
+- **RB-05** Los totales y saldos se calculan desde los movimientos; no se escriben a mano.
 
-- **RN-01** Una mascota pertenece a un dueño; un dueño puede tener varias mascotas.
-- **RN-02** Cada vacuna guarda la fecha de aplicación y, opcionalmente, la fecha de la próxima dosis.
-- **RN-03** Una vacuna está «por vencer» a 15 días de la próxima dosis y «vencida» si la fecha ya pasó.
-- **RN-04** La edad de la mascota se calcula desde su fecha de nacimiento (años y meses).
-- **RN-05** El historial de consultas nunca se borra; se puede anular una consulta con motivo.
-- **RN-06** El costo acumulado de una mascota es la suma del costo de sus consultas.
+### De la propuesta
+- **RP-01** Dos mascotas pueden llamarse igual.
+- **RP-02** El veterinario puede cambiar la fecha sugerida.
+- **RP-03** Aplicar la dosis cancela el aviso.
+- **RP-04** Una fecha pasada no se puede pedir.
+- **RP-05** Solo entra personal autorizado.
 
 ## 4. Historias de usuario y criterios de aceptación
 
 Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pasa algo verificable.
 
-### HU-01 — Registrar dueños y mascotas
+### HU-01 — Fichas y carnet
 
-**Como** veterinario **quiero** cargar el dueño con sus mascotas **para** tener la ficha completa.
+**Como** veterinario **quiero** fichas y carnet **para** ver las vacunas de cada mascota.
 
-**Fase:** 2 — Dueños y mascotas
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-**Criterios de aceptación:**
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando abro una mascota, entonces veo su carnet con fechas y lotes.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-01, entonces la app lo impide o lo avisa: «Dos mascotas pueden llamarse igual».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-1. **Dado:** un dueño nuevo. **Cuando:** agrego una mascota con especie y raza. **Entonces:** queda en su ficha con la edad calculada.
-2. **Dado:** una mascota sin fecha de nacimiento. **Cuando:** la guardo. **Entonces:** se guarda y muestra «edad desconocida».
+### HU-02 — Calendario de dosis
 
-Criterios comunes a toda historia:
+**Como** veterinario **quiero** calendario de dosis **para** saber cuándo toca.
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-### HU-02 — Llevar el carnet de vacunas
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando registro una dosis, entonces se calcula la próxima.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-02, entonces la app lo impide o lo avisa: «El veterinario puede cambiar la fecha sugerida».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-**Como** veterinario **quiero** registrar vacunas con fecha y próxima dosis **para** no olvidar ninguna.
+### HU-03 — Recordatorios
 
-**Fase:** 3 — Carnet de vacunas
+**Como** veterinario **quiero** recordatorios **para** que no se pasen las dosis.
 
-**Criterios de aceptación:**
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-1. **Dado:** una mascota. **Cuando:** registro rabia hoy con próxima dosis en 1 año. **Entonces:** queda en el carnet con ambas fechas.
-2. **Dado:** una próxima dosis anterior a la fecha de aplicación. **Cuando:** intento guardar. **Entonces:** la app lo rechaza.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando se acerca una dosis, entonces recibo el aviso y escribo al dueño.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-03, entonces la app lo impide o lo avisa: «Aplicar la dosis cancela el aviso».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-Criterios comunes a toda historia:
+### HU-04 — Solicitud de reserva
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+**Como** veterinario **quiero** solicitud de reserva **para** reservar desde el carnet.
 
-### HU-03 — Historial de consultas y costos
+**Fase:** ver [PLANNING.md](PLANNING.md). **Requiere servidor.**
 
-**Como** veterinario **quiero** anotar consultas, tratamientos y costo **para** tener el historial clínico.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando el dueño pide una fecha, entonces la clínica confirma o propone otra.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-04, entonces la app lo impide o lo avisa: «Una fecha pasada no se puede pedir».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-**Fase:** 4 — Consultas e historial
+### HU-05 — Panel de la clínica
 
-**Criterios de aceptación:**
+**Como** veterinario **quiero** panel de la clínica **para** planificar la semana.
 
-1. **Dado:** una consulta nueva. **Cuando:** anoto motivo, diagnóstico, tratamiento y 80 Bs. **Entonces:** se agrega al historial y suma al costo acumulado.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Requiere servidor.**
 
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
-
-### HU-04 — Recordatorios de próxima vacuna
-
-**Como** veterinario **quiero** recibir avisos y mandar recordatorio al dueño **para** que vuelvan a tiempo.
-
-**Fase:** 5 — Recordatorios y PDF
-
-**Criterios de aceptación:**
-
-1. **Dado:** una vacuna que vence en 7 días. **Cuando:** abro Pendientes. **Entonces:** aparece con el botón «Avisar al dueño».
-2. **Dado:** toco «Avisar al dueño». **Cuando:** el dueño tiene teléfono. **Entonces:** se abre WhatsApp con el mensaje prellenado.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
-
-### HU-05 — Carnet en PDF
-
-**Como** veterinario **quiero** generar el carnet de la mascota en PDF **para** entregarlo al dueño.
-
-**Fase:** 5 — Recordatorios y PDF
-
-**Criterios de aceptación:**
-
-1. **Dado:** una mascota con vacunas. **Cuando:** toco «Carnet PDF». **Entonces:** se genera un PDF con datos de la mascota, dueño y vacunas con fechas.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando abro el panel, entonces veo reservas y dosis pendientes.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-05, entonces la app lo impide o lo avisa: «Solo entra personal autorizado».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ## 5. Pantallas y navegación
+- `app/index.tsx` — Lista principal.
+- `app/nuevo.tsx` — Alta.
+- `app/detalle/[id].tsx` — Detalle.
+- HU-01: Ficha y carnet compartible.
+- HU-02: Próximas dosis y editor de esquema.
+- HU-03: Recordatorios del día.
+- HU-04: Carnet web y bandeja.
+- HU-05: Panel semanal.
 
-| Pantalla | Qué muestra | Acciones principales |
-|---|---|---|
-| Inicio | Vacunas por vencer y vencidas, buscador de mascotas | Buscar, ver pendientes |
-| Dueños y mascotas | Lista con búsqueda por nombre o teléfono | Crear dueño o mascota |
-| Ficha de mascota | Datos, edad, pestañas Vacunas y Consultas | Agregar vacuna o consulta, PDF |
-| Formulario de vacuna | Vacuna, fecha de aplicación, próxima dosis | Guardar |
-| Formulario de consulta | Fecha, motivo, diagnóstico, tratamiento, costo | Guardar |
-| Pendientes | Lista de próximas dosis con urgencia | Avisar por WhatsApp |
-
-**Navegación:** la pantalla de inicio es el punto de partida; desde ahí se llega a cada sección con un toque y se vuelve con el botón atrás. Las acciones frecuentes (nuevo registro) están siempre a la vista. La navegación se implementa con Expo Router (rutas por archivo en `app/`).
+Detalle en [PANTALLAS.md](PANTALLAS.md).
 
 ## 6. Modelo de datos
-
-Base SQLite local versionada con `PRAGMA user_version`. Las fechas se guardan como texto ISO 8601 y los montos como números reales (en bolivianos).
-
-### `duenos`
-
-Dueños con su teléfono.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `nombre` | TEXT | Obligatorio |
-| `telefono` | TEXT | Opcional |
-
-### `mascotas`
-
-Pacientes con especie, raza y fecha de nacimiento.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `dueno_id` | INTEGER | Obligatorio; Referencia a duenos (se borra en cascada) |
-| `nombre` | TEXT | Obligatorio |
-| `especie` | TEXT | Obligatorio |
-| `raza` | TEXT | Opcional |
-| `nacimiento` | TEXT | Opcional |
-
-### `vacunas`
-
-Carnet de vacunas con próxima dosis.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `mascota_id` | INTEGER | Obligatorio; Referencia a mascotas (se borra en cascada) |
-| `nombre` | TEXT | Obligatorio |
-| `fecha` | TEXT | Obligatorio |
-| `proxima` | TEXT | Opcional |
-
-### `consultas`
-
-Historial de consultas, tratamientos y costos.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `mascota_id` | INTEGER | Obligatorio; Referencia a mascotas (se borra en cascada) |
-| `fecha` | TEXT | Obligatorio |
-| `motivo` | TEXT | Obligatorio |
-| `tratamiento` | TEXT | Opcional |
-| `costo` | REAL | Obligatorio; Por defecto 0 |
-
-Detalle de la política de migraciones: nunca editar una migración publicada; agregar una nueva al final de la lista en `src/db/schema.ts`.
+Tablas actuales: `duenos`, `mascotas`, `vacunas`, `consultas`. Cambios previstos y SQL en [DATOS.md](DATOS.md).
 
 ## 7. Casos borde a contemplar
-
-- Dueño con teléfono repetido en dos fichas: avisar y ofrecer unirlas.
-- Mascota fallecida: marcar como inactiva y quitar sus recordatorios.
-- Vacuna aplicada en otra veterinaria: permitir marcar origen «externa».
-- Cachorro sin fecha exacta: permitir fecha aproximada.
+- Base vacía en el primer uso.
+- Nombres repetidos, textos muy largos y caracteres especiales.
+- Permiso de cámara, ubicación o avisos denegado.
+- La app se cierra en medio de un guardado.
+- Cambio de fecha o zona horaria del teléfono.
+- Dos mascotas pueden llamarse igual.
+- El veterinario puede cambiar la fecha sugerida.
+- Aplicar la dosis cancela el aviso.
+- Una fecha pasada no se puede pedir.
+- Solo entra personal autorizado.
 
 ## 8. Requisitos no funcionales
+- Uso sin conexión en todo lo que no dependa de un servidor.
+- Textos en español.
+- Listas fluidas con 1.000 registros.
+- Botones táctiles de al menos 44 puntos y buen contraste.
+- Datos personales mínimos y borrables.
 
-- **Offline total:** ninguna función del MVP requiere internet.
-- **Rendimiento:** la app abre en menos de 2 segundos; las listas responden de inmediato con cientos de registros (consultas con índices y listas virtualizadas).
-- **Privacidad:** los datos nunca salen del teléfono, salvo lo que el usuario comparte a propósito.
-- **Idioma y formato:** español de Bolivia, montos en bolivianos (Bs) con dos decimales, fechas día/mes/año.
-- **Usabilidad:** botones grandes, formularios cortos y flujos de pocos toques; pensado para usarse de pie y con una mano.
-- **Accesibilidad básica:** contraste suficiente, etiquetas de accesibilidad en botones y tamaño de texto que respeta el ajuste del sistema.
-- **Calidad:** `npm run lint`, `npx tsc --noEmit` y `npm test` pasan en cada commit (CI en GitHub Actions).
-- **Compatibilidad:** Android 8 o superior (probado con Expo Go y con el APK).
-
-### Capacidades de Expo que usa
-
-| Paquete | Para qué | Permiso |
-|---|---|---|
-| `expo-notifications` | Recordatorios locales (programados en el teléfono, sin servidor) | Notificaciones |
-| `expo-print` | Generar PDF desde HTML | — |
-| `expo-sharing` | Compartir PDF, CSV o respaldos con otras apps | — |
+### Capacidades que usa
+| Módulo | Para qué |
+|---|---|
+| expo-sqlite | Datos locales |
+| expo-sharing | Compartir archivos |
+| expo-notifications | Avisos locales |
+| react-native-svg | Captura de firma |
 
 ## 9. Riesgos y mitigaciones
-
 | Riesgo | Mitigación |
 |---|---|
-| Datos clínicos mal cargados | Campos obligatorios mínimos y edición con historial. |
-| Mensajes a un teléfono equivocado | Mostrar el número antes de abrir WhatsApp. |
-| Cambios de esquema que rompan datos | Migraciones con `PRAGMA user_version`; nunca editar una migración publicada |
-| El alcance crece | Todo lo que no esté en la sección 2 va a «Después del MVP» en el [ROADMAP](ROADMAP.md) |
+| El problema no es lo bastante importante | Entrevistar antes de construir |
+| Cargar datos a mano cansa | Medir el tiempo de carga en el piloto |
+| Se pierde o daña el teléfono | Respaldo y restauración |
+| Permiso denegado | Alternativa manual en cada función |
+| Costo y caídas del servidor | La app sigue registrando sin conexión y reintenta |
 
-## 10. Criterios para lanzar el MVP (v1.0.0)
-
-- [ ] Todas las historias de la sección 4 cumplen sus criterios de aceptación.
-- [ ] Todas las reglas de negocio de la sección 3 tienen pruebas o verificación manual.
-- [ ] Probado en un teléfono Android real, en modo avión.
-- [ ] APK generado con `npm run build:apk` e instalado en un teléfono limpio.
-- [ ] README con capturas de pantalla y CHANGELOG actualizado.
-- [ ] Release v1.0.0 publicado con el APK adjunto.
+## 10. Criterios para lanzar la 1.0.0
+- [ ] Todas las historias aceptadas.
+- [ ] `npx tsc --noEmit` y `npm test` sin errores.
+- [ ] APK probado en un teléfono limpio y en modo avión.
+- [ ] Respaldo y restauración probados.
+- [ ] Piloto de dos semanas sin errores que impidan trabajar.
 
 ## 11. Glosario
-
-| Término | Significado en VetCarnet |
-|---|---|
-| `duenos` | Dueños con su teléfono. |
-| `mascotas` | Pacientes con especie, raza y fecha de nacimiento. |
-| `vacunas` | Carnet de vacunas con próxima dosis. |
-| `consultas` | Historial de consultas, tratamientos y costos. |
-| `mascotas.especie` | Valores: perro, gato, otro |
+- **duenos**: tabla con nombre, telefono.
+- **mascotas**: tabla con dueno id, nombre, especie, raza, nacimiento.
+- **vacunas**: tabla con mascota id, nombre, fecha, proxima.
+- **consultas**: tabla con mascota id, fecha, motivo, tratamiento, costo.
 
 ## 12. Mensajes estándar
-
 | Situación | Mensaje |
 |---|---|
-| Campo obligatorio vacío | Completá este campo |
-| Número inválido | Ingresá un número válido |
-| Monto cero o negativo | El monto debe ser mayor a 0 |
-| Fecha inválida | Fecha no válida |
-| Guardado correcto | Guardado |
-| Error al guardar | No se pudo guardar. Intentá de nuevo |
-| Confirmar borrado | ¿Borrar «{nombre}»? No se puede deshacer |
-| Lista vacía | Todavía no hay nada acá. Tocá «+» para empezar |
+| Guardado | Guardado correctamente. |
+| Error al guardar | No se pudo guardar. Intentá de nuevo. |
+| Campo vacío | Completá este campo. |
+| Lista vacía | Todavía no hay registros. |
+| Confirmar borrado | ¿Seguro que querés borrarlo? Esta acción no se puede deshacer. |
+| RP-01 | Dos mascotas pueden llamarse igual. |
+| RP-02 | El veterinario puede cambiar la fecha sugerida. |
+| RP-03 | Aplicar la dosis cancela el aviso. |
+| RP-04 | Una fecha pasada no se puede pedir. |
+| RP-05 | Solo entra personal autorizado. |
 
 ## 13. Trazabilidad
-
-| Historia | Fase | Casos de prueba |
-|---|---|---|
-| HU-01 Registrar dueños y mascotas | 2 | CP-01-1, CP-01-2 |
-| HU-02 Llevar el carnet de vacunas | 3 | CP-02-1, CP-02-2 |
-| HU-03 Historial de consultas y costos | 4 | CP-03-1 |
-| HU-04 Recordatorios de próxima vacuna | 5 | CP-04-1, CP-04-2 |
-| HU-05 Carnet en PDF | 5 | CP-05-1 |
+| Historia | Regla | Pantalla | Datos |
+|---|---|---|---|
+| HU-01 | RP-01 | Ficha y carnet compartible | duenos(nombre, telefono), mascotas(dueno_id, especie), vacunas(mascota_id, nombre, fecha, lote) |
+| HU-02 | RP-02 | Próximas dosis y editor de esquema | esquemas(especie, vacuna, intervalo_dias) |
+| HU-03 | RP-03 | Recordatorios del día | vacunas(aviso_id) |
+| HU-04 | RP-04 | Carnet web y bandeja | reservas(mascota_id, fecha, estado) |
+| HU-05 | RP-05 | Panel semanal | consulta de reservas y vacunas |
 
 ## 14. Documentos relacionados
-
-- [DATOS.md](DATOS.md) · [PANTALLAS.md](PANTALLAS.md) · [PRUEBAS.md](PRUEBAS.md) · [BACKLOG.md](BACKLOG.md) · [ROADMAP.md](ROADMAP.md) · [PLANNING.md](PLANNING.md)
+[PROPUESTA.md](PROPUESTA.md) · [PLANNING.md](PLANNING.md) · [ROADMAP.md](ROADMAP.md) · [BACKLOG.md](BACKLOG.md) · [DATOS.md](DATOS.md) · [PANTALLAS.md](PANTALLAS.md) · [PRUEBAS.md](PRUEBAS.md) · [ARQUITECTURA.md](ARQUITECTURA.md)
