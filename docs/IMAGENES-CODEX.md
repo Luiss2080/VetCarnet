@@ -244,6 +244,38 @@ Paleta: blancos, cian #06B6D4, cian medio #0891B2, petróleo #164E63 y detalles 
 | `tratamiento-externa.png` | Desparasitación externa | una pipeta antipulgas cian con gota coral y un collar antiparasitario enrollado |
 | `tratamiento-otro.png` | Otro tratamiento | un maletín veterinario blanco con una cruz coral y un estetoscopio asomando |
 
+## 11. Bienvenida guiada (onboarding) y vacíos nuevos
+
+### Bienvenida (3 pasos)
+- **Archivos:** `assets/images/ilustraciones/onboarding-1.png`, `onboarding-2.png`, `onboarding-3.png`
+- **Generación:** 1536×1024 · **Final:** 900×600 · **Fondo:** **transparente**
+- **Uso:** los tres pasos de la bienvenida que se ve la primera vez que se abre la app.
+
+```
+Ilustración para la bienvenida de una app móvil veterinaria, estilo plano moderno con volumen suave (pocos degradados, bordes redondeados, sin texturas), de la misma familia que las ilustraciones de estado vacío: escena centrada, contorno limpio y una sombra elíptica gris clara #DCE3E9 debajo.
+
+Paleta estricta: cian #06B6D4, cian medio #0891B2, cian muy claro #CFFAFE, petróleo #164E63, coral #F97316 solo para detalles, verde #10B981 solo para un detalle positivo, blanco y azul pizarra #0F172A para líneas finas.
+
+Escena: {ESCENA}
+
+Composición horizontal centrada con 10% de margen. Fondo completamente transparente (PNG con alfa). Sin texto, sin letras, sin números, sin rostros humanos realistas, sin marcas.
+```
+
+| Archivo | Paso | `{ESCENA}` |
+|---|---|---|
+| `onboarding-1.png` | El carnet siempre a mano | un perro y un gato contentos junto a una libreta de salud grande abierta con una huella en la tapa y un escudo cian con check |
+| `onboarding-2.png` | La próxima dosis, calculada | un calendario de escritorio con un día marcado en coral, una jeringa redondeada sin aguja visible y una campanita de aviso |
+| `onboarding-3.png` | Turnos y avisos al tutor | un teléfono móvil con burbujas de chat en blanco sin texto, un sobre y un gatito asomado detrás del teléfono |
+
+### Vacíos nuevos
+Mismo prompt y medidas de la sección 8.
+
+| Archivo | Pantalla | `{ESCENA}` |
+|---|---|---|
+| `vacio-notificaciones.png` | Avisos sin novedades | una campana cian grande en reposo con una pequeña huella colgando del badajo y un check verde a un lado |
+| `vacio-favoritos.png` | Sin favoritas | una estrella coral grande con una huella cian en el centro, apoyada sobre un cojín redondo |
+| `vacio-ayuda.png` | Ayuda y reclamos | un salvavidas cian y blanco con una burbuja de chat en blanco sin texto y un signo de interrogación redondeado |
+
 ---
 
 ## Lista de control al recibir las imágenes
