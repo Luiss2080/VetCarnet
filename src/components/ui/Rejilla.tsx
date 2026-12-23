@@ -1,5 +1,5 @@
 import { Children, type ReactNode } from 'react';
-import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { useDisposicion } from '../../ui/responsivo';
 import { espacios } from '../../ui/tokens';
@@ -22,7 +22,7 @@ export function Rejilla({ children, columnas, maximo = 3, separacion = espacios.
   if (n === 1) return <View style={[{ gap: separacion }, style]}>{hijos}</View>;
   // Cada celda lleva medio margen a cada lado y la fila los compensa: columnas iguales sin cálculos de ancho.
   return (
-    <View style={[estilos.fila, { rowGap: separacion, marginHorizontal: -separacion / 2 }, style]}>
+    <View className="flex-row flex-wrap items-stretch" style={[{ rowGap: separacion, marginHorizontal: -separacion / 2 }, style]}>
       {hijos.map((h, i) => (
         <View key={i} style={{ width: `${100 / n}%`, paddingHorizontal: separacion / 2 }}>
           {h}
@@ -37,20 +37,14 @@ export function FilaCampos({ children }: { children: ReactNode }) {
   const { tablet } = useDisposicion();
   if (!tablet) return <View style={{ gap: espacios.l }}>{children}</View>;
   return (
-    <View style={estilos.campos}>
+    <View className="flex-row gap-[16px] items-start">
       {Children.toArray(children)
         .filter(Boolean)
         .map((h, i) => (
-          <View key={i} style={estilos.campo}>
+          <View key={i} className="flex-1 min-w-[0px]">
             {h}
           </View>
         ))}
     </View>
   );
 }
-
-const estilos = StyleSheet.create({
-  fila: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'stretch' },
-  campos: { flexDirection: 'row', gap: espacios.l, alignItems: 'flex-start' },
-  campo: { flex: 1, minWidth: 0 },
-});
