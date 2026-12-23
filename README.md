@@ -24,7 +24,7 @@
 
 La veterinaria envía recordatorios y el dueño reserva la vacuna desde el carnet.
 
-**Para:** Veterinarias · **Estado:** en desarrollo (base programada, sin probar en teléfono)
+**Para:** Veterinarias · **Estado:** app completa sin internet; falta probar en un teléfono real · [Estado](docs/ESTADO.md) · [Cuentas de prueba](docs/CREDENCIALES.md)
 
 ## 🚀 Características
 
