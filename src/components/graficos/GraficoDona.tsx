@@ -19,8 +19,8 @@ export function GraficoDona({ datos, tamano = 150, grosor = 20, centro, subtitul
   return (
     <View style={estilos.fila} accessible accessibilityRole="image" accessibilityLabel={`${descripcion}: ${datos.map((d) => `${d.etiqueta} ${d.valor}`).join(', ')}`}>
       <View style={{ width: tamano, height: tamano }}>
-        <Svg width={tamano} height={tamano}>
-          <G rotation={-90} origin={`${tamano / 2}, ${tamano / 2}`}>
+        <Svg width={tamano} height={tamano} style={{ transform: [{ rotate: '-90deg' }] }}>
+          <G>
             <Circle cx={tamano / 2} cy={tamano / 2} r={r} stroke={colores.fondo} strokeWidth={grosor} fill="none" />
             {datos.map((d) => {
               const largo = (d.valor / total) * c * p;
