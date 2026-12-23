@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { StyleSheet, Switch, Text, View } from 'react-native';
+import { Switch, Text, View } from 'react-native';
 
 import { Aparece, Chips, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { volver } from '../../src/lib/navegacion';
@@ -19,7 +19,7 @@ export default function Preferencias() {
     <Pantalla encabezado={<EncabezadoApp titulo="Preferencias" subtitulo="Se guardan en este teléfono" onAtras={() => volver(router)} />}>
       <Aparece>
         <Hoja relleno={espacios.m}>
-          <View style={estilos.titulo}>
+          <View className="px-[4px] pt-[8px] pb-[4px]">
             <TituloSeccion titulo="Avisos" icono="notifications" />
           </View>
           <OpcionHoja
@@ -29,7 +29,7 @@ export default function Preferencias() {
             derecha={<Interruptor etiqueta="Avisos dentro de la app" valor={p.avisosApp} onCambiar={(v) => cambiarPreferencias({ avisosApp: v })} />}
           />
           <Separador />
-          <Text style={estilos.subtitulo}>Recordatorios: ventana al abrirlos</Text>
+          <Text className="text-[13px] font-extrabold text-gris mt-[12px] mb-[8px] ml-[4px]">Recordatorios: ventana al abrirlos</Text>
           <Chips<'7' | '14' | '30'>
             etiqueta="Días de los recordatorios"
             valor={String(p.diasRecordatorio) as '7' | '14' | '30'}
@@ -45,7 +45,7 @@ export default function Preferencias() {
 
       <Aparece indice={1}>
         <Hoja relleno={espacios.m}>
-          <View style={estilos.titulo}>
+          <View className="px-[4px] pt-[8px] pb-[4px]">
             <TituloSeccion titulo="Pantalla" icono="phone-portrait" />
           </View>
           <OpcionHoja
@@ -85,13 +85,7 @@ export default function Preferencias() {
           />
         </Hoja>
       </Aparece>
-      <Text style={estilos.nota}>El tema oscuro y otros idiomas no están disponibles en esta versión.</Text>
+      <Text className="text-center text-[12px] text-gris">El tema oscuro y otros idiomas no están disponibles en esta versión.</Text>
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  titulo: { paddingHorizontal: espacios.xs, paddingTop: espacios.s, paddingBottom: espacios.xs },
-  subtitulo: { fontSize: 13, fontWeight: '800', color: colores.gris, marginTop: espacios.m, marginBottom: espacios.s, marginLeft: 4 },
-  nota: { textAlign: 'center', fontSize: 12, color: colores.gris },
-});
