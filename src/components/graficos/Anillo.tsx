@@ -25,14 +25,9 @@ export function Anillo({ porcentaje, tamano = 120, grosor = 14, etiqueta }: Prop
         <Circle cx={tamano / 2} cy={tamano / 2} r={r} stroke={colores.fondo} strokeWidth={grosor} fill="none" />
         <Circle cx={tamano / 2} cy={tamano / 2} r={r} stroke="url(#anillo)" strokeWidth={grosor} fill="none" strokeLinecap="round" strokeDasharray={`${(valor / 100) * c * p} ${c}`} />
       </Svg>
-      <View style={[StyleSheet.absoluteFill, estilos.centro]}>
-        <Text style={estilos.numero}>{Math.round(valor * p)}%</Text>
+      <View className="items-center justify-center" style={StyleSheet.absoluteFill}>
+        <Text className="text-[24px] font-black text-tinta">{Math.round(valor * p)}%</Text>
       </View>
     </View>
   );
 }
-
-const estilos = StyleSheet.create({
-  centro: { alignItems: 'center', justifyContent: 'center' },
-  numero: { fontSize: 24, fontWeight: '900', color: colores.tinta },
-});
