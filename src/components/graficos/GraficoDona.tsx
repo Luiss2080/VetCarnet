@@ -15,17 +15,17 @@ export function GraficoDona({ datos, tamano = 150, grosor = 20, centro, subtitul
   const r = (tamano - grosor) / 2;
   const c = 2 * Math.PI * r;
   const total = datos.reduce((s, d) => s + d.valor, 0) || 1;
-  let acumulado = 0;
+  // Dónde empieza cada porción (fracción acumulada de las anteriores).
+  const inicios = datos.map((_, i) => datos.slice(0, i).reduce((a, d) => a + d.valor / total, 0));
   return (
     <View className="flex-row items-center gap-[18px] flex-wrap justify-center" accessible accessibilityRole="image" accessibilityLabel={`${descripcion}: ${datos.map((d) => `${d.etiqueta} ${d.valor}`).join(', ')}`}>
       <View style={{ width: tamano, height: tamano }}>
         <Svg width={tamano} height={tamano} style={{ transform: [{ rotate: '-90deg' }] }}>
           <G>
             <Circle cx={tamano / 2} cy={tamano / 2} r={r} stroke={colores.fondo} strokeWidth={grosor} fill="none" />
-            {datos.map((d) => {
+            {datos.map((d, i) => {
               const largo = (d.valor / total) * c * p;
-              const desplazamiento = -acumulado * p;
-              acumulado += (d.valor / total) * c;
+              const desplazamiento = -inicios[i] * c * p;
               return (
                 <Circle
                   key={d.clave}
