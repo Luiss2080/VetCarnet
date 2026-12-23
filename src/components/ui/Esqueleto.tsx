@@ -2,7 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useState } from 'react';
 import { Animated, Easing, Platform, StyleSheet, View, type DimensionValue, type StyleProp, type ViewStyle } from 'react-native';
 
-import { colores, espacios, radios } from '../../ui/tokens';
+import { espacios, radios } from '../../ui/tokens';
 import { Hoja } from './Hoja';
 import { useReducirMovimiento } from './movimiento';
 
@@ -19,10 +19,10 @@ export function Esqueleto({ ancho = '100%', alto = 14, radio = 8, style }: Props
     return () => bucle.stop();
   }, [reducir, x]);
   return (
-    <View style={[estilos.base, { width: ancho, height: alto, borderRadius: radio }, style]}>
+    <View className="bg-linea overflow-hidden" style={[{ width: ancho, height: alto, borderRadius: radio }, style]}>
       {reducir ? null : (
         <Animated.View style={[StyleSheet.absoluteFill, { transform: [{ translateX: x.interpolate({ inputRange: [0, 1], outputRange: [-220, 420] }) }] }]}>
-          <LinearGradient colors={['rgba(255,255,255,0)', 'rgba(255,255,255,0.75)', 'rgba(255,255,255,0)']} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={estilos.brillo} />
+          <LinearGradient colors={['rgba(255,255,255,0)', 'rgba(255,255,255,0.75)', 'rgba(255,255,255,0)']} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} className="w-[200px] h-full" />
         </Animated.View>
       )}
     </View>
@@ -34,7 +34,7 @@ export function EsqueletoLista({ filas = 4 }: { filas?: number }) {
   return (
     <Hoja relleno={espacios.l} style={{ gap: espacios.l }}>
       {Array.from({ length: filas }, (_, i) => (
-        <View key={i} style={estilos.fila} accessibilityElementsHidden>
+        <View key={i} className="flex-row items-center gap-[12px]" accessibilityElementsHidden>
           <Esqueleto ancho={44} alto={44} radio={radios.icono} />
           <View style={{ flex: 1, gap: 8 }}>
             <Esqueleto ancho="62%" alto={14} />
@@ -45,9 +45,3 @@ export function EsqueletoLista({ filas = 4 }: { filas?: number }) {
     </Hoja>
   );
 }
-
-const estilos = StyleSheet.create({
-  base: { backgroundColor: colores.linea, overflow: 'hidden' },
-  brillo: { width: 200, height: '100%' },
-  fila: { flexDirection: 'row', alignItems: 'center', gap: espacios.m },
-});
