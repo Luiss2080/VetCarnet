@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { Text } from 'react-native';
 
 import { Aparece, BotonDegradado, Campo, Chips, EncabezadoApp, Hoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { crearReclamo } from '../../src/db/reclamos';
@@ -9,7 +9,7 @@ import { useAvisoCambios } from '../../src/hooks/useAvisoCambios';
 import { volver } from '../../src/lib/navegacion';
 import { CATEGORIAS_RECLAMO, validarReclamo, type CategoriaReclamo } from '../../src/lib/reclamos';
 import { useSesion } from '../../src/lib/sesion';
-import { colores, espacios } from '../../src/ui/tokens';
+import { espacios } from '../../src/ui/tokens';
 
 export default function ReclamoNuevo() {
   const db = useSQLiteContext();
@@ -57,7 +57,7 @@ export default function ReclamoNuevo() {
             }}
             opciones={CATEGORIAS_RECLAMO.map((c) => ({ valor: c.valor, texto: c.texto, icono: c.icono }))}
           />
-          {errores.categoria ? <Text style={estilos.error}>{errores.categoria}</Text> : null}
+          {errores.categoria ? <Text className="text-peligro text-[13px] -mt-[8px]">{errores.categoria}</Text> : null}
           <Campo
             etiqueta="Asunto"
             icono="text-outline"
@@ -89,7 +89,3 @@ export default function ReclamoNuevo() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  error: { color: colores.peligro, fontSize: 13, marginTop: -espacios.s },
-});
