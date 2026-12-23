@@ -25,7 +25,8 @@ import { listarMascotas } from '../../../src/db/mascotas';
 import { contarPendientes, turnosEntre } from '../../../src/db/reservas';
 import { useDatos } from '../../../src/hooks/useDatos';
 import { textoFranja } from '../../../src/lib/catalogo';
-import { fechaConDia, fechaCorta, hoyISO, relativo, sumarDias } from '../../../src/lib/fechas';
+import { fechaConDia, fechaCorta, fechaDiaMes, hoyISO, relativo, sumarDias } from '../../../src/lib/fechas';
+import { fechaVigente } from '../../../src/lib/reservas';
 import { saludoPorHora } from '../../../src/lib/format';
 import { etiquetaRol } from '../../../src/lib/roles';
 import { cerrarSesion, filtroTutor, useSesion } from '../../../src/lib/sesion';
@@ -163,8 +164,8 @@ export default function Inicio() {
                         {i > 0 ? <Separador /> : null}
                         <OpcionHoja
                           icono="calendar"
-                          texto={`${t.mascota} · ${t.tutor}`}
-                          detalle={`${textoFranja(t.franja)}${t.motivo ? ` · ${t.motivo}` : ''}`}
+                          texto={t.mascota}
+                          detalle={`${t.tutor} · ${textoFranja(t.franja)}${t.motivo ? ` · ${t.motivo}` : ''}`}
                           onPress={() => router.push({ pathname: '/reserva/[id]', params: { id: t.id } })}
                           derecha={<ChipReserva estado={t.estado} />}
                         />
@@ -309,7 +310,7 @@ function VistaTutor({ datos, hoy }: { datos: Datos; hoy: string }) {
                 {i > 0 ? <Separador /> : null}
                 <OpcionHoja
                   icono="calendar"
-                  texto={`${t.mascota} · ${fechaCorta(t.estado === 'propuesta' && t.fecha_propuesta ? t.fecha_propuesta : t.fecha)}`}
+                  texto={`${fechaDiaMes(fechaVigente(t))} · ${t.mascota}`}
                   detalle={textoFranja(t.franja)}
                   onPress={() => router.push({ pathname: '/reserva/[id]', params: { id: t.id } })}
                   derecha={<ChipReserva estado={t.estado} />}
