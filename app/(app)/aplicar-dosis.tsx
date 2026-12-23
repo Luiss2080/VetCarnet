@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { Aparece, Aviso, BotonDegradado, Campo, Cargando, EncabezadoApp, FilaCampos, Hoja, OpcionHoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { CampoFecha, Miniatura, Restringido, SelectorImagen } from '../../src/components/vet';
@@ -20,7 +20,7 @@ import { reprogramarAvisos } from '../../src/lib/notificaciones';
 import { useSesion } from '../../src/lib/sesion';
 import { leerNumero, validarDosis, type Errores, type FormDosis } from '../../src/lib/validacion';
 import { tratamientos, vacios } from '../../src/ui/imagenes';
-import { colores, espacios, radios } from '../../src/ui/tokens';
+import { colores, espacios } from '../../src/ui/tokens';
 
 export default function PantallaAplicarDosis() {
   return (
@@ -168,23 +168,23 @@ function AplicarDosis() {
           <Aparece>
             <Hoja relleno={espacios.xl} style={{ gap: espacios.l }}>
               <TituloSeccion titulo="Paciente" />
-              <View style={[estilos.selector, errores.mascotaId ? { borderColor: colores.peligro } : null]}>
+              <View className="border-[1.5px] border-linea rounded-boton px-[8px]" style={errores.mascotaId ? { borderColor: colores.peligro } : null}>
                 {mascota ? (
-                  <Pressable style={estilos.filaMascota} onPress={elegirMascota} accessibilityRole="button" accessibilityLabel={`Mascota: ${mascota.nombre}. Cambiar`}>
+                  <Pressable className="flex-row items-center gap-[12px] py-[12px]" onPress={elegirMascota} accessibilityRole="button" accessibilityLabel={`Mascota: ${mascota.nombre}. Cambiar`}>
                     <Miniatura especie={mascota.especie} tamano={48} />
                     <View style={{ flex: 1 }}>
-                      <Text style={estilos.nombre}>{mascota.nombre}</Text>
-                      <Text style={estilos.gris}>
+                      <Text className="text-[16px] font-extrabold text-tinta">{mascota.nombre}</Text>
+                      <Text className="text-[13.5px] text-gris">
                         {textoEspecie(mascota.especie)} · {mascota.tutor}
                       </Text>
                     </View>
-                    <Text style={estilos.cambiar}>Cambiar</Text>
+                    <Text className="text-[13.5px] font-extrabold text-oscuro">Cambiar</Text>
                   </Pressable>
                 ) : (
                   <OpcionHoja icono="paw-outline" texto="Elegir mascota" detalle={`${mascotas.length} en la clínica`} onPress={elegirMascota} />
                 )}
               </View>
-              {errores.mascotaId ? <Text style={estilos.error}>{errores.mascotaId}</Text> : null}
+              {errores.mascotaId ? <Text className="text-peligro text-[12.5px] font-semibold ml-[12px] -mt-[8px]">{errores.mascotaId}</Text> : null}
             </Hoja>
           </Aparece>
 
@@ -201,7 +201,7 @@ function AplicarDosis() {
               />
               <Campo etiqueta="Producto o vacuna" icono="flask-outline" placeholder="Antirrábica, séxtuple…" value={f.nombre} onChangeText={set('nombre')} error={errores.nombre} autoCapitalize="sentences" />
               {opcionesProducto.length > 0 ? (
-                <View style={estilos.sugeridos}>
+                <View className="flex-row flex-wrap gap-[8px] -mt-[6px]">
                   {opcionesProducto.map((e) => {
                     const activa = e.vacuna.toLowerCase() === f.nombre.trim().toLowerCase();
                     return (
@@ -210,9 +210,9 @@ function AplicarDosis() {
                         onPress={() => setF((p) => ({ ...p, nombre: e.vacuna }))}
                         accessibilityRole="button"
                         accessibilityLabel={`Usar ${e.vacuna}`}
-                        style={[estilos.sugerido, activa && estilos.sugeridoActivo]}
+                        className={`px-[12px] py-[7px] rounded-pildora border ${activa ? 'bg-secundario border-secundario' : 'bg-cian-suave border-borde-cian'}`}
                       >
-                        <Text style={[estilos.textoSugerido, activa && { color: colores.blanco }]}>{e.vacuna}</Text>
+                        <Text className="text-[13px] font-bold text-profundo" style={activa && { color: colores.blanco }}>{e.vacuna}</Text>
                       </Pressable>
                     );
                   })}
@@ -229,15 +229,15 @@ function AplicarDosis() {
             <Hoja relleno={espacios.xl} style={{ gap: espacios.l }}>
               <TituloSeccion titulo="Próxima dosis" subtitulo="Se calcula con el esquema de la especie" />
               {sugerencia ? (
-                <View style={estilos.calculo}>
+                <View className="flex-row items-center gap-[8px] bg-cian-suave rounded-icono p-[12px]">
                   <Ionicons name="calculator" size={20} color={colores.oscuro} />
-                  <Text style={estilos.calculoTexto}>
-                    Sugerida: <Text style={estilos.fuerte}>{fechaCorta(sugerencia.fecha)}</Text> ({sugerencia.intervalo} días,{' '}
+                  <Text className="flex-1 text-[13.5px] text-profundo leading-[19px]">
+                    Sugerida: <Text className="font-extrabold">{fechaCorta(sugerencia.fecha)}</Text> ({sugerencia.intervalo} días,{' '}
                     {sugerencia.origen === 'esquema' ? 'según el esquema' : 'intervalo típico del tipo'})
                   </Text>
                 </View>
               ) : (
-                <Text style={estilos.gris}>Escribe el producto para sugerir la fecha, o elígela a mano.</Text>
+                <Text className="text-[13.5px] text-gris">Escribe el producto para sugerir la fecha, o elígela a mano.</Text>
               )}
               <CampoFecha
                 etiqueta="Fecha de la próxima dosis"
@@ -253,9 +253,9 @@ function AplicarDosis() {
                 placeholder="Sin refuerzo"
               />
               {cambiada ? (
-                <View style={estilos.aviso}>
+                <View className="flex-row items-center gap-[8px] bg-[#FEF3C7] rounded-icono p-[12px]">
                   <Ionicons name="create" size={18} color={colores.avisoOscuro} />
-                  <Text style={estilos.avisoTexto}>El veterinario puede cambiar la fecha sugerida: se usará la que elegiste.</Text>
+                  <Text className="flex-1 text-[13px] text-aviso-oscuro leading-[18px]">El veterinario puede cambiar la fecha sugerida: se usará la que elegiste.</Text>
                   <Pressable
                     onPress={() => {
                       setProximaTocada(false);
@@ -263,7 +263,7 @@ function AplicarDosis() {
                     accessibilityRole="button"
                     hitSlop={6}
                   >
-                    <Text style={estilos.cambiar}>Usar sugerida</Text>
+                    <Text className="text-[13.5px] font-extrabold text-oscuro">Usar sugerida</Text>
                   </Pressable>
                 </View>
               ) : null}
@@ -284,21 +284,3 @@ function AplicarDosis() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  selector: { borderWidth: 1.5, borderColor: colores.linea, borderRadius: 18, paddingHorizontal: espacios.s },
-  filaMascota: { flexDirection: 'row', alignItems: 'center', gap: espacios.m, paddingVertical: espacios.m },
-  nombre: { fontSize: 16, fontWeight: '800', color: colores.tinta },
-  gris: { fontSize: 13.5, color: colores.gris },
-  cambiar: { fontSize: 13.5, fontWeight: '800', color: colores.oscuro },
-  error: { color: colores.peligro, fontSize: 12.5, fontWeight: '600', marginLeft: 12, marginTop: -8 },
-  sugeridos: { flexDirection: 'row', flexWrap: 'wrap', gap: espacios.s, marginTop: -6 },
-  sugerido: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: radios.pildora, backgroundColor: colores.cianSuave, borderWidth: 1, borderColor: colores.bordeCian },
-  sugeridoActivo: { backgroundColor: colores.secundario, borderColor: colores.secundario },
-  textoSugerido: { fontSize: 13, fontWeight: '700', color: colores.profundo },
-  calculo: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colores.cianSuave, borderRadius: 14, padding: espacios.m },
-  calculoTexto: { flex: 1, fontSize: 13.5, color: colores.profundo, lineHeight: 19 },
-  fuerte: { fontWeight: '800' },
-  aviso: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#FEF3C7', borderRadius: 14, padding: espacios.m },
-  avisoTexto: { flex: 1, fontSize: 13, color: colores.avisoOscuro, lineHeight: 18 },
-});
