@@ -9,6 +9,7 @@ import { obtenerCuenta, sesionDe } from '../../src/db/cuentas';
 import { reprogramarAvisos } from '../../src/lib/notificaciones';
 import { esPersonal } from '../../src/lib/roles';
 import { abrirSesion, cuentaRecordada, useSesion } from '../../src/lib/sesion';
+import { useTema } from '../../src/ui/tema';
 import { colores } from '../../src/ui/tokens';
 
 /** Reprograma los avisos locales al entrar (solo para el personal de la clínica). */
@@ -28,6 +29,7 @@ function Avisos({ activo }: { activo: boolean }) {
  * Sin sesión (o al cerrarla) vuelve al inicio de sesión.
  */
 export default function AppLayout() {
+  const { c } = useTema();
   const sesion = useSesion();
   const [revisando, setRevisando] = useState(sesion === null);
 
@@ -58,7 +60,7 @@ export default function AppLayout() {
   return (
     <SQLiteProvider key={sesion.base} databaseName={sesion.base} onInit={migrarBaseDeDatos}>
       <Avisos activo={esPersonal(sesion.rol)} />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colores.fondo } }} />
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.fondo } }} />
     </SQLiteProvider>
   );
 }
