@@ -44,10 +44,10 @@ export default function Ajustes() {
     >
       <Aparece>
         <Hoja acento relleno={espacios.xl} style={{ gap: 4 }}>
-          <Text className="text-[12px] text-gris font-extrabold uppercase tracking-[0.5px]">Clínica</Text>
-          <Text className="text-[22px] font-black text-tinta">{datos?.nombre ?? '…'}</Text>
-          <Text className="text-[13.5px] text-gris">{[datos?.telefono && `Tel. ${datos.telefono}`, datos?.direccion].filter(Boolean).join(' · ') || 'Completa los datos para el carnet y los mensajes'}</Text>
-          {sesion && sesion.rol !== 'veterinario' ? <Text className="text-[13.5px] text-gris">Titular: {sesion.titular}</Text> : null}
+          <Text className="text-[12px] text-gris dark:text-noche-gris font-extrabold uppercase tracking-[0.5px]">Clínica</Text>
+          <Text className="text-[22px] font-black text-tinta dark:text-noche-tinta">{datos?.nombre ?? '…'}</Text>
+          <Text className="text-[13.5px] text-gris dark:text-noche-gris">{[datos?.telefono && `Tel. ${datos.telefono}`, datos?.direccion].filter(Boolean).join(' · ') || 'Completa los datos para el carnet y los mensajes'}</Text>
+          {sesion && sesion.rol !== 'veterinario' ? <Text className="text-[13.5px] text-gris dark:text-noche-gris">Titular: {sesion.titular}</Text> : null}
         </Hoja>
       </Aparece>
 
@@ -58,7 +58,7 @@ export default function Ajustes() {
         <Hoja relleno={espacios.m}>
           <OpcionHoja icono="person-circle" texto="Mi perfil" detalle="Foto, nombre y seguridad" onPress={() => router.push('/perfil')} />
           <Separador />
-          <OpcionHoja icono="options" texto="Preferencias" detalle="Avisos, animaciones y tamaño del texto" onPress={() => router.push('/preferencias')} />
+          <OpcionHoja icono="options" texto="Preferencias" detalle="Tema claro u oscuro, tamaño del texto y avisos" onPress={() => router.push('/preferencias')} />
           <Separador />
           <OpcionHoja icono="key" texto="Cambiar contraseña" detalle="Pide la actual por seguridad" onPress={() => router.push('/cambiar-clave')} />
           {equipo ? (
@@ -138,7 +138,7 @@ export default function Ajustes() {
       <Aparece indice={9}>
         <View style={{ gap: espacios.s }}>
           <BotonContorno texto="Cerrar sesión" icono="log-out-outline" peligro onPress={salir} />
-          <Text className="text-center text-[12px] text-gris">VetCarnet 1.0 · funciona sin internet</Text>
+          <Text className="text-center text-[12px] text-gris dark:text-noche-gris">VetCarnet 1.0 · funciona sin internet</Text>
         </View>
       </Aparece>
     </Pantalla>

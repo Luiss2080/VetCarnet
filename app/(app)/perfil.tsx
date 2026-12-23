@@ -87,8 +87,8 @@ export default function Perfil() {
               </View>
             </View>
           </Pulsa>
-          <Text className="text-[21px] font-black text-tinta mt-[8px]">{s.nombre}</Text>
-          <Text className="text-[13.5px] text-gris">{etiquetaRol(s.rol)}{s.rol !== 'veterinario' ? ` · titular: ${s.titular}` : ''}</Text>
+          <Text className="text-[21px] font-black text-tinta dark:text-noche-tinta mt-[8px]">{s.nombre}</Text>
+          <Text className="text-[13.5px] text-gris dark:text-noche-gris">{etiquetaRol(s.rol)}{s.rol !== 'veterinario' ? ` · titular: ${s.titular}` : ''}</Text>
         </Hoja>
       </Aparece>
 
@@ -123,7 +123,7 @@ export default function Perfil() {
         <Hoja relleno={espacios.m}>
           <OpcionHoja icono="key" texto="Cambiar contraseña" detalle="Pide la actual por seguridad" onPress={() => router.push('/cambiar-clave')} />
           <Separador />
-          <OpcionHoja icono="options" texto="Preferencias" detalle="Avisos, animaciones y tamaño del texto" onPress={() => router.push('/preferencias')} />
+          <OpcionHoja icono="options" texto="Preferencias" detalle="Tema claro u oscuro, tamaño del texto y avisos" onPress={() => router.push('/preferencias')} />
           <Separador />
           <OpcionHoja icono="log-out" texto="Cerrar sesión" detalle="En este teléfono" peligro onPress={salir} />
         </Hoja>
