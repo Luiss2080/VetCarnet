@@ -63,7 +63,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «Dos mascotas pueden llamarse igual.» |
 
 ### HU-02 Calendario de dosis — `app/calendario-dosis.tsx`
@@ -91,7 +91,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «El veterinario puede cambiar la fecha sugerida.» |
 
 ### HU-03 Recordatorios — `app/recordatorios.tsx`
@@ -119,7 +119,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «Aplicar la dosis cancela el aviso.» |
 
 ### HU-04 Solicitud de reserva — `app/solicitud-reserva.tsx`
@@ -147,7 +147,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «Una fecha pasada no se puede pedir.» |
 | Sin conexión | «Sin conexión. Se enviará cuando vuelva internet.» |
 
@@ -176,7 +176,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «Solo entra personal autorizado.» |
 | Sin conexión | «Sin conexión. Se enviará cuando vuelva internet.» |
 
