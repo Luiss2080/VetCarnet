@@ -15,12 +15,11 @@ type Props = {
 /** Número que sube desde el valor anterior hasta el nuevo con una curva suave. Respeta «reducir movimiento». */
 export function Contador({ valor, style, formato = (n) => String(Math.round(n)), duracion = 700, accessibilityLabel }: Props) {
   const reducir = useReducirMovimiento();
-  const [mostrado, setMostrado] = useState(reducir ? valor : 0);
+  const [mostrado, setMostrado] = useState(0);
   const desde = useRef(0);
 
   useEffect(() => {
     if (reducir) {
-      setMostrado(valor);
       desde.current = valor;
       return;
     }
@@ -40,7 +39,7 @@ export function Contador({ valor, style, formato = (n) => String(Math.round(n)),
 
   return (
     <Text style={style} accessibilityLabel={accessibilityLabel ?? formato(valor)}>
-      {formato(mostrado)}
+      {formato(reducir ? valor : mostrado)}
     </Text>
   );
 }
