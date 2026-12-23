@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colores, espacios, tipografia } from '../../ui/tokens';
+import { espacios, tipografia } from '../../ui/tokens';
 import { IconoMarca } from './IconoMarca';
 
 type Props = {
@@ -18,17 +18,17 @@ type Props = {
 /** Título de sección con la barra vertical de acento o con ícono de marca. */
 export function TituloSeccion({ titulo, subtitulo, icono, accion, onAccion }: Props) {
   return (
-    <View style={estilos.fila}>
-      {icono ? <IconoMarca icono={icono} tamano={44} variante="marca" /> : <View style={estilos.barra} />}
-      <View style={[estilos.textos, icono && { marginLeft: espacios.m }]}>
-        <Text accessibilityRole="header" style={estilos.titulo}>
+    <View className="flex-row items-center mt-[4px]">
+      {icono ? <IconoMarca icono={icono} tamano={44} variante="marca" /> : <View className="w-[4px] h-[22px] rounded-[2px] bg-acento mr-[8px]" />}
+      <View className="flex-1" style={icono && { marginLeft: espacios.m }}>
+        <Text accessibilityRole="header" className="text-tinta" style={estilos.titulo}>
           {titulo}
         </Text>
-        {subtitulo ? <Text style={estilos.subtitulo}>{subtitulo}</Text> : null}
+        {subtitulo ? <Text className="text-[13px] text-gris mt-[1px]">{subtitulo}</Text> : null}
       </View>
       {accion && onAccion ? (
-        <Pressable accessibilityRole="button" onPress={onAccion} hitSlop={8} style={estilos.enlace}>
-          <Text style={estilos.accion}>{accion}</Text>
+        <Pressable accessibilityRole="button" onPress={onAccion} hitSlop={8} className="py-[6px] px-[12px] rounded-pildora bg-cian-suave border border-borde-cian">
+          <Text className="text-[13px] font-extrabold text-acento-oscuro">{accion}</Text>
         </Pressable>
       ) : null}
     </View>
@@ -36,11 +36,5 @@ export function TituloSeccion({ titulo, subtitulo, icono, accion, onAccion }: Pr
 }
 
 const estilos = StyleSheet.create({
-  fila: { flexDirection: 'row', alignItems: 'center', marginTop: espacios.xs },
-  barra: { width: 4, height: 22, borderRadius: 2, backgroundColor: colores.acento, marginRight: espacios.s },
-  textos: { flex: 1 },
-  titulo: { ...tipografia.seccion, color: colores.tinta },
-  subtitulo: { fontSize: 13, color: colores.gris, marginTop: 1 },
-  enlace: { paddingVertical: 6, paddingHorizontal: 12, borderRadius: 999, backgroundColor: colores.cianSuave, borderWidth: 1, borderColor: colores.bordeCian },
-  accion: { fontSize: 13, fontWeight: '800', color: colores.acentoOscuro },
+  titulo: { ...tipografia.seccion },
 });
