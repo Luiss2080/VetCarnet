@@ -160,6 +160,12 @@ export async function cambiarClave(id: number, actual: string, nueva: string): P
   return true;
 }
 
+/** Cambia el nombre que se muestra en la cuenta (perfil). */
+export async function cambiarNombre(id: number, nombre: string): Promise<void> {
+  const db = await baseCuentas();
+  await db.runAsync('UPDATE cuentas SET nombre = ? WHERE id = ?', nombre.trim(), id);
+}
+
 /** El veterinario pone una contraseña nueva a una cuenta de su equipo (por ejemplo si la olvidó). */
 export async function restablecerClaveEquipo(titularId: number, id: number, nueva: string): Promise<void> {
   const db = await baseCuentas();
