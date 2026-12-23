@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Platform, Text, View } from 'react-native';
 
 import { Aparece, Avatar, BotonDegradado, Campo, EncabezadoApp, FilaCampos, FilaDato, Hoja, OpcionHoja, Pantalla, Pulsa, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { cambiarNombre } from '../../src/db/cuentas';
@@ -81,13 +81,13 @@ export default function Perfil() {
           <Pulsa onPress={opcionesFoto} accessibilityLabel="Cambiar foto de perfil">
             <View>
               <Avatar nombre={s.nombre} foto={foto} tamano={108} />
-              <View style={estilos.camara}>
+              <View className="absolute right-0 bottom-0 w-[36px] h-[36px] rounded-boton bg-acento items-center justify-center border-[3px] border-white">
                 <Ionicons name="camera" size={18} color={colores.blanco} />
               </View>
             </View>
           </Pulsa>
-          <Text style={estilos.nombre}>{s.nombre}</Text>
-          <Text style={estilos.gris}>{etiquetaRol(s.rol)}{s.rol !== 'veterinario' ? ` · titular: ${s.titular}` : ''}</Text>
+          <Text className="text-[21px] font-black text-tinta mt-[8px]">{s.nombre}</Text>
+          <Text className="text-[13.5px] text-gris">{etiquetaRol(s.rol)}{s.rol !== 'veterinario' ? ` · titular: ${s.titular}` : ''}</Text>
         </Hoja>
       </Aparece>
 
@@ -130,9 +130,3 @@ export default function Perfil() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  camara: { position: 'absolute', right: 0, bottom: 0, width: 36, height: 36, borderRadius: 18, backgroundColor: colores.acento, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: colores.blanco },
-  nombre: { fontSize: 21, fontWeight: '900', color: colores.tinta, marginTop: espacios.s },
-  gris: { fontSize: 13.5, color: colores.gris },
-});
