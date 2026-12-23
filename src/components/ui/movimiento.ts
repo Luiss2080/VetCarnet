@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 
-/** Devuelve true si el usuario pidió reducir el movimiento en el sistema. */
+import { usePreferencias } from '../../lib/preferencias';
+
+/** Devuelve true si el usuario pidió reducir el movimiento en el sistema o en las preferencias de la app. */
 export function useReducirMovimiento() {
   const [reducir, setReducir] = useState(false);
+  const { reducirAnimaciones } = usePreferencias();
   useEffect(() => {
     let activo = true;
     AccessibilityInfo.isReduceMotionEnabled()
@@ -15,5 +18,5 @@ export function useReducirMovimiento() {
       sub.remove();
     };
   }, []);
-  return reducir;
+  return reducir || reducirAnimaciones;
 }

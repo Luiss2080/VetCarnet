@@ -70,3 +70,12 @@ describe('reclamos', () => {
   });
   it('sigue el paso del estado', () => expect(pasoReclamo('revision')).toBe(1));
 });
+
+import { leerPreferencias, PREFERENCIAS_BASE } from '../preferencias';
+
+describe('preferencias', () => {
+  it('descarta valores desconocidos y JSON roto', () => {
+    expect(leerPreferencias('{roto')).toEqual(PREFERENCIAS_BASE);
+    expect(leerPreferencias(JSON.stringify({ diasRecordatorio: 99, textoGrande: true }))).toMatchObject({ diasRecordatorio: 7, textoGrande: true, avisosApp: true });
+  });
+});
