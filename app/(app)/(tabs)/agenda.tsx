@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { Aparece, Aviso, BotonRedondo, Cargando, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Separador, TituloSeccion } from '../../../src/components/ui';
 import { ChipReserva, FilaDosis } from '../../../src/components/vet';
@@ -16,7 +16,7 @@ import { armarSemana } from '../../../src/lib/panel';
 import { fechaVigente } from '../../../src/lib/reservas';
 import { filtroTutor, usePermiso, useSesion } from '../../../src/lib/sesion';
 import { vacios } from '../../../src/ui/imagenes';
-import { colores, espacios, radios } from '../../../src/ui/tokens';
+import { colores, espacios } from '../../../src/ui/tokens';
 
 export default function Agenda() {
   const db = useSQLiteContext();
@@ -66,18 +66,18 @@ export default function Agenda() {
     >
       <Aparece>
         <Hoja style={{ gap: espacios.m }}>
-          <View style={estilos.navegacion}>
-            <Pressable onPress={() => moverSemana(-1)} accessibilityRole="button" accessibilityLabel="Semana anterior" style={estilos.flecha}>
+          <View className="flex-row items-center justify-between">
+            <Pressable onPress={() => moverSemana(-1)} accessibilityRole="button" accessibilityLabel="Semana anterior" className="w-[42px] h-[42px] rounded-[21px] bg-cian-suave items-center justify-center">
               <Ionicons name="chevron-back" size={20} color={colores.oscuro} />
             </Pressable>
-            <Pressable onPress={() => moverSemana(0)} accessibilityRole="button" accessibilityLabel="Volver a esta semana" style={estilos.hoy}>
-              <Text style={estilos.textoHoy}>{lunes === inicioSemana(hoy) ? 'Esta semana' : 'Ir a hoy'}</Text>
+            <Pressable onPress={() => moverSemana(0)} accessibilityRole="button" accessibilityLabel="Volver a esta semana" className="px-[16px] h-[38px] rounded-pildora border-[1.5px] border-borde-cian justify-center">
+              <Text className="text-[13.5px] font-extrabold text-oscuro">{lunes === inicioSemana(hoy) ? 'Esta semana' : 'Ir a hoy'}</Text>
             </Pressable>
-            <Pressable onPress={() => moverSemana(1)} accessibilityRole="button" accessibilityLabel="Semana siguiente" style={estilos.flecha}>
+            <Pressable onPress={() => moverSemana(1)} accessibilityRole="button" accessibilityLabel="Semana siguiente" className="w-[42px] h-[42px] rounded-[21px] bg-cian-suave items-center justify-center">
               <Ionicons name="chevron-forward" size={20} color={colores.oscuro} />
             </Pressable>
           </View>
-          <View style={estilos.dias}>
+          <View className="flex-row gap-[4px]">
             {diasDeSemana(lunes).map((f, i) => {
               const d = semana?.[i];
               const activo = f === dia;
@@ -89,24 +89,24 @@ export default function Agenda() {
                   accessibilityRole="button"
                   accessibilityState={{ selected: activo }}
                   accessibilityLabel={`${fechaConDia(f)}: ${d?.turnos ?? 0} turnos y ${d?.dosis ?? 0} dosis`}
-                  style={[estilos.dia, activo && estilos.diaActivo, f === hoy && !activo && estilos.diaHoy]}
+                  className={`flex-1 items-center py-[8px] rounded-campo gap-[2px] ${activo ? 'bg-secundario' : 'bg-fondo'} ${f === hoy && !activo ? 'border-[1.5px] border-primario' : ''}`}
                 >
-                  <Text style={[estilos.diaNombre, activo && estilos.blanco]}>{diaCorto(f)}</Text>
-                  <Text style={[estilos.diaNumero, activo && estilos.blanco]}>{Number(f.slice(8))}</Text>
-                  <View style={estilos.puntos}>
-                    {d?.turnos ? <View style={[estilos.punto, { backgroundColor: activo ? colores.blanco : colores.acento }]} /> : null}
-                    {d?.dosis ? <View style={[estilos.punto, { backgroundColor: activo ? colores.cianClaro : colores.secundario }]} /> : null}
-                    {!carga ? <View style={[estilos.punto, { backgroundColor: 'transparent' }]} /> : null}
+                  <Text className={`text-[11.5px] font-bold capitalize ${activo ? 'text-white' : 'text-gris'}`}>{diaCorto(f)}</Text>
+                  <Text className={`text-[18px] font-black ${activo ? 'text-white' : 'text-tinta'}`}>{Number(f.slice(8))}</Text>
+                  <View className="flex-row gap-[3px] h-[7px]">
+                    {d?.turnos ? <View className="w-[7px] h-[7px] rounded-[4px]" style={{ backgroundColor: activo ? colores.blanco : colores.acento }} /> : null}
+                    {d?.dosis ? <View className="w-[7px] h-[7px] rounded-[4px]" style={{ backgroundColor: activo ? colores.cianClaro : colores.secundario }} /> : null}
+                    {!carga ? <View className="w-[7px] h-[7px] rounded-[4px]" style={{ backgroundColor: 'transparent' }} /> : null}
                   </View>
                 </Pressable>
               );
             })}
           </View>
-          <View style={estilos.leyenda}>
-            <View style={[estilos.punto, { backgroundColor: colores.acento }]} />
-            <Text style={estilos.textoLeyenda}>Turnos</Text>
-            <View style={[estilos.punto, { backgroundColor: colores.secundario, marginLeft: 10 }]} />
-            <Text style={estilos.textoLeyenda}>Dosis que vencen</Text>
+          <View className="flex-row items-center gap-[5px] justify-center">
+            <View className="w-[7px] h-[7px] rounded-[4px]" style={{ backgroundColor: colores.acento }} />
+            <Text className="text-[12px] text-gris">Turnos</Text>
+            <View className="w-[7px] h-[7px] rounded-[4px]" style={{ backgroundColor: colores.secundario, marginLeft: 10 }} />
+            <Text className="text-[12px] text-gris">Dosis que vencen</Text>
           </View>
         </Hoja>
       </Aparece>
@@ -177,21 +177,3 @@ export default function Agenda() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  navegacion: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  flecha: { width: 42, height: 42, borderRadius: 21, backgroundColor: colores.cianSuave, alignItems: 'center', justifyContent: 'center' },
-  hoy: { paddingHorizontal: 16, height: 38, borderRadius: radios.pildora, borderWidth: 1.5, borderColor: colores.bordeCian, justifyContent: 'center' },
-  textoHoy: { fontSize: 13.5, fontWeight: '800', color: colores.oscuro },
-  dias: { flexDirection: 'row', gap: 4 },
-  dia: { flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 16, backgroundColor: colores.fondo, gap: 2 },
-  diaActivo: { backgroundColor: colores.secundario },
-  diaHoy: { borderWidth: 1.5, borderColor: colores.primario },
-  diaNombre: { fontSize: 11.5, fontWeight: '700', color: colores.gris, textTransform: 'capitalize' },
-  diaNumero: { fontSize: 18, fontWeight: '900', color: colores.tinta },
-  blanco: { color: colores.blanco },
-  puntos: { flexDirection: 'row', gap: 3, height: 7 },
-  punto: { width: 7, height: 7, borderRadius: 4 },
-  leyenda: { flexDirection: 'row', alignItems: 'center', gap: 5, justifyContent: 'center' },
-  textoLeyenda: { fontSize: 12, color: colores.gris },
-});
