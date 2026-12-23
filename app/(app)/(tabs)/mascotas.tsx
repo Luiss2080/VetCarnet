@@ -195,7 +195,7 @@ export default function Mascotas() {
           <Aparece indice={1}>
             <TituloSeccion
               titulo={`${visibles.length} ${visibles.length === 1 ? 'mascota' : 'mascotas'}`}
-              subtitulo={`${orden === 'nombre' ? 'Por nombre' : orden === 'proxima' ? 'Por próxima dosis' : 'Por tutor'} · mantén presionada una para más opciones`}
+              subtitulo={`${orden === 'nombre' ? 'Por nombre' : orden === 'proxima' ? 'Por próxima dosis' : 'Por tutor'}`}
               accion="Ordenar"
               onAccion={ordenar}
             />
