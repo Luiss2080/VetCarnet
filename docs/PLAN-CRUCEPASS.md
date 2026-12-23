@@ -79,3 +79,34 @@ filtrado por su ficha de tutor). Las cuentas viven en `vetcarnet-cuentas.db` con
 - [x] SQLite real en web (wasm + COOP/COEP en `metro.config.js`).
 - [x] Datos de demostración y docs/CREDENCIALES.md.
 - [x] Pruebas unitarias de dosis/esquemas, estados del carnet, reservas, panel, cuentas y validaciones.
+
+## Segunda pasada: pantallas, opciones y movimiento
+
+### Pantallas nuevas
+- [x] `notificaciones` — avisos leídos y sin leer, filtros, agrupados por día, «Marcar todo», deslizar para
+      ocultar con «Deshacer», tirar para actualizar; contador en la campana del inicio.
+- [x] `estadisticas` — tarjetas con contadores, anillo de cumplimiento, dona de turnos, barras por especie y por mes;
+      hoja de período y compartir.
+- [x] `historial` — buscador, chips por tipo, orden, agrupado por fecha, compartir; también por mascota.
+- [x] `favoritos` — mascotas con estrella; bloque en el inicio y filtro en Mascotas.
+- [x] `ayuda` — preguntas frecuentes en acordeón animado según el rol, contacto y acceso a reclamos.
+- [x] `reclamos`, `reclamo-nuevo`, `reclamo/[id]` — categoría, asunto y detalle; seguimiento en 3 pasos y respuesta
+      del personal.
+- [x] `perfil` — foto (galería o cámara), nombre, accesos a preferencias, seguridad, términos y privacidad.
+- [x] `preferencias` — avisos, días del recordatorio, texto grande, reducir animaciones.
+- [x] `acerca` — versión, términos y privacidad.
+- [x] `bienvenida` — 3 pasos con imágenes, puntos y «Saltar».
+
+### Opciones dentro de las pantallas
+- [x] Hojas de acciones (ficha, lista de mascotas, estadísticas), deslizar filas, ordenar y filtrar,
+      compartir, diálogos propios y «Deshacer» en el aviso flotante.
+
+### Animaciones (todas respetan «reducir movimiento»)
+- [x] Entrada escalonada, escala al pulsar, contadores, esqueletos con brillo, transición de pestañas,
+      hoja inferior con resorte, aviso flotante, tirar para actualizar y gráficos que crecen.
+
+### Tableta y estilos
+- [x] `useDisposicion()`: desde 768 px contenido centrado (máx. 960), rejillas de 2 a 3 columnas, formularios en
+      2 columnas, hojas y diálogos con ancho máximo, barra inferior centrada.
+- [x] NativeWind 4 + Tailwind 3 con los tokens de marca en `tailwind.config.js`; todo con `className`.
+- [x] 6 imágenes nuevas (bienvenida y estados vacíos), inventario en IMAGENES-CODEX.md.
