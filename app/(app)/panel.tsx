@@ -49,13 +49,13 @@ function Panel() {
     <Pantalla encabezado={<EncabezadoApp titulo="Panel semanal" subtitulo={`Del ${fechaDiaMes(lunes)} al ${fechaDiaMes(domingo)}`} onAtras={() => volver(router)} />}>
       <Aparece>
         <Hoja style={estilos.navegacion}>
-          <Pressable onPress={() => setLunes(sumarDias(lunes, -7))} accessibilityRole="button" accessibilityLabel="Semana anterior" style={estilos.flecha}>
+          <Pressable onPress={() => setLunes(sumarDias(lunes, -7))} accessibilityRole="button" accessibilityLabel="Semana anterior" className="w-[42px] h-[42px] rounded-[21px] bg-cian-suave items-center justify-center">
             <Ionicons name="chevron-back" size={20} color={colores.oscuro} />
           </Pressable>
           <Pressable onPress={() => setLunes(inicioSemana(hoy))} accessibilityRole="button">
-            <Text style={estilos.semana}>{lunes === inicioSemana(hoy) ? 'Esta semana' : 'Ir a esta semana'}</Text>
+            <Text className="text-[14.5px] font-extrabold text-oscuro">{lunes === inicioSemana(hoy) ? 'Esta semana' : 'Ir a esta semana'}</Text>
           </Pressable>
-          <Pressable onPress={() => setLunes(sumarDias(lunes, 7))} accessibilityRole="button" accessibilityLabel="Semana siguiente" style={estilos.flecha}>
+          <Pressable onPress={() => setLunes(sumarDias(lunes, 7))} accessibilityRole="button" accessibilityLabel="Semana siguiente" className="w-[42px] h-[42px] rounded-[21px] bg-cian-suave items-center justify-center">
             <Ionicons name="chevron-forward" size={20} color={colores.oscuro} />
           </Pressable>
         </Hoja>
@@ -69,7 +69,7 @@ function Panel() {
         <>
           <Aparece indice={1}>
             <Hoja acento relleno={espacios.l}>
-              <View style={estilos.grilla}>
+              <View className="flex-row flex-wrap">
                 {(
                   [
                     ['calendar', String(totales.turnos), 'turnos', 'marca'],
@@ -81,8 +81,8 @@ function Panel() {
                   <View key={etiqueta} style={[estilos.dato, i < 2 && estilos.datoArriba]}>
                     <IconoMarca icono={icono} tamano={44} variante={variante} />
                     <View style={{ flex: 1 }}>
-                      <Text style={estilos.datoValor}>{valor}</Text>
-                      <Text style={estilos.gris} numberOfLines={2}>
+                      <Text className="text-[22px] font-black text-tinta">{valor}</Text>
+                      <Text className="text-[12.5px] text-gris" numberOfLines={2}>
                         {etiqueta}
                       </Text>
                     </View>
@@ -97,28 +97,28 @@ function Panel() {
           </Aparece>
           <Aparece indice={3}>
             <Hoja relleno={espacios.l} style={{ gap: espacios.m }}>
-              <View style={[estilos.barras, { height: alto + 40 }]} accessible accessibilityLabel={semana.map((d) => `${fechaConDia(d.fecha)}: ${d.turnos} turnos y ${d.dosis} dosis`).join('. ')}>
+              <View className="flex-row items-end gap-[8px]" style={{ height: alto + 40 }} accessible accessibilityLabel={semana.map((d) => `${fechaConDia(d.fecha)}: ${d.turnos} turnos y ${d.dosis} dosis`).join('. ')}>
                 {semana.map((d) => {
                   const escala = totales.pico ? alto / totales.pico : 0;
                   return (
-                    <View key={d.fecha} style={estilos.columna}>
-                      <Text style={estilos.cuenta}>{d.turnos + d.dosis || ''}</Text>
+                    <View key={d.fecha} className="flex-1 items-center gap-[4px]">
+                      <Text className="text-[12px] font-extrabold text-tinta h-[16px]">{d.turnos + d.dosis || ''}</Text>
                       <View style={{ justifyContent: 'flex-end', height: alto }}>
-                        <View style={[estilos.barra, { height: d.dosis * escala, backgroundColor: d.vencidas ? colores.peligro : colores.secundario }]} />
-                        <View style={[estilos.barra, { height: d.turnos * escala, backgroundColor: colores.acento }]} />
+                        <View className="w-[22px] rounded-[6px] mt-[2px]" style={{ height: d.dosis * escala, backgroundColor: d.vencidas ? colores.peligro : colores.secundario }} />
+                        <View className="w-[22px] rounded-[6px] mt-[2px]" style={{ height: d.turnos * escala, backgroundColor: colores.acento }} />
                       </View>
-                      <Text style={[estilos.dia, d.fecha === hoy && estilos.diaHoy]}>{diaCorto(d.fecha)}</Text>
+                      <Text className={`text-[12px] capitalize ${d.fecha === hoy ? 'text-oscuro font-black' : 'font-bold text-gris'}`}>{diaCorto(d.fecha)}</Text>
                     </View>
                   );
                 })}
               </View>
-              <View style={estilos.leyenda}>
-                <View style={[estilos.punto, { backgroundColor: colores.acento }]} />
-                <Text style={estilos.gris}>Turnos</Text>
-                <View style={[estilos.punto, { backgroundColor: colores.secundario, marginLeft: 10 }]} />
-                <Text style={estilos.gris}>Dosis</Text>
-                <View style={[estilos.punto, { backgroundColor: colores.peligro, marginLeft: 10 }]} />
-                <Text style={estilos.gris}>Vencidas</Text>
+              <View className="flex-row items-center gap-[5px] justify-center flex-wrap">
+                <View className="w-[9px] h-[9px] rounded-[5px]" style={{ backgroundColor: colores.acento }} />
+                <Text className="text-[12.5px] text-gris">Turnos</Text>
+                <View className="w-[9px] h-[9px] rounded-[5px]" style={{ backgroundColor: colores.secundario, marginLeft: 10 }} />
+                <Text className="text-[12.5px] text-gris">Dosis</Text>
+                <View className="w-[9px] h-[9px] rounded-[5px]" style={{ backgroundColor: colores.peligro, marginLeft: 10 }} />
+                <Text className="text-[12.5px] text-gris">Vencidas</Text>
               </View>
             </Hoja>
           </Aparece>
@@ -150,19 +150,6 @@ function Panel() {
 
 const estilos = StyleSheet.create({
   navegacion: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  flecha: { width: 42, height: 42, borderRadius: 21, backgroundColor: colores.cianSuave, alignItems: 'center', justifyContent: 'center' },
-  semana: { fontSize: 14.5, fontWeight: '800', color: colores.oscuro },
-  grilla: { flexDirection: 'row', flexWrap: 'wrap' },
   dato: { width: '50%', flexDirection: 'row', alignItems: 'center', gap: espacios.m, paddingVertical: espacios.m, paddingRight: espacios.s },
   datoArriba: { borderBottomWidth: 1, borderBottomColor: colores.linea },
-  datoValor: { fontSize: 22, fontWeight: '900', color: colores.tinta },
-  gris: { fontSize: 12.5, color: colores.gris },
-  barras: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
-  columna: { flex: 1, alignItems: 'center', gap: 4 },
-  cuenta: { fontSize: 12, fontWeight: '800', color: colores.tinta, height: 16 },
-  barra: { width: 22, borderRadius: 6, marginTop: 2 },
-  dia: { fontSize: 12, fontWeight: '700', color: colores.gris, textTransform: 'capitalize' },
-  diaHoy: { color: colores.oscuro, fontWeight: '900' },
-  leyenda: { flexDirection: 'row', alignItems: 'center', gap: 5, justifyContent: 'center', flexWrap: 'wrap' },
-  punto: { width: 9, height: 9, borderRadius: 5 },
 });
