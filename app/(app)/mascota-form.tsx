@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { Aparece, BotonDegradado, Campo, Cargando, Chips, EncabezadoApp, FilaCampos, Hoja, OpcionHoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { CampoFecha, Restringido, SelectorImagen } from '../../src/components/vet';
@@ -182,7 +182,7 @@ function FormularioMascota() {
                 </>
               ) : (
                 <View style={{ gap: 6 }}>
-                  <View style={[estilos.selector, errores.tutorId ? { borderColor: colores.peligro } : null]}>
+                  <View className="border-[1.5px] border-linea rounded-boton px-[8px]" style={errores.tutorId ? { borderColor: colores.peligro } : null}>
                     <OpcionHoja
                       icono={tutor ? 'person' : 'person-add-outline'}
                       texto={tutor ? tutor.nombre : 'Elegir tutor'}
@@ -190,7 +190,7 @@ function FormularioMascota() {
                       onPress={elegirTutor}
                     />
                   </View>
-                  {errores.tutorId ? <Text style={estilos.error}>{errores.tutorId}</Text> : null}
+                  {errores.tutorId ? <Text className="text-peligro text-[12.5px] font-semibold ml-[12px]">{errores.tutorId}</Text> : null}
                 </View>
               )}
             </Hoja>
@@ -204,9 +204,9 @@ function FormularioMascota() {
                 <Campo etiqueta="Raza" icono="ribbon-outline" placeholder="Mestizo, caniche, siamés…" value={f.raza} onChangeText={set('raza')} error={errores.raza} autoCapitalize="sentences" />
               </FilaCampos>
               {iguales.length > 0 ? (
-                <View style={estilos.aviso} accessibilityLiveRegion="polite">
+                <View className="flex-row gap-[8px] bg-cian-suave rounded-icono p-[12px] border border-borde-cian -mt-[6px]" accessibilityLiveRegion="polite">
                   <Ionicons name="information-circle" size={18} color={colores.oscuro} />
-                  <Text style={estilos.avisoTexto}>
+                  <Text className="flex-1 text-[13px] text-profundo leading-[18px]">
                     Dos mascotas pueden llamarse igual. Ya hay {iguales.length === 1 ? 'otra' : `${iguales.length}`} con este nombre:{' '}
                     {iguales.map((x) => `${textoEspecie(x.especie).toLowerCase()} de ${x.tutor}`).join(', ')}.
                   </Text>
@@ -222,7 +222,7 @@ function FormularioMascota() {
               />
               <FilaCampos>
               <View style={{ gap: 6 }}>
-                <Text style={estilos.etiqueta}>Sexo</Text>
+                <Text className="text-[13px] font-bold text-tinta ml-[4px]">Sexo</Text>
                 <Chips<Sexo>
                   etiqueta="Sexo"
                   valor={f.sexo as Sexo}
@@ -232,7 +232,7 @@ function FormularioMascota() {
               </View>
               <CampoFecha etiqueta="Fecha de nacimiento" valor={f.nacimiento} onCambiar={set('nacimiento')} maximo={hoyISO()} opcional error={errores.nacimiento} ayuda="Aproximada si no se sabe; sirve para calcular la edad" icono="gift-outline" />
               </FilaCampos>
-              <View style={estilos.fila}>
+              <View className="flex-row gap-[12px]">
                 <View style={{ flex: 1 }}>
                   <Campo etiqueta="Peso (kg)" icono="scale-outline" placeholder="12,5" value={f.peso} onChangeText={set('peso')} error={errores.peso} keyboardType="decimal-pad" />
                 </View>
@@ -248,12 +248,3 @@ function FormularioMascota() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  selector: { borderWidth: 1.5, borderColor: colores.linea, borderRadius: 18, paddingHorizontal: espacios.s },
-  error: { color: colores.peligro, fontSize: 12.5, fontWeight: '600', marginLeft: 12 },
-  etiqueta: { fontSize: 13, fontWeight: '700', color: colores.tinta, marginLeft: 4 },
-  fila: { flexDirection: 'row', gap: espacios.m },
-  aviso: { flexDirection: 'row', gap: 8, backgroundColor: colores.cianSuave, borderRadius: 14, padding: espacios.m, borderWidth: 1, borderColor: colores.bordeCian, marginTop: -6 },
-  avisoTexto: { flex: 1, fontSize: 13, color: colores.profundo, lineHeight: 18 },
-});
