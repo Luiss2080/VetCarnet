@@ -1,12 +1,13 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import { iniciales } from '../../lib/format';
 import { colores } from '../../ui/tokens';
 
 type Props = { nombre: string; tamano?: number; claro?: boolean };
 
-/** Círculo con la inicial (sobre la cabecera va translúcido). */
+/** Círculo con las iniciales (sobre la cabecera va translúcido). */
 export function Avatar({ nombre, tamano = 44, claro }: Props) {
-  const inicial = nombre.trim().charAt(0).toUpperCase() || '?';
+  const inicial = iniciales(nombre);
   return (
     <View
       style={[
@@ -17,7 +18,7 @@ export function Avatar({ nombre, tamano = 44, claro }: Props) {
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <Text style={[estilos.texto, { fontSize: tamano * 0.42, color: claro ? colores.blanco : colores.profundo }]}>{inicial}</Text>
+      <Text style={[estilos.texto, { fontSize: tamano * 0.38, color: claro ? colores.blanco : colores.profundo }]}>{inicial}</Text>
     </View>
   );
 }
