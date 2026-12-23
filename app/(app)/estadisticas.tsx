@@ -121,7 +121,7 @@ export default function Estadisticas() {
             <Aparece indice={1}>
               <Hoja relleno={espacios.xl} style={estilos.bloque}>
                 <TituloSeccion titulo="Cumplimiento" subtitulo="Dosis programadas al día" icono="shield-checkmark" />
-                <View style={estilos.cumple}>
+                <View className="flex-row items-center gap-[20px]">
                   <Anillo porcentaje={cumple.porcentaje} etiqueta="Cumplimiento del calendario" />
                   <View style={{ flex: 1, gap: 8 }}>
                     <Dato icono="checkmark-circle" color={colores.exito} texto="Vigentes o cumplidas" valor={cumple.vigentes} />
@@ -134,7 +134,7 @@ export default function Estadisticas() {
             <Aparece indice={2}>
               <Hoja relleno={espacios.xl} style={estilos.bloque}>
                 <TituloSeccion titulo="Turnos por estado" subtitulo="Todos los pedidos" icono="pie-chart" />
-                {porciones.length === 0 ? <Text style={estilos.gris}>Todavía no hay turnos.</Text> : <GraficoDona datos={porciones} centro={String(datos.turnos.length)} subtitulo="turnos" descripcion="Turnos por estado" />}
+                {porciones.length === 0 ? <Text className="text-[13.5px] text-gris">Todavía no hay turnos.</Text> : <GraficoDona datos={porciones} centro={String(datos.turnos.length)} subtitulo="turnos" descripcion="Turnos por estado" />}
               </Hoja>
             </Aparece>
 
@@ -163,17 +163,17 @@ function Tarjeta({ icono, titulo, valor, detalle, variante = 'marca' }: { icono:
     <Hoja relleno={espacios.l} style={estilos.tarjeta}>
       <IconoMarca icono={icono} tamano={40} variante={variante} />
       <Contador valor={valor} style={estilos.numero} accessibilityLabel={`${titulo}: ${valor}`} />
-      <Text style={estilos.gris}>{titulo}</Text>
-      {detalle ? <Text style={estilos.detalle}>{detalle}</Text> : null}
+      <Text className="text-[13.5px] text-gris">{titulo}</Text>
+      {detalle ? <Text className="text-[12.5px] font-extrabold text-exito-oscuro">{detalle}</Text> : null}
     </Hoja>
   );
 }
 
 function Dato({ icono, color, texto, valor }: { icono: keyof typeof Ionicons.glyphMap; color: string; texto: string; valor: number }) {
   return (
-    <View style={estilos.dato}>
+    <View className="flex-row items-center gap-[8px]">
       <Ionicons name={icono} size={20} color={color} />
-      <Text style={[estilos.gris, { flex: 1 }]}>{texto}</Text>
+      <Text className="text-[13.5px] text-gris" style={{ flex: 1 }}>{texto}</Text>
       <Contador valor={valor} style={estilos.valor} />
     </View>
   );
@@ -183,9 +183,5 @@ const estilos = StyleSheet.create({
   bloque: { gap: espacios.l },
   tarjeta: { gap: 4, minHeight: 130 },
   numero: { fontSize: 28, fontWeight: '900', color: colores.tinta, marginTop: 6 },
-  gris: { fontSize: 13.5, color: colores.gris },
-  detalle: { fontSize: 12.5, fontWeight: '800', color: colores.exitoOscuro },
-  cumple: { flexDirection: 'row', alignItems: 'center', gap: espacios.xl },
-  dato: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   valor: { fontSize: 16, fontWeight: '900', color: colores.tinta },
 });
