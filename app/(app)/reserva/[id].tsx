@@ -12,7 +12,7 @@ import { textoEspecie, textoFranja } from '../../../src/lib/catalogo';
 import { fechaLarga, hoyISO, sumarDias } from '../../../src/lib/fechas';
 import { enlaceWhatsApp } from '../../../src/lib/mensajes';
 import { volver } from '../../../src/lib/navegacion';
-import { accionesPosibles, MAXIMO_DIAS_RESERVA, TEXTO_RESERVA, validarFechaReserva, type AccionReserva } from '../../../src/lib/reservas';
+import { accionesPosibles, MAXIMO_DIAS_RESERVA, MENSAJE_ACCION, TEXTO_RESERVA, validarFechaReserva, type AccionReserva } from '../../../src/lib/reservas';
 import { esPersonal } from '../../../src/lib/roles';
 import { useSesion } from '../../../src/lib/sesion';
 import { vacios } from '../../../src/ui/imagenes';
@@ -74,11 +74,11 @@ export default function DetalleReserva() {
     }
     setOcupado(true);
     try {
-      const estado = await cambiarReserva(db, r.id, accion, { fechaPropuesta: nuevaFecha || undefined, respuesta: nota.trim() || undefined });
+      await cambiarReserva(db, r.id, accion, { fechaPropuesta: nuevaFecha || undefined, respuesta: nota.trim() || undefined });
       setProponiendo(false);
       setNota('');
       await recargar();
-      dialogos.avisar({ titulo: 'Guardado correctamente.', mensaje: `El turno ahora está: ${TEXTO_RESERVA[estado].toLowerCase()}.`, tipo: 'exito' });
+      dialogos.avisar({ titulo: 'Guardado correctamente.', mensaje: MENSAJE_ACCION[accion], tipo: 'exito' });
     } catch (e) {
       dialogos.avisar({ titulo: 'No se pudo cambiar', mensaje: e instanceof Error ? e.message : 'Inténtalo de nuevo.', tipo: 'error' });
     } finally {

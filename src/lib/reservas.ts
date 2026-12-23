@@ -58,3 +58,13 @@ export function estaAbierta(estado: EstadoReserva): boolean {
 export function fechaVigente(r: { fecha: string; fecha_propuesta: string | null; estado: EstadoReserva }): string {
   return r.estado === 'propuesta' && r.fecha_propuesta ? r.fecha_propuesta : r.fecha;
 }
+
+/** Mensaje después de cada acción (el turno es masculino; los estados del chip, femeninos por «reserva»). */
+export const MENSAJE_ACCION: Record<AccionReserva, string> = {
+  confirmar: 'El turno quedó confirmado.',
+  aceptarPropuesta: 'Aceptaste la nueva fecha: el turno quedó confirmado.',
+  proponer: 'Le propusiste otra fecha al tutor; falta que la acepte.',
+  rechazar: 'El pedido quedó rechazado.',
+  cancelar: 'El turno quedó cancelado.',
+  atender: 'El turno quedó como atendido.',
+};
