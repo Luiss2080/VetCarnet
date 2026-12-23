@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, Text, View } from 'react-native';
 
 import { Aparece, Avatar, Aviso, BotonContorno, BotonRedondo, Cargando, EncabezadoApp, FilaDato, Hoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../../../src/components/ui';
 import { FilaMascota, Restringido } from '../../../src/components/vet';
@@ -80,25 +80,25 @@ function Tutor() {
     >
       <Aparece>
         <Hoja acento relleno={espacios.xl} style={{ gap: espacios.m }}>
-          <View style={estilos.cabeza}>
+          <View className="flex-row items-center gap-[16px]">
             <Avatar nombre={t.nombre} tamano={64} />
             <View style={{ flex: 1 }}>
-              <Text style={estilos.nombre}>{t.nombre}</Text>
-              <Text style={estilos.gris}>Tutor/a de la clínica</Text>
+              <Text className="text-[22px] font-black text-tinta">{t.nombre}</Text>
+              <Text className="text-[13.5px] text-gris">Tutor/a de la clínica</Text>
             </View>
           </View>
           <FilaDato etiqueta="Teléfono" valor={t.telefono || 'Sin teléfono'} />
           <FilaDato etiqueta="Dirección" valor={t.direccion || 'Sin dato'} separador={false} />
           {t.telefono ? (
-            <View style={estilos.botones}>
-              <Pressable style={estilos.boton} onPress={() => Linking.openURL(`tel:${t.telefono}`)} accessibilityRole="button" accessibilityLabel="Llamar">
+            <View className="flex-row gap-[8px]">
+              <Pressable className="flex-1 h-[46px] rounded-pildora bg-cian-claro flex-row items-center justify-center gap-[6px]" onPress={() => Linking.openURL(`tel:${t.telefono}`)} accessibilityRole="button" accessibilityLabel="Llamar">
                 <Ionicons name="call" size={18} color={colores.oscuro} />
-                <Text style={estilos.textoBoton}>Llamar</Text>
+                <Text className="text-[14.5px] font-extrabold text-oscuro">Llamar</Text>
               </Pressable>
               {wa ? (
-                <Pressable style={[estilos.boton, estilos.verde]} onPress={() => Linking.openURL(wa)} accessibilityRole="button" accessibilityLabel="Escribir por WhatsApp">
+                <Pressable className="flex-1 h-[46px] rounded-pildora bg-cian-claro flex-row items-center justify-center gap-[6px] bg-[#D1FAE5]" onPress={() => Linking.openURL(wa)} accessibilityRole="button" accessibilityLabel="Escribir por WhatsApp">
                   <Ionicons name="logo-whatsapp" size={18} color={colores.exitoOscuro} />
-                  <Text style={[estilos.textoBoton, { color: colores.exitoOscuro }]}>WhatsApp</Text>
+                  <Text className="text-[14.5px] font-extrabold text-oscuro" style={{ color: colores.exitoOscuro }}>WhatsApp</Text>
                 </Pressable>
               ) : null}
             </View>
@@ -131,13 +131,3 @@ function Tutor() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  cabeza: { flexDirection: 'row', alignItems: 'center', gap: espacios.l },
-  nombre: { fontSize: 22, fontWeight: '900', color: colores.tinta },
-  gris: { fontSize: 13.5, color: colores.gris },
-  botones: { flexDirection: 'row', gap: espacios.s },
-  boton: { flex: 1, height: 46, borderRadius: 999, backgroundColor: colores.cianClaro, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
-  verde: { backgroundColor: '#D1FAE5' },
-  textoBoton: { fontSize: 14.5, fontWeight: '800', color: colores.oscuro },
-});
