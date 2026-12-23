@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colores, espacios, radios, sombra } from '../../ui/tokens';
+import { sombra } from '../../ui/tokens';
 import { IconoMarca, type VarianteIcono } from './IconoMarca';
 import { Pulsa } from './Pulsa';
 
@@ -16,16 +16,16 @@ type Props = {
 /** Tarjeta con ícono de marca, título y subtítulo, con curva de acento en la esquina (CrucePass). */
 export function AccesoRapido({ icono, titulo, subtitulo, onPress, variante = 'marca' }: Props) {
   return (
-    <Pulsa onPress={onPress} accessibilityLabel={subtitulo ? `${titulo} ${subtitulo}` : titulo} style={estilos.tarjeta}>
-      <View style={estilos.recorte} pointerEvents="none">
-        <View style={estilos.curva} />
+    <Pulsa onPress={onPress} accessibilityLabel={subtitulo ? `${titulo} ${subtitulo}` : titulo} className="flex-1 min-h-[132px] pb-[16px] bg-white rounded-tarjeta items-center justify-center py-[12px] px-[4px]" style={estilos.tarjeta}>
+      <View className="absolute top-0 left-0 right-0 bottom-0 rounded-tarjeta overflow-hidden" pointerEvents="none">
+        <View className="absolute -right-[46px] -bottom-[62px] w-[110px] h-[80px] rounded-tl-[80px] bg-acento opacity-[0.9]" style={estilos.curva} />
       </View>
       <IconoMarca icono={icono} tamano={52} variante={variante} />
-      <Text style={estilos.titulo} numberOfLines={1}>
+      <Text className="mt-[8px] text-[15px] font-extrabold text-tinta text-center" numberOfLines={1}>
         {titulo}
       </Text>
       {subtitulo ? (
-        <Text style={estilos.subtitulo} numberOfLines={1}>
+        <Text className="text-[12.5px] text-gris text-center mt-[1px]" numberOfLines={1}>
           {subtitulo}
         </Text>
       ) : null}
@@ -34,30 +34,6 @@ export function AccesoRapido({ icono, titulo, subtitulo, onPress, variante = 'ma
 }
 
 const estilos = StyleSheet.create({
-  tarjeta: {
-    flex: 1,
-    minHeight: 132,
-    paddingBottom: espacios.l,
-    backgroundColor: colores.blanco,
-    borderRadius: radios.tarjeta,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: espacios.m,
-    paddingHorizontal: espacios.xs,
-    ...sombra,
-  },
-  recorte: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderRadius: radios.tarjeta, overflow: 'hidden' },
-  curva: {
-    position: 'absolute',
-    right: -46,
-    bottom: -62,
-    width: 110,
-    height: 80,
-    borderTopLeftRadius: 80,
-    backgroundColor: colores.acento,
-    opacity: 0.9,
-    transform: [{ rotate: '-24deg' }],
-  },
-  titulo: { marginTop: espacios.s, fontSize: 15, fontWeight: '800', color: colores.tinta, textAlign: 'center' },
-  subtitulo: { fontSize: 12.5, color: colores.gris, textAlign: 'center', marginTop: 1 },
+  tarjeta: { ...sombra },
+  curva: { transform: [{ rotate: '-24deg' }] },
 });
