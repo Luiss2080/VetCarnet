@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
 
 import { colores, radios } from '../../ui/tokens';
 
@@ -72,6 +72,9 @@ export function Campo({ etiqueta, icono, error, secreto, ayuda, derecha, style, 
   );
 }
 
+/** En el navegador de pruebas, sin el contorno negro del foco (el borde de la caja ya lo marca). */
+const web = Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : {};
+
 const estilos = StyleSheet.create({
   bloque: { gap: 6 },
   etiqueta: { fontSize: 13, fontWeight: '700', color: colores.tinta, marginLeft: 4 },
@@ -95,7 +98,7 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  entrada: { flex: 1, fontSize: 15, color: colores.tinta, marginLeft: 10, paddingVertical: 0, minWidth: 0, height: '100%', outlineWidth: 0 },
+  entrada: { flex: 1, fontSize: 15, color: colores.tinta, marginLeft: 10, paddingVertical: 0, minWidth: 0, height: '100%', outlineWidth: 0, ...web },
   entradaVarias: { height: undefined, minHeight: 100, paddingTop: 10, textAlignVertical: 'top' },
   ojo: { padding: 4 },
   filaError: { flexDirection: 'row', alignItems: 'center', gap: 4, marginLeft: 12 },

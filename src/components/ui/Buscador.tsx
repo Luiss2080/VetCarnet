@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { colores, espacios, radios } from '../../ui/tokens';
 
@@ -29,6 +29,9 @@ export function Buscador({ valor, onCambiar, placeholder = 'Buscar' }: Props) {
   );
 }
 
+/** En el navegador de pruebas, sin el contorno negro del foco (el borde de la caja ya lo marca). */
+const web = Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : {};
+
 const estilos = StyleSheet.create({
   caja: {
     flexDirection: 'row',
@@ -40,5 +43,5 @@ const estilos = StyleSheet.create({
     paddingHorizontal: espacios.l,
     height: 50,
   },
-  entrada: { flex: 1, marginLeft: espacios.s, fontSize: 15, color: colores.tinta, paddingVertical: 0, minWidth: 0, height: '100%', outlineWidth: 0 },
+  entrada: { flex: 1, marginLeft: espacios.s, fontSize: 15, color: colores.tinta, paddingVertical: 0, minWidth: 0, height: '100%', outlineWidth: 0, ...web },
 });
