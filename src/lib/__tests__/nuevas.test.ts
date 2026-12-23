@@ -2,7 +2,7 @@ import { avisosDeDosis, avisosDeReclamos, avisosDeTurnos, paraTutor } from '../a
 import { aplicacionesPorMes, cumplimiento, turnosPorEstado, vacunacionPorEspecie } from '../estadisticas';
 import { agruparPorFecha, filtrarHistorial, type EventoHistorial } from '../historial';
 import { leerPreferencias, PREFERENCIAS_BASE } from '../preferencias';
-import { pasoReclamo, validarReclamo } from '../reclamos';
+import { pasoReclamo, validarReclamo, validarRespuesta } from '../reclamos';
 
 describe('avisos dentro de la app', () => {
   const hoy = '2026-03-10';
@@ -70,6 +70,11 @@ describe('reclamos', () => {
     expect(validarReclamo({ categoria: 'turnos', asunto: 'Demora', detalle: 'Esperé mucho tiempo.' })).toEqual({});
   });
   it('sigue el paso del estado', () => expect(pasoReclamo('revision')).toBe(1));
+  it('no se da por resuelto sin explicar qué se hizo', () => {
+    expect(validarRespuesta('resuelto', '  ')).toBeDefined();
+    expect(validarRespuesta('resuelto', 'Se reprogramó el turno.')).toBeUndefined();
+    expect(validarRespuesta('revision', '')).toBeUndefined();
+  });
 });
 
 describe('preferencias', () => {

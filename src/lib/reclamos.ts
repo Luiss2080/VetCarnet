@@ -36,3 +36,9 @@ export function validarReclamo(d: { categoria: string; asunto: string; detalle: 
   if (d.detalle.trim().length < 10) errores.detalle = 'Cuéntanos un poco más (al menos 10 letras).';
   return errores;
 }
+
+/** Respuesta del personal: para dar un reclamo por resuelto hay que explicar qué se hizo. */
+export function validarRespuesta(estado: EstadoReclamo, respuesta: string): string | undefined {
+  if (estado === 'resuelto' && respuesta.trim().length < 4) return 'Para darlo por resuelto, escribe qué se hizo.';
+  return undefined;
+}

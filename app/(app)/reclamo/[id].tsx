@@ -10,7 +10,7 @@ import { borrarReclamo, obtenerReclamo, responderReclamo } from '../../../src/db
 import { useDatos } from '../../../src/hooks/useDatos';
 import { fechaCorta } from '../../../src/lib/fechas';
 import { volver } from '../../../src/lib/navegacion';
-import { ESTADOS_RECLAMO, pasoReclamo, textoCategoria, type EstadoReclamo } from '../../../src/lib/reclamos';
+import { ESTADOS_RECLAMO, pasoReclamo, textoCategoria, validarRespuesta, type EstadoReclamo } from '../../../src/lib/reclamos';
 import { esPersonal } from '../../../src/lib/roles';
 import { usePermiso, useSesion } from '../../../src/lib/sesion';
 import { vacios } from '../../../src/ui/imagenes';
@@ -28,13 +28,23 @@ export default function DetalleReclamo() {
   const [estado, setEstado] = useState<EstadoReclamo>('revision');
   const [respuesta, setRespuesta] = useState('');
   const [guardando, setGuardando] = useState(false);
-  const { datos: r, error, recargar } = useDatos(() => obtenerReclamo(db, Number(id)), [db, id]);
-  const propio = r && sesion && r.cuenta_id === sesion.cuentaId;
+  const [errorRespuesta, setErrorRespuesta] = useState<string>();
+  // false = no existe o no es tuyo (el tutor solo abre los suyos); null = todavía cargando.
+  const { datos, error, recargar } = useDatos(async () => {
+    const x = await obtenerReclamo(db, Number(id));
+    if (!x || (!personal && x.cuenta_id !== sesion?.cuentaId)) return false as const;
+    return x;
+  }, [db, id, personal, sesion?.cuentaId]);
+  const r = datos || null;
 
-  if (error || (r === null && !personal) || (r && !personal && !propio)) {
+  if (error || datos === false) {
     return (
       <Pantalla encabezado={<EncabezadoApp titulo="Reclamo" onAtras={() => volver(router, '/reclamos')} />}>
-        <Aviso imagen={vacios.error} titulo="No encontramos este reclamo" mensaje="Puede que se haya borrado." accion="Volver" onAccion={() => volver(router, '/reclamos')} />
+        {error ? (
+          <Aviso imagen={vacios.error} titulo="No se pudo cargar" mensaje="Inténtalo de nuevo." accion="Reintentar" iconoAccion="refresh" onAccion={recargar} />
+        ) : (
+          <Aviso imagen={vacios.busqueda} titulo="No encontramos este reclamo" mensaje="Puede que se haya borrado." accion="Volver" onAccion={() => volver(router, '/reclamos')} />
+        )}
       </Pantalla>
     );
   }
@@ -43,17 +53,24 @@ export default function DetalleReclamo() {
     if (!r) return;
     setEstado(r.estado === 'abierto' ? 'revision' : r.estado);
     setRespuesta(r.respuesta ?? '');
+    setErrorRespuesta(undefined);
     setRespondiendo(true);
   }
 
   async function guardar() {
     if (!r) return;
+    const problema = validarRespuesta(estado, respuesta);
+    setErrorRespuesta(problema);
+    if (problema) return;
     setGuardando(true);
     try {
       await responderReclamo(db, r.id, estado, respuesta);
       setRespondiendo(false);
       dialogos.toast('Respuesta guardada: el autor la ve en sus avisos');
       recargar();
+    } catch (e) {
+      console.error(e);
+      dialogos.avisar({ titulo: 'No se pudo guardar', mensaje: 'No se pudo guardar. Intenta de nuevo.', tipo: 'error' });
     } finally {
       setGuardando(false);
     }
@@ -63,9 +80,14 @@ export default function DetalleReclamo() {
     if (!r) return;
     const ok = await dialogos.confirmar({ titulo: '¿Borrar el reclamo?', mensaje: 'Se borra con su respuesta. No se puede deshacer.', peligro: true, icono: 'trash-outline', textoAceptar: 'Borrar' });
     if (!ok) return;
-    await borrarReclamo(db, r.id);
-    dialogos.toast('Reclamo borrado', { tipo: 'info' });
-    volver(router, '/reclamos');
+    try {
+      await borrarReclamo(db, r.id);
+      dialogos.toast('Reclamo borrado', { tipo: 'info' });
+      volver(router, '/reclamos');
+    } catch (e) {
+      console.error(e);
+      dialogos.avisar({ titulo: 'No se pudo borrar', mensaje: 'Intenta de nuevo.', tipo: 'error' });
+    }
   }
 
   const paso = r ? pasoReclamo(r.estado) : 0;
@@ -127,7 +149,7 @@ export default function DetalleReclamo() {
       <HojaBase visible={respondiendo} titulo="Responder reclamo" onCerrar={() => setRespondiendo(false)}>
         <View style={{ gap: espacios.l }}>
           <Chips<EstadoReclamo> etiqueta="Estado" valor={estado} onCambiar={setEstado} opciones={ESTADOS_RECLAMO.map((e) => ({ valor: e.valor, texto: e.texto }))} />
-          <Campo etiqueta="Respuesta" icono="chatbubble-outline" placeholder="Escribe la respuesta para el autor" value={respuesta} onChangeText={setRespuesta} multiline maxLength={600} />
+          <Campo etiqueta="Respuesta" icono="chatbubble-outline" placeholder="Escribe la respuesta para el autor" value={respuesta} onChangeText={setRespuesta} multiline maxLength={600} error={errorRespuesta} />
           <BotonDegradado texto="Guardar respuesta" icono="checkmark-circle-outline" onPress={guardar} cargando={guardando} />
         </View>
       </HojaBase>
