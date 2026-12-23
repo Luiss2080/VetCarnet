@@ -9,6 +9,7 @@ import { Aparece, BotonDegradado, Campo, CuentasDemo, Hoja, ImagenAncha, useDial
 import { REDES } from '../src/config/redes';
 import { DEMO, sembrarCuentasDemo, sesionDe, verificar } from '../src/db/cuentas';
 import { validarCredenciales, type ErroresCuenta } from '../src/lib/cuenta';
+import { esperaRestante, guardarIntentos, intentosDe, intentosRestantes, registrarFallo, SIN_FALLOS, textoEspera } from '../src/lib/intentos';
 import { cargarPreferencias } from '../src/lib/preferencias';
 import { abrirSesion, recordarCuenta } from '../src/lib/sesion';
 import { cabeceras, marca } from '../src/ui/imagenes';
@@ -58,12 +59,29 @@ export default function Login() {
     setEntrando(true);
     try {
       if (__DEV__) await sembrarCuentasDemo();
-      const cuenta = await verificar(usuario, clave);
-      if (!cuenta) {
+      const previos = await intentosDe(usuario);
+      const espera = esperaRestante(previos, Date.now());
+      if (espera > 0) {
         setEntrando(false);
-        await dialogos.avisar({ titulo: 'No pudimos entrar', mensaje: 'Usuario o contraseña incorrectos.', tipo: 'error' });
+        await dialogos.avisar({ titulo: 'Demasiados intentos', mensaje: `Por seguridad, espera ${textoEspera(espera)} antes de volver a intentar con este usuario.`, tipo: 'aviso' });
         return;
       }
+      const cuenta = await verificar(usuario, clave);
+      if (!cuenta) {
+        const ahora = registrarFallo(previos, Date.now());
+        await guardarIntentos(usuario, ahora);
+        setEntrando(false);
+        const bloqueado = esperaRestante(ahora, Date.now()) > 0;
+        await dialogos.avisar({
+          titulo: bloqueado ? 'Demasiados intentos' : 'No pudimos entrar',
+          mensaje: bloqueado
+            ? `Usuario o contraseña incorrectos. Por seguridad, espera ${textoEspera(esperaRestante(ahora, Date.now()))} antes de volver a intentar.`
+            : `Usuario o contraseña incorrectos. Te quedan ${intentosRestantes(ahora)} intentos.`,
+          tipo: 'error',
+        });
+        return;
+      }
+      await guardarIntentos(usuario, SIN_FALLOS);
       await recordarCuenta(recordar ? cuenta.id : null);
       abrirSesion(await sesionDe(cuenta));
       router.replace('/');

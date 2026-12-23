@@ -4,6 +4,7 @@ import { StyleSheet, Text } from 'react-native';
 
 import { Aparece, BotonDegradado, Campo, EncabezadoApp, Hoja, Pantalla, TituloSeccion, useDialogos } from '../src/components/ui';
 import { recuperarConCodigo } from '../src/db/cuentas';
+import { esperaRestante, guardarIntentos, intentosDe, registrarFallo, SIN_FALLOS, textoEspera } from '../src/lib/intentos';
 import { normalizarCodigo } from '../src/lib/cuenta';
 import { volver } from '../src/lib/navegacion';
 import { colores, espacios } from '../src/ui/tokens';
@@ -32,8 +33,18 @@ export default function Recuperar() {
     if (Object.keys(e).length) return;
     setGuardando(true);
     try {
+      // El código también tiene límite de intentos (clave aparte de la del inicio de sesión).
+      const quien = `recuperar:${f.usuario}`;
+      const previos = await intentosDe(quien);
+      const espera = esperaRestante(previos, Date.now());
+      if (espera > 0) {
+        setErrores({ codigo: `Demasiados intentos: espera ${textoEspera(espera)}` });
+        return;
+      }
       const r = await recuperarConCodigo(f.usuario, f.codigo, f.nueva);
       setGuardando(false);
+      if (r === 'codigo-incorrecto') await guardarIntentos(quien, registrarFallo(previos, Date.now()));
+      else if (r === 'ok') await guardarIntentos(quien, SIN_FALLOS);
       if (r === 'ok') {
         await dialogos.avisar({ titulo: 'Contraseña cambiada', mensaje: 'Ya puedes iniciar sesión con tu contraseña nueva.', tipo: 'exito' });
         volver(router, '/login');
