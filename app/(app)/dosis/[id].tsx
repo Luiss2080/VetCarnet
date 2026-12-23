@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { Linking, StyleSheet, Text, View } from 'react-native';
+import { Linking, Text, View } from 'react-native';
 
 import { Aparece, Aviso, BotonContorno, BotonDegradado, BotonRedondo, Cargando, EncabezadoApp, FilaDato, Hoja, Pantalla, TituloSeccion, useDialogos } from '../../../src/components/ui';
 import { CampoFecha, ChipEstado, Miniatura } from '../../../src/components/vet';
@@ -16,7 +16,7 @@ import { volver } from '../../../src/lib/navegacion';
 import { reprogramarAvisos } from '../../../src/lib/notificaciones';
 import { usePermiso, useSesion } from '../../../src/lib/sesion';
 import { vacios } from '../../../src/ui/imagenes';
-import { colores, espacios } from '../../../src/ui/tokens';
+import { espacios } from '../../../src/ui/tokens';
 
 export default function DetalleDosis() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -100,12 +100,12 @@ export default function DetalleDosis() {
     >
       <Aparece>
         <Hoja acento relleno={espacios.xl} style={{ gap: espacios.m }}>
-          <View style={estilos.cabeza}>
+          <View className="flex-row items-center gap-[16px]">
             <Miniatura tipo={d.tipo} tamano={84} />
             <View style={{ flex: 1, gap: 6 }}>
-              <Text style={estilos.nombre}>{d.nombre}</Text>
+              <Text className="text-[22px] font-black text-tinta">{d.nombre}</Text>
               <ChipEstado estado={estado} />
-              {pendiente ? <Text style={estilos.gris}>{relativo(d.proxima!, hoy)} · {fechaLarga(d.proxima!)}</Text> : null}
+              {pendiente ? <Text className="text-[13.5px] text-gris">{relativo(d.proxima!, hoy)} · {fechaLarga(d.proxima!)}</Text> : null}
             </View>
           </View>
           <View>
@@ -149,9 +149,3 @@ export default function DetalleDosis() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  cabeza: { flexDirection: 'row', alignItems: 'center', gap: espacios.l },
-  nombre: { fontSize: 22, fontWeight: '900', color: colores.tinta },
-  gris: { fontSize: 13.5, color: colores.gris },
-});
