@@ -66,7 +66,7 @@ export default function Recuperar() {
       </Aparece>
       <Aparece indice={1}>
         <Hoja relleno={espacios.xl} style={estilos.nota}>
-          <Text style={estilos.notaTexto}>¿Trabajas en recepción o eres tutor de una mascota? Pide al veterinario titular que te ponga una contraseña nueva desde Ajustes › Equipo.</Text>
+          <Text className="text-[13.5px] text-profundo leading-[19px]">¿Trabajas en recepción o eres tutor de una mascota? Pide al veterinario titular que te ponga una contraseña nueva desde Ajustes › Equipo.</Text>
         </Hoja>
       </Aparece>
     </Pantalla>
@@ -75,5 +75,4 @@ export default function Recuperar() {
 
 const estilos = StyleSheet.create({
   nota: { backgroundColor: colores.cianSuave },
-  notaTexto: { fontSize: 13.5, color: colores.profundo, lineHeight: 19 },
 });
