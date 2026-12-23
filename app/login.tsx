@@ -1,4 +1,5 @@
 import { FontAwesome6, Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Image, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -29,7 +30,7 @@ const VENTAJAS: { icono: keyof typeof Ionicons.glyphMap; texto: string }[] = [
 export default function Login() {
   const router = useRouter();
   const dialogos = useDialogos();
-  const { top } = useSafeAreaInsets();
+  const { top, bottom } = useSafeAreaInsets();
   const [usuario, setUsuario] = useState('');
   const [clave, setClave] = useState('');
   const [recordar, setRecordar] = useState(true);
@@ -177,7 +178,9 @@ export default function Login() {
           <View style={{ flex: 1 }} />
           <View style={estilos.zonaPie}>
             <ImagenAncha source={cabeceras.pieLogin} proporcion={cabeceras.proporcionPie} accessibilityIgnoresInvertColors />
-            <View style={estilos.sobrePie}>
+            {/* Continúa el degradado del pie para que el lema y las redes queden sobre el fondo oscuro. */}
+            <LinearGradient colors={['#014158', '#0196B5']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ height: 64 + bottom }} />
+            <View style={[estilos.sobrePie, { paddingBottom: bottom }]}>
               <Text style={estilos.lemaPie}>Ninguna dosis se pasa de fecha</Text>
               <Text style={estilos.notaPie}>Síguenos en redes</Text>
               <View style={estilos.redes}>
@@ -197,10 +200,10 @@ export default function Login() {
 
 const estilos = StyleSheet.create({
   raiz: { flex: 1, backgroundColor: colores.blanco },
-  marca: { position: 'absolute', left: espacios.xl, maxWidth: '54%' },
+  marca: { position: 'absolute', left: espacios.xl, maxWidth: '50%' },
   filaMarca: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  logo: { width: 52, height: 52, borderRadius: 14 },
-  nombre: { fontSize: 28, fontWeight: '900', color: colores.profundo, letterSpacing: -0.5 },
+  logo: { width: 46, height: 46, borderRadius: 13 },
+  nombre: { fontSize: 25, fontWeight: '900', color: colores.profundo, letterSpacing: -0.5 },
   eslogan: { marginTop: 6, fontSize: 14, fontWeight: '700', color: colores.tinta, lineHeight: 19 },
   tarjeta: { marginTop: -72, marginHorizontal: espacios.l },
   filaTitulo: { flexDirection: 'row', alignItems: 'center' },
@@ -227,7 +230,7 @@ const estilos = StyleSheet.create({
   pie: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', marginTop: espacios.xl, gap: 6, flexWrap: 'wrap' },
   textoPie: { fontSize: 14, color: colores.gris },
   zonaPie: { marginTop: espacios.l },
-  sobrePie: { position: 'absolute', left: 0, right: 0, bottom: 0, top: '30%', alignItems: 'center', justifyContent: 'center', gap: 6 },
+  sobrePie: { position: 'absolute', left: 0, right: 0, bottom: 0, top: 64, alignItems: 'center', justifyContent: 'center', gap: 6 },
   lemaPie: { color: colores.blanco, fontSize: 15, fontWeight: '800', letterSpacing: 0.2 },
   notaPie: { color: 'rgba(255,255,255,0.85)', fontSize: 12.5 },
   redes: { flexDirection: 'row', gap: 10 },
