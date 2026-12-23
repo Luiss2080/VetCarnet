@@ -1,12 +1,13 @@
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 
 import { Aparece, Chips, EncabezadoApp, FilaDato, Hoja, Pantalla, TituloSeccion } from '../../src/components/ui';
 import { volver } from '../../src/lib/navegacion';
 import { marca } from '../../src/ui/imagenes';
 import { espacios } from '../../src/ui/tokens';
+import { Text } from '../../src/components/ui/Texto';
 
 type Pestana = 'acerca' | 'terminos' | 'privacidad';
 

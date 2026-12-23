@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { Platform, Text, View } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import { Aparece, Avatar, BotonDegradado, Campo, EncabezadoApp, FilaCampos, FilaDato, Hoja, OpcionHoja, Pantalla, Pulsa, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { cambiarNombre } from '../../src/db/cuentas';
@@ -13,6 +13,7 @@ import { etiquetaRol } from '../../src/lib/roles';
 import { abrirSesion, cerrarSesion, useSesion } from '../../src/lib/sesion';
 import { colores, espacios } from '../../src/ui/tokens';
 import { Ionicons } from '@expo/vector-icons';
+import { Text } from '../../src/components/ui/Texto';
 
 export default function Perfil() {
   const db = useSQLiteContext();

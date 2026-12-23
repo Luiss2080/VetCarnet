@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { AccesoRapido, Aparece, Aviso, BotonContorno, BotonRedondo, Cargando, Chip, Chips, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../../../src/components/ui';
 import { ChipEstado, ChipReserva, FilaDosis, Miniatura } from '../../../src/components/vet';
@@ -24,6 +24,7 @@ import { esPersonal } from '../../../src/lib/roles';
 import { usePermiso, useSesion } from '../../../src/lib/sesion';
 import { vacios } from '../../../src/ui/imagenes';
 import { colores, espacios } from '../../../src/ui/tokens';
+import { Text } from '../../../src/components/ui/Texto';
 
 type Pestana = 'vacunas' | 'parasitos' | 'visitas' | 'turnos';
 

@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { Image, Linking, Text, View } from 'react-native';
+import { Image, Linking, View } from 'react-native';
 
 import { Acordeon, Aparece, Buscador, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Rejilla, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { datosClinica } from '../../src/db/ajustes';
@@ -13,6 +13,7 @@ import { useSesion } from '../../src/lib/sesion';
 import { coincide } from '../../src/lib/texto';
 import { vacios } from '../../src/ui/imagenes';
 import { espacios } from '../../src/ui/tokens';
+import { Text } from '../../src/components/ui/Texto';
 
 export default function Ayuda() {
   const db = useSQLiteContext();

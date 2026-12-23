@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { colores } from '../../ui/tokens';
+import { TextInput } from './Texto';
 
 type Props = { valor: string; onCambiar: (texto: string) => void; placeholder?: string };
 

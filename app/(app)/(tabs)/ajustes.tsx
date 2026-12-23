@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Aparece, Avatar, BotonContorno, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../../../src/components/ui';
 import { datosClinica } from '../../../src/db/ajustes';
@@ -9,6 +9,7 @@ import { useFotoPerfil } from '../../../src/hooks/useFotoPerfil';
 import { etiquetaRol } from '../../../src/lib/roles';
 import { cerrarSesion, usePermiso, useSesion } from '../../../src/lib/sesion';
 import { espacios } from '../../../src/ui/tokens';
+import { Text } from '../../../src/components/ui/Texto';
 
 export default function Ajustes() {
   const db = useSQLiteContext();

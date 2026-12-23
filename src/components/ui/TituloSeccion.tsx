@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { espacios, tipografia } from '../../ui/tokens';
 import { IconoMarca } from './IconoMarca';
+import { Text } from './Texto';
 
 type Props = {
   titulo: string;

@@ -1,8 +1,9 @@
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { colores, espacios } from '../../ui/tokens';
 import { Esqueleto, EsqueletoLista } from './Esqueleto';
 import { Hoja } from './Hoja';
+import { Text } from './Texto';
 
 /** Esqueleto de carga con brillo (tarjeta de resumen y una lista); el texto queda para lectores de pantalla. */
 export function Cargando({ texto = 'Cargando…' }: { texto?: string }) {

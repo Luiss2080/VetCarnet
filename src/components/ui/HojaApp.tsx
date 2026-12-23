@@ -1,13 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Animated, Image, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View, type ImageSourcePropType } from 'react-native';
+import { Animated, Image, Modal, Platform, Pressable, ScrollView, StyleSheet, View, type ImageSourcePropType } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useEscalaTexto } from '../../lib/preferencias';
 import { colores, espacios } from '../../ui/tokens';
 import { IconoMarca, type VarianteIcono } from './IconoMarca';
 import { useReducirMovimiento } from './movimiento';
 import { Pulsa } from './Pulsa';
+import { Text } from './Texto';
 
 export type OpcionHojaDatos = {
   icono: keyof typeof Ionicons.glyphMap;
@@ -27,7 +27,6 @@ export type OpcionHojaDatos = {
 
 /** Fila de opción con ícono de marca, texto, detalle y flecha. */
 export function OpcionHoja({ icono, texto, detalle, onPress, peligro, imagen, variante, derecha, marcada }: OpcionHojaDatos) {
-  const escala = useEscalaTexto();
   const cuerpo = (
     <>
       {peligro ? (
@@ -42,11 +41,11 @@ export function OpcionHoja({ icono, texto, detalle, onPress, peligro, imagen, va
         <IconoMarca icono={icono} tamano={44} variante={variante} />
       )}
       <View className="flex-1 ml-[12px] mr-[8px]">
-        <Text className="text-[15.5px] font-extrabold text-tinta" style={[{ fontSize: 15.5 * escala }, peligro && { color: colores.peligro }]} numberOfLines={1}>
+        <Text className="text-[15.5px] font-extrabold text-tinta" style={peligro ? { color: colores.peligro } : undefined} numberOfLines={1}>
           {texto}
         </Text>
         {detalle ? (
-          <Text className="text-[13px] text-gris mt-[2px]" style={{ fontSize: 13 * escala }} numberOfLines={2}>
+          <Text className="text-[13px] text-gris mt-[2px]" numberOfLines={2}>
             {detalle}
           </Text>
         ) : null}

@@ -1,7 +1,8 @@
-import { Image, StyleSheet, Text, View, type ImageSourcePropType } from 'react-native';
+import { Image, StyleSheet, View, type ImageSourcePropType } from 'react-native';
 
 import { colores, espacios, radios } from '../../ui/tokens';
 import { Pulsa } from '../ui';
+import { Text } from '../ui/Texto';
 
 export type OpcionImagen<T extends string> = { valor: T; texto: string; imagen: ImageSourcePropType };
 

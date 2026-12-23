@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { sombra } from '../../ui/tokens';
 import { IconoMarca, type VarianteIcono } from './IconoMarca';
 import { Pulsa } from './Pulsa';
+import { Text } from './Texto';
 
 type Props = {
   icono: keyof typeof Ionicons.glyphMap;

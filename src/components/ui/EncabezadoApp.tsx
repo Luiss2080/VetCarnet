@@ -1,12 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View, type ImageSourcePropType } from 'react-native';
+import { Pressable, StyleSheet, View, type ImageSourcePropType } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { cabeceras } from '../../ui/imagenes';
 import { colores, degradados, espacios } from '../../ui/tokens';
 import { ImagenFondo } from './ImagenFondo';
+import { Text } from './Texto';
 
 type BotonRedondoProps = {
   icono: keyof typeof Ionicons.glyphMap;

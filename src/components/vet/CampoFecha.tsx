@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
 
 import { aFecha, fechaLarga, hoyISO, nombreMes } from '../../lib/fechas';
 import { colores, espacios } from '../../ui/tokens';
 import { BotonContorno, Hoja } from '../ui';
+import { Text } from '../ui/Texto';
 
 type Props = {
   etiqueta: string;

@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { RefreshControl, StyleSheet, Text, View } from 'react-native';
+import { RefreshControl, StyleSheet, View } from 'react-native';
 
 import { Anillo, GraficoBarras, GraficoDona, type Porcion } from '../../src/components/graficos';
 import { Aparece, Aviso, BotonRedondo, Cargando, Contador, EncabezadoApp, Hoja, IconoMarca, Pantalla, Rejilla, TituloSeccion, useDialogos } from '../../src/components/ui';
@@ -17,6 +17,7 @@ import { filtroTutor, useSesion } from '../../src/lib/sesion';
 import { vacios } from '../../src/ui/imagenes';
 import { useDisposicion } from '../../src/ui/responsivo';
 import { colores, espacios } from '../../src/ui/tokens';
+import { Text } from '../../src/components/ui/Texto';
 
 const COLOR_TURNO: Record<string, string> = {
   pendiente: colores.aviso,

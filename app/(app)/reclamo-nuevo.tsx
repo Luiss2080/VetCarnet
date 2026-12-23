@@ -1,7 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { Text } from 'react-native';
 
 import { Aparece, BotonDegradado, Campo, Chips, EncabezadoApp, Hoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { crearReclamo } from '../../src/db/reclamos';
@@ -10,6 +9,7 @@ import { volver } from '../../src/lib/navegacion';
 import { CATEGORIAS_RECLAMO, validarReclamo, type CategoriaReclamo } from '../../src/lib/reclamos';
 import { useSesion } from '../../src/lib/sesion';
 import { espacios } from '../../src/ui/tokens';
+import { Text } from '../../src/components/ui/Texto';
 
 export default function ReclamoNuevo() {
   const db = useSQLiteContext();

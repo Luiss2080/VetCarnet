@@ -1,9 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Text } from 'react-native';
 
 import { siguienteTanda } from '../../lib/listas';
 import { colores } from '../../ui/tokens';
 import { Pulsa } from './Pulsa';
+import { Text } from './Texto';
 
 /** Botón al pie de una lista larga: agrega la siguiente tanda de filas. No se muestra si no quedan. */
 export function VerMas({ quedan, onPress, cosa = 'registros' }: { quedan: number; onPress: () => void; cosa?: string }) {

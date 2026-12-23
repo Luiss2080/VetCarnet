@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { Linking, Text, View } from 'react-native';
+import { Linking, View } from 'react-native';
 
 import { Aparece, Aviso, BotonContorno, BotonDegradado, BotonRedondo, Cargando, EncabezadoApp, FilaDato, Hoja, Pantalla, TituloSeccion, useDialogos } from '../../../src/components/ui';
 import { CampoFecha, ChipEstado, Miniatura } from '../../../src/components/vet';
@@ -17,6 +17,7 @@ import { reprogramarAvisos } from '../../../src/lib/notificaciones';
 import { usePermiso, useSesion } from '../../../src/lib/sesion';
 import { vacios } from '../../../src/ui/imagenes';
 import { espacios } from '../../../src/ui/tokens';
+import { Text } from '../../../src/components/ui/Texto';
 
 export default function DetalleDosis() {
   const { id } = useLocalSearchParams<{ id: string }>();

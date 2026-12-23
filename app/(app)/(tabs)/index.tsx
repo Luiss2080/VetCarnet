@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useSQLiteContext, type SQLiteDatabase } from 'expo-sqlite';
 import { useState } from 'react';
-import { Image, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
 
 import { AccesoRapido, Aparece, Avatar, Aviso, BotonRedondo, Cargando, Contador, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Rejilla, Separador, TituloSeccion, useDialogos } from '../../../src/components/ui';
 import { ChipReserva, FilaDosis, FilaMascota, Miniatura } from '../../../src/components/vet';
@@ -23,6 +23,7 @@ import { etiquetaRol } from '../../../src/lib/roles';
 import { cerrarSesion, filtroTutor, useSesion, type Sesion } from '../../../src/lib/sesion';
 import { marca, vacios } from '../../../src/ui/imagenes';
 import { colores, espacios } from '../../../src/ui/tokens';
+import { Text } from '../../../src/components/ui/Texto';
 
 async function cargarInicio(db: SQLiteDatabase, filtro: number | null, hoy: string, sesion: Sesion | null) {
   const para = sesion ? destinatarios(sesion) : [];

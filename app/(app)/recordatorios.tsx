@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
-import { Linking, Pressable, Text, View } from 'react-native';
+import { Linking, Pressable, View } from 'react-native';
 
 import { Aparece, Aviso, BotonDegradado, Cargando, Chip, Chips, EncabezadoApp, Hoja, Pantalla, Separador, TituloSeccion, useDialogos, VerMas } from '../../src/components/ui';
 import { FilaDosis, Restringido } from '../../src/components/vet';
@@ -19,6 +19,7 @@ import { volver } from '../../src/lib/navegacion';
 import { estadoPermiso, pedirPermiso, reprogramarAvisos, type EstadoPermiso } from '../../src/lib/notificaciones';
 import { vacios } from '../../src/ui/imagenes';
 import { colores, espacios } from '../../src/ui/tokens';
+import { Text } from '../../src/components/ui/Texto';
 
 type Rango = '7' | '14' | '30';
 

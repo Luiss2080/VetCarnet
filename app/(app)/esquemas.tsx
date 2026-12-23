@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { Aparece, Aviso, BotonContorno, BotonDegradado, BotonRedondo, Campo, Cargando, Chips, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { Restringido, SelectorImagen } from '../../src/components/vet';
@@ -12,6 +12,7 @@ import { volver } from '../../src/lib/navegacion';
 import { leerNumero, validarEsquema, type Errores, type FormEsquema } from '../../src/lib/validacion';
 import { especies as imagenes, tratamientos, vacios } from '../../src/ui/imagenes';
 import { colores, espacios } from '../../src/ui/tokens';
+import { Text } from '../../src/components/ui/Texto';
 
 const RAPIDOS = [21, 30, 90, 180, 365];
 

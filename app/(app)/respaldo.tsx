@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Aparece, BotonContorno, BotonDegradado, EncabezadoApp, FilaDato, Hoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { Restringido } from '../../src/components/vet';
@@ -16,6 +16,7 @@ import { volver } from '../../src/lib/navegacion';
 import { reprogramarAvisos } from '../../src/lib/notificaciones';
 import { leerRespaldo, nombreArchivoRespaldo, resumenRespaldo } from '../../src/lib/respaldo';
 import { espacios } from '../../src/ui/tokens';
+import { Text } from '../../src/components/ui/Texto';
 
 export default function PantallaRespaldo() {
   return (

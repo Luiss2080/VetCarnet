@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useMemo, useState } from 'react';
-import { Image, RefreshControl, StyleSheet, Text, View } from 'react-native';
+import { Image, RefreshControl, StyleSheet, View } from 'react-native';
 
 import { Aparece, Aviso, BotonRedondo, Buscador, Cargando, EncabezadoApp, Hoja, Pantalla, Pulsa, Rejilla, Separador, TituloSeccion, useDialogos, VerMas } from '../../../src/components/ui';
 import { FilaMascota } from '../../../src/components/vet';
@@ -17,6 +17,7 @@ import { coincide } from '../../../src/lib/texto';
 import { especies as imagenes, vacios } from '../../../src/ui/imagenes';
 import { useDisposicion } from '../../../src/ui/responsivo';
 import { colores, espacios, radios } from '../../../src/ui/tokens';
+import { Text } from '../../../src/components/ui/Texto';
 
 type Estado = 'todas' | 'vencidas' | 'pronto' | 'favoritas';
 type Orden = 'nombre' | 'proxima' | 'tutor';

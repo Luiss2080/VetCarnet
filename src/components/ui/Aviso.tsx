@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Image, StyleSheet, Text, View, type ImageSourcePropType } from 'react-native';
+import { Image, StyleSheet, View, type ImageSourcePropType } from 'react-native';
 
 import { espacios } from '../../ui/tokens';
 import { BotonDegradado } from './BotonDegradado';
 import { Hoja } from './Hoja';
 import { IconoMarca } from './IconoMarca';
+import { Text } from './Texto';
 
 type Props = {
   icono?: keyof typeof Ionicons.glyphMap;

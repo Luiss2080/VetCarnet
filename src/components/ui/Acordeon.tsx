@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
-import { Animated, LayoutAnimation, Platform, Text, UIManager, View } from 'react-native';
+import { Animated, LayoutAnimation, Platform, UIManager, View } from 'react-native';
 
 import { colores } from '../../ui/tokens';
 import { useReducirMovimiento } from './movimiento';
 import { Pulsa } from './Pulsa';
+import { Text } from './Texto';
 
 if (Platform.OS === 'android') UIManager.setLayoutAnimationEnabledExperimental?.(true);
 

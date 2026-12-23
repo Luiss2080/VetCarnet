@@ -1,7 +1,8 @@
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 
 import { iniciales } from '../../lib/format';
 import { colores } from '../../ui/tokens';
+import { Text } from './Texto';
 
 type Props = { nombre: string; tamano?: number; claro?: boolean; /** Foto de perfil (data URI); sin ella van las iniciales. */ foto?: string | null };
 

@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { Linking, Pressable, Text, View } from 'react-native';
+import { Linking, Pressable, View } from 'react-native';
 
 import { Aparece, Avatar, Aviso, BotonContorno, BotonRedondo, Cargando, EncabezadoApp, FilaDato, Hoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../../../src/components/ui';
 import { FilaMascota, Restringido } from '../../../src/components/vet';
@@ -13,6 +13,7 @@ import { volver } from '../../../src/lib/navegacion';
 import { usePermiso, useSesion } from '../../../src/lib/sesion';
 import { vacios } from '../../../src/ui/imagenes';
 import { colores, espacios } from '../../../src/ui/tokens';
+import { Text } from '../../../src/components/ui/Texto';
 
 export default function PantallaTutor() {
   return (

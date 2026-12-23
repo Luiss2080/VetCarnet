@@ -1,6 +1,7 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { colores, espacios } from '../../ui/tokens';
+import { Text } from './Texto';
 
 type Props = { etiqueta: string; valor: string; destacado?: boolean; separador?: boolean };
 

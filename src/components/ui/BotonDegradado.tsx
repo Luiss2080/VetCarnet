@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
-import { ActivityIndicator, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { ActivityIndicator, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { colores, degradados, radios } from '../../ui/tokens';
 import { FondoDegradado } from './FondoDegradado';
 import { Pulsa } from './Pulsa';
+import { Text } from './Texto';
 
 type Props = {
   texto: string;

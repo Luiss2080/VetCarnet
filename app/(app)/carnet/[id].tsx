@@ -3,7 +3,7 @@ import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { Image, Linking, Platform, StyleSheet, Text, View } from 'react-native';
+import { Image, Linking, Platform, StyleSheet, View } from 'react-native';
 
 import { Aparece, Aviso, BotonContorno, BotonDegradado, Cargando, EncabezadoApp, Hoja, Pantalla, useDialogos } from '../../../src/components/ui';
 import { ChipEstado, Miniatura } from '../../../src/components/vet';
@@ -21,6 +21,7 @@ import { volver } from '../../../src/lib/navegacion';
 import { useSesion } from '../../../src/lib/sesion';
 import { carnet as imagenCarnet, marca, vacios } from '../../../src/ui/imagenes';
 import { colores, espacios } from '../../../src/ui/tokens';
+import { Text } from '../../../src/components/ui/Texto';
 
 export default function Carnet() {
   const { id } = useLocalSearchParams<{ id: string }>();

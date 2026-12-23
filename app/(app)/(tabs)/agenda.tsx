@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { Aparece, Aviso, BotonRedondo, Cargando, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Separador, TituloSeccion } from '../../../src/components/ui';
 import { ChipReserva, FilaDosis } from '../../../src/components/vet';
@@ -17,6 +17,7 @@ import { fechaVigente } from '../../../src/lib/reservas';
 import { filtroTutor, usePermiso, useSesion } from '../../../src/lib/sesion';
 import { vacios } from '../../../src/ui/imagenes';
 import { colores, espacios } from '../../../src/ui/tokens';
+import { Text } from '../../../src/components/ui/Texto';
 
 export default function Agenda() {
   const db = useSQLiteContext();

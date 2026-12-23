@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { colores } from '../../ui/tokens';
 import { Pulsa } from './Pulsa';
+import { Text } from './Texto';
 
 export type CuentaDemo = {
   /** Texto corto del chip, por ejemplo «Dueña». */

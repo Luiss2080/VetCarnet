@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Aparece, Aviso, BotonContorno, BotonDegradado, BotonRedondo, Campo, Cargando, Chip, Chips, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { Restringido } from '../../src/components/vet';
@@ -15,6 +15,7 @@ import { etiquetaRol } from '../../src/lib/roles';
 import { useSesion } from '../../src/lib/sesion';
 import { vacios } from '../../src/ui/imagenes';
 import { colores, espacios } from '../../src/ui/tokens';
+import { Text } from '../../src/components/ui/Texto';
 
 type RolEquipo = 'recepcion' | 'tutor';
 const VACIO: FormRegistro = { nombre: '', usuario: '', clave: '', confirmar: '' };

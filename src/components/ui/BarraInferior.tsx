@@ -2,11 +2,12 @@ import { Ionicons } from '@expo/vector-icons';
 import type { BottomTabBarProps } from 'expo-router/build/layouts/Tabs';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useState } from 'react';
-import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colores, degradados } from '../../ui/tokens';
 import { useReducirMovimiento } from './movimiento';
+import { Text } from './Texto';
 
 /** Ícono de pestaña que salta con resorte al activarse. */
 function IconoPestana({ nombre, activa }: { nombre: keyof typeof Ionicons.glyphMap; activa: boolean }) {

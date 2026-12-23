@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useMemo, useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Aparece, BotonDegradado, Campo, Cargando, Chips, EncabezadoApp, FilaCampos, Hoja, OpcionHoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { CampoFecha, Restringido, SelectorImagen } from '../../src/components/vet';
@@ -15,6 +15,7 @@ import { volver } from '../../src/lib/navegacion';
 import { leerNumero, validarMascota, type Errores, type FormMascota } from '../../src/lib/validacion';
 import { especies as imagenes } from '../../src/ui/imagenes';
 import { colores, espacios } from '../../src/ui/tokens';
+import { Text } from '../../src/components/ui/Texto';
 
 const VACIO: FormMascota = {
   tutorId: '',

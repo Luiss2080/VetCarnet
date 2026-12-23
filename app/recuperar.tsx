@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { Aparece, BotonDegradado, Campo, EncabezadoApp, Hoja, Pantalla, TituloSeccion, useDialogos } from '../src/components/ui';
 import { recuperarConCodigo } from '../src/db/cuentas';
@@ -8,6 +8,7 @@ import { esperaRestante, guardarIntentos, intentosDe, registrarFallo, SIN_FALLOS
 import { normalizarCodigo } from '../src/lib/cuenta';
 import { volver } from '../src/lib/navegacion';
 import { colores, espacios } from '../src/ui/tokens';
+import { Text } from '../src/components/ui/Texto';
 
 type Form = { usuario: string; codigo: string; nueva: string; confirmar: string };
 

@@ -2,7 +2,7 @@ import { FontAwesome6, Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Image, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Aparece, BotonDegradado, Campo, CuentasDemo, Hoja, ImagenAncha, useDialogos, type CuentaDemo } from '../src/components/ui';
@@ -14,6 +14,7 @@ import { cargarPreferencias } from '../src/lib/preferencias';
 import { abrirSesion, recordarCuenta } from '../src/lib/sesion';
 import { cabeceras, marca } from '../src/ui/imagenes';
 import { colores, espacios } from '../src/ui/tokens';
+import { Text } from '../src/components/ui/Texto';
 
 /** Cuentas sembradas en la base local para probar cada rol (docs/CREDENCIALES.md). */
 const CUENTAS_DEMO: CuentaDemo[] = [

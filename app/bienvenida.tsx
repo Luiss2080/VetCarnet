@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Animated, Image, Platform, Pressable, StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { Animated, Image, Platform, Pressable, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BotonDegradado } from '../src/components/ui';
@@ -11,6 +11,7 @@ import { useSesion } from '../src/lib/sesion';
 import { bienvenida, proporcionBienvenida } from '../src/ui/imagenes';
 import { useDisposicion } from '../src/ui/responsivo';
 import { colores, espacios } from '../src/ui/tokens';
+import { Text } from '../src/components/ui/Texto';
 
 const PASOS = [
   { titulo: 'El carnet siempre a mano', texto: 'Fichas de cada mascota con sus vacunas, lotes y visitas. Compártelo en PDF cuando lo pidan.' },

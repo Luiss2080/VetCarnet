@@ -1,10 +1,11 @@
 import { useRouter } from 'expo-router';
-import { Switch, Text, View } from 'react-native';
+import { Switch, View } from 'react-native';
 
 import { Aparece, Chips, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { volver } from '../../src/lib/navegacion';
-import { cambiarPreferencias, usePreferencias } from '../../src/lib/preferencias';
+import { cambiarPreferencias, TAMANOS_TEXTO, usePreferencias, type TamanoTexto } from '../../src/lib/preferencias';
 import { colores, espacios } from '../../src/ui/tokens';
+import { Text } from '../../src/components/ui/Texto';
 
 function Interruptor({ valor, onCambiar, etiqueta }: { valor: boolean; onCambiar: (v: boolean) => void; etiqueta: string }) {
   return <Switch value={valor} onValueChange={onCambiar} accessibilityLabel={etiqueta} trackColor={{ true: colores.secundario, false: colores.linea }} thumbColor={colores.blanco} />;
@@ -48,12 +49,14 @@ export default function Preferencias() {
           <View className="px-[4px] pt-[8px] pb-[4px]">
             <TituloSeccion titulo="Pantalla" icono="phone-portrait" />
           </View>
-          <OpcionHoja
-            icono="text"
-            texto="Texto más grande"
-            detalle="Agranda los textos de listas y fichas"
-            derecha={<Interruptor etiqueta="Texto más grande" valor={p.textoGrande} onCambiar={(v) => cambiarPreferencias({ textoGrande: v })} />}
+          <Text className="text-[13px] font-extrabold text-gris mt-[4px] mb-[8px] ml-[4px]">Tamaño del texto (toda la app)</Text>
+          <Chips<TamanoTexto>
+            etiqueta="Tamaño del texto"
+            valor={p.texto}
+            onCambiar={(v) => cambiarPreferencias({ texto: v })}
+            opciones={TAMANOS_TEXTO.map((t) => ({ valor: t.valor, texto: t.texto, icono: 'text' as const }))}
           />
+          <Text className="text-[14px] text-tinta mt-[10px] mb-[4px] ml-[4px] leading-[20px]">Así se ve el texto de las fichas y las listas.</Text>
           <Separador />
           <OpcionHoja
             icono="pause-circle"
@@ -79,7 +82,7 @@ export default function Preferencias() {
             variante="oscuro"
             onPress={async () => {
               const previas = { ...p };
-              await cambiarPreferencias({ avisosApp: true, reducirAnimaciones: false, diasRecordatorio: 7, textoGrande: false });
+              await cambiarPreferencias({ avisosApp: true, reducirAnimaciones: false, diasRecordatorio: 7, texto: 'normal' });
               dialogos.toast('Preferencias restablecidas', { accion: 'Deshacer', onAccion: () => cambiarPreferencias(previas) });
             }}
           />

@@ -1,7 +1,7 @@
 import { avisosDeDosis, avisosDeReclamos, avisosDeTurnos, paraTutor } from '../avisos';
 import { aplicacionesPorMes, cumplimiento, turnosPorEstado, vacunacionPorEspecie } from '../estadisticas';
 import { agruparPorFecha, filtrarHistorial, type EventoHistorial } from '../historial';
-import { leerPreferencias, PREFERENCIAS_BASE } from '../preferencias';
+import { escalaDe, leerPreferencias, PREFERENCIAS_BASE } from '../preferencias';
 import { pasoReclamo, validarReclamo, validarRespuesta } from '../reclamos';
 
 describe('avisos dentro de la app', () => {
@@ -80,6 +80,16 @@ describe('reclamos', () => {
 describe('preferencias', () => {
   it('descarta valores desconocidos y JSON roto', () => {
     expect(leerPreferencias('{roto')).toEqual(PREFERENCIAS_BASE);
-    expect(leerPreferencias(JSON.stringify({ diasRecordatorio: 99, textoGrande: true }))).toMatchObject({ diasRecordatorio: 7, textoGrande: true, avisosApp: true });
+    expect(leerPreferencias(JSON.stringify({ diasRecordatorio: 99, textoGrande: true }))).toMatchObject({ diasRecordatorio: 7, texto: 'grande', avisosApp: true });
+    expect(leerPreferencias(JSON.stringify({ texto: 'muy-grande', tema: 'oscuro' }))).toMatchObject({ texto: 'muy-grande', tema: 'oscuro' });
+    expect(leerPreferencias(JSON.stringify({ texto: 'enorme', tema: 'violeta' }))).toMatchObject({ texto: 'normal', tema: 'claro' });
+  });
+});
+
+describe('tamaño del texto', () => {
+  it('cada tamaño escala más que el anterior', () => {
+    expect(escalaDe('normal')).toBe(1);
+    expect(escalaDe('grande')).toBeGreaterThan(1);
+    expect(escalaDe('muy-grande')).toBeGreaterThan(escalaDe('grande'));
   });
 });

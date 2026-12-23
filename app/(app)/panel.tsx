@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Aparece, Aviso, Cargando, EncabezadoApp, Hoja, IconoMarca, OpcionHoja, Pantalla, Separador, TituloSeccion } from '../../src/components/ui';
 import { Restringido } from '../../src/components/vet';
@@ -16,6 +16,7 @@ import { fechaVigente } from '../../src/lib/reservas';
 import { volver } from '../../src/lib/navegacion';
 import { vacios } from '../../src/ui/imagenes';
 import { colores, espacios } from '../../src/ui/tokens';
+import { Text } from '../../src/components/ui/Texto';
 
 export default function PantallaPanel() {
   return (

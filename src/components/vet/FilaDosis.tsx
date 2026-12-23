@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import type { Dosis } from '../../db/tipos';
 import { estadoDosis } from '../../lib/carnet';
@@ -9,6 +9,7 @@ import { colores } from '../../ui/tokens';
 import { Pulsa } from '../ui';
 import { ChipEstado } from './ChipEstado';
 import { Miniatura } from './Miniatura';
+import { Text } from '../ui/Texto';
 
 type Props = {
   d: Dosis;

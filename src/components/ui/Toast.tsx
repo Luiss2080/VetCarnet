@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
-import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useReducirMovimiento } from './movimiento';
+import { Text } from './Texto';
 
 export type DatosToast = { id: number; mensaje: string; tipo?: 'exito' | 'info' | 'error'; accion?: string; onAccion?: () => void };
 

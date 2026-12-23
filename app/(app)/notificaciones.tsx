@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter, type Href } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { RefreshControl, Text, View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 
 import { AccionesFila, Aparece, Aviso, BotonRedondo, Chips, Deslizable, EncabezadoApp, EsqueletoLista, Hoja, Pantalla, Pulsa, Separador, TituloSeccion, useDialogos, VerMas } from '../../src/components/ui';
 import { destinatarios, listarAvisos, marcarLeido, marcarTodosLeidos, ocultarAviso, restaurarAviso, sincronizarAvisos, type Aviso as AvisoApp } from '../../src/db/avisos';
@@ -15,6 +15,7 @@ import { usePreferencias } from '../../src/lib/preferencias';
 import { useSesion } from '../../src/lib/sesion';
 import { vacios } from '../../src/ui/imagenes';
 import { colores, espacios } from '../../src/ui/tokens';
+import { Text } from '../../src/components/ui/Texto';
 
 type Filtro = 'todos' | 'no-leidos' | 'dosis' | 'turno' | 'reclamo';
 

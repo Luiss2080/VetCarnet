@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Aparece, Aviso, BotonDegradado, Campo, Cargando, Chips, EncabezadoApp, Hoja, OpcionHoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { CampoFecha, Miniatura } from '../../src/components/vet';
@@ -16,6 +16,7 @@ import { MAXIMO_DIAS_RESERVA, validarFechaReserva } from '../../src/lib/reservas
 import { filtroTutor, useSesion } from '../../src/lib/sesion';
 import { vacios } from '../../src/ui/imagenes';
 import { colores, espacios } from '../../src/ui/tokens';
+import { Text } from '../../src/components/ui/Texto';
 
 export default function NuevaReserva() {
   const params = useLocalSearchParams<{ mascota?: string }>();

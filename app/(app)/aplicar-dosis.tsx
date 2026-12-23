@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { Aparece, Aviso, BotonDegradado, Campo, Cargando, EncabezadoApp, FilaCampos, Hoja, OpcionHoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { CampoFecha, Miniatura, Restringido, SelectorImagen } from '../../src/components/vet';
@@ -21,6 +21,7 @@ import { useSesion } from '../../src/lib/sesion';
 import { leerNumero, validarDosis, type Errores, type FormDosis } from '../../src/lib/validacion';
 import { tratamientos, vacios } from '../../src/ui/imagenes';
 import { colores, espacios } from '../../src/ui/tokens';
+import { Text } from '../../src/components/ui/Texto';
 
 export default function PantallaAplicarDosis() {
   return (

@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Animated, PanResponder, Platform, Pressable, Text, View } from 'react-native';
+import { Animated, PanResponder, Platform, Pressable, View } from 'react-native';
 
 import { colores } from '../../ui/tokens';
+import { Text } from './Texto';
 
 type AccionDeslizar = { icono: keyof typeof Ionicons.glyphMap; texto: string; color: string; onPress: () => void };
 

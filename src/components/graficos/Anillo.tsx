@@ -1,8 +1,9 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
 
 import { colores } from '../../ui/tokens';
 import { useProgreso } from './progreso';
+import { Text } from '../ui/Texto';
 
 type Props = { porcentaje: number; tamano?: number; grosor?: number; etiqueta: string };
 

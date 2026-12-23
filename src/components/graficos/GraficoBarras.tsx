@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Text, View, type LayoutChangeEvent } from 'react-native';
+import { View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Defs, G, LinearGradient, Line, Rect, Stop, Text as SvgText } from 'react-native-svg';
 
 import { colores } from '../../ui/tokens';
 import { useProgreso } from './progreso';
+import { Text } from '../ui/Texto';
 
 export type Barra = { clave: string; etiqueta: string; valor: number; /** Parte resaltada dentro de la barra (por ejemplo, «al día»). */ parte?: number };
 

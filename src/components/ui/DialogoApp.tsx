@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
 
 import { espacios, radios } from '../../ui/tokens';
 import { BotonDegradado } from './BotonDegradado';
 import { Hoja } from './Hoja';
 import { IconoMarca, type VarianteIcono } from './IconoMarca';
+import { Text } from './Texto';
 
 type Props = {
   visible: boolean;

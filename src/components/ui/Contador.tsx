@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Text, type StyleProp, type TextStyle } from 'react-native';
+import { type StyleProp, type TextStyle } from 'react-native';
 
 import { useReducirMovimiento } from './movimiento';
+import { Text } from './Texto';
 
 type Props = {
   valor: number;

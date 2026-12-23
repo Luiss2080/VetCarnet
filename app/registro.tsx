@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Aparece, BotonDegradado, Campo, EncabezadoApp, Hoja, Pantalla, TituloSeccion, useDialogos } from '../src/components/ui';
 import { crearVeterinario, ERROR_USUARIO_TOMADO, sesionDe } from '../src/db/cuentas';
@@ -8,6 +8,7 @@ import { validarRegistro, type ErroresRegistro, type FormRegistro } from '../src
 import { abrirSesion, recordarCuenta } from '../src/lib/sesion';
 import { volver } from '../src/lib/navegacion';
 import { colores, espacios } from '../src/ui/tokens';
+import { Text } from '../src/components/ui/Texto';
 
 export default function Registro() {
   const router = useRouter();

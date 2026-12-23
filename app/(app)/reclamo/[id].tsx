@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Aparece, Aviso, BotonContorno, BotonDegradado, BotonRedondo, Campo, Cargando, Chips, EncabezadoApp, FilaDato, Hoja, HojaBase, Pantalla, TituloSeccion, useDialogos } from '../../../src/components/ui';
 import { ChipReclamo } from '../../../src/components/vet';
@@ -15,6 +15,7 @@ import { esPersonal } from '../../../src/lib/roles';
 import { usePermiso, useSesion } from '../../../src/lib/sesion';
 import { vacios } from '../../../src/ui/imagenes';
 import { colores, espacios } from '../../../src/ui/tokens';
+import { Text } from '../../../src/components/ui/Texto';
 
 export default function DetalleReclamo() {
   const { id } = useLocalSearchParams<{ id: string }>();

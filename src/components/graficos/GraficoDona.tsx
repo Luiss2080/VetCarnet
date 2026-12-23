@@ -1,9 +1,10 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, G } from 'react-native-svg';
 
 import { colores } from '../../ui/tokens';
 import { Punto } from './GraficoBarras';
 import { useProgreso } from './progreso';
+import { Text } from '../ui/Texto';
 
 export type Porcion = { clave: string; etiqueta: string; valor: number; color: string };
 
