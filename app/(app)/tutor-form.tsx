@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
 
-import { Aparece, BotonDegradado, Campo, Cargando, EncabezadoApp, Hoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
+import { Aparece, BotonDegradado, Campo, Cargando, EncabezadoApp, FilaCampos, Hoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { Restringido } from '../../src/components/vet';
 import { guardarTutor, obtenerTutor } from '../../src/db/mascotas';
 import { useAvisoCambios } from '../../src/hooks/useAvisoCambios';
@@ -76,8 +76,10 @@ function TutorForm() {
         <Aparece>
           <Hoja relleno={espacios.xl} style={{ gap: espacios.l }}>
             <TituloSeccion titulo="Datos del tutor" subtitulo="Datos mínimos: se pueden borrar cuando quieras" />
-            <Campo etiqueta="Nombre y apellido" icono="person-outline" placeholder="Carlos Ríos" value={f.nombre} onChangeText={set('nombre')} error={errores.nombre} autoCapitalize="words" />
-            <Campo etiqueta="Teléfono (WhatsApp)" icono="call-outline" placeholder="70012345" value={f.telefono} onChangeText={set('telefono')} error={errores.telefono} keyboardType="phone-pad" ayuda="8 dígitos; se agrega el 591 al escribir por WhatsApp" />
+            <FilaCampos>
+              <Campo etiqueta="Nombre y apellido" icono="person-outline" placeholder="Carlos Ríos" value={f.nombre} onChangeText={set('nombre')} error={errores.nombre} autoCapitalize="words" />
+              <Campo etiqueta="Teléfono (WhatsApp)" icono="call-outline" placeholder="70012345" value={f.telefono} onChangeText={set('telefono')} error={errores.telefono} keyboardType="phone-pad" ayuda="8 dígitos; se agrega el 591 al escribir por WhatsApp" />
+            </FilaCampos>
             <Campo etiqueta="Dirección" icono="location-outline" placeholder="Opcional" value={f.direccion} onChangeText={set('direccion')} error={errores.direccion} autoCapitalize="sentences" />
           </Hoja>
         </Aparece>
