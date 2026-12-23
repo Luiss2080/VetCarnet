@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Animated, Image, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View, type ImageSourcePropType } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useEscalaTexto } from '../../lib/preferencias';
 import { ANCHO_HOJA } from '../../ui/responsivo';
 import { colores, espacios, radios } from '../../ui/tokens';
 import { IconoMarca, type VarianteIcono } from './IconoMarca';
@@ -27,6 +28,7 @@ export type OpcionHojaDatos = {
 
 /** Fila de opción con ícono de marca, texto, detalle y flecha. */
 export function OpcionHoja({ icono, texto, detalle, onPress, peligro, imagen, variante, derecha, marcada }: OpcionHojaDatos) {
+  const escala = useEscalaTexto();
   const cuerpo = (
     <>
       {peligro ? (
@@ -41,11 +43,11 @@ export function OpcionHoja({ icono, texto, detalle, onPress, peligro, imagen, va
         <IconoMarca icono={icono} tamano={44} variante={variante} />
       )}
       <View style={estilos.textos}>
-        <Text style={[estilos.texto, peligro && { color: colores.peligro }]} numberOfLines={1}>
+        <Text style={[estilos.texto, { fontSize: 15.5 * escala }, peligro && { color: colores.peligro }]} numberOfLines={1}>
           {texto}
         </Text>
         {detalle ? (
-          <Text style={estilos.detalle} numberOfLines={2}>
+          <Text style={[estilos.detalle, { fontSize: 13 * escala }]} numberOfLines={2}>
             {detalle}
           </Text>
         ) : null}
