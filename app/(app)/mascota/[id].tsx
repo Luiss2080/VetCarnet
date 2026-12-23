@@ -4,23 +4,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
 import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import {
-  AccesoRapido,
-  Aparece,
-  Aviso,
-  BotonContorno,
-  BotonRedondo,
-  Cargando,
-  Chip,
-  Chips,
-  EncabezadoApp,
-  Hoja,
-  OpcionHoja,
-  Pantalla,
-  Separador,
-  TituloSeccion,
-  useDialogos,
-} from '../../../src/components/ui';
+import { AccesoRapido, Aparece, Aviso, BotonContorno, BotonRedondo, Cargando, Chip, Chips, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../../../src/components/ui';
 import { ChipEstado, ChipReserva, FilaDosis, Miniatura } from '../../../src/components/vet';
 import { datosClinica } from '../../../src/db/ajustes';
 import { dosisDeMascota } from '../../../src/db/dosis';
@@ -205,31 +189,31 @@ export default function DetalleMascota() {
     >
       <Aparece>
         <Hoja acento relleno={espacios.xl} style={{ gap: espacios.l }}>
-          <View style={estilos.cabeza}>
+          <View className="flex-row items-center gap-[16px]">
             <Pressable onPress={gestiona ? opcionesFoto : undefined} disabled={!gestiona} accessibilityRole="button" accessibilityLabel={gestiona ? `Cambiar foto de ${m.nombre}` : m.nombre}>
               <Miniatura especie={m.especie} foto={m.foto} tamano={92} />
               {gestiona ? (
-                <View style={estilos.camara}>
+                <View className="absolute right-0 bottom-0 w-[30px] h-[30px] rounded-[15px] bg-acento items-center justify-center border-[2px] border-white">
                   <Ionicons name="camera" size={15} color={colores.blanco} />
                 </View>
               ) : null}
             </Pressable>
             <View style={{ flex: 1, gap: 6 }}>
-              <Text style={estilos.nombre} numberOfLines={1}>
+              <Text className="text-[26px] font-black text-tinta" numberOfLines={1}>
                 {m.nombre}
               </Text>
-              <View style={estilos.chips}>
+              <View className="flex-row flex-wrap gap-[6px]">
                 <ChipEstado estado={estado} texto={estado === 'sin-dosis' ? 'Carnet sin dosis' : undefined} />
                 <Chip tono="neutro" icono={m.sexo === 'hembra' ? 'female' : m.sexo === 'macho' ? 'male' : 'help'} texto={textoSexo(m.sexo)} />
               </View>
               {proxima ? (
-                <Text style={estilos.gris}>
-                  Próxima: <Text style={estilos.fuerte}>{proxima.nombre}</Text> el {fechaCorta(proxima.proxima)}
+                <Text className="text-[13.5px] text-gris">
+                  Próxima: <Text className="font-extrabold text-tinta">{proxima.nombre}</Text> el {fechaCorta(proxima.proxima)}
                 </Text>
               ) : null}
             </View>
           </View>
-          <View style={estilos.datos}>
+          <View className="flex-row flex-wrap bg-fondo rounded-boton py-[8px]">
             {(
               [
                 ['Edad', edad(m.nacimiento, hoy)],
@@ -238,32 +222,32 @@ export default function DetalleMascota() {
                 ['Nació', m.nacimiento ? fechaCorta(m.nacimiento) : 'Sin dato'],
               ] as const
             ).map(([e, v]) => (
-              <View key={e} style={estilos.dato}>
-                <Text style={estilos.datoEtiqueta}>{e}</Text>
-                <Text style={estilos.datoValor} numberOfLines={1}>
+              <View key={e} className="w-[50%] py-[8px] px-[16px]">
+                <Text className="text-[12px] text-gris font-bold uppercase tracking-[0.4px]">{e}</Text>
+                <Text className="text-[15.5px] font-extrabold text-tinta mt-[2px]" numberOfLines={1}>
                   {v}
                 </Text>
               </View>
             ))}
           </View>
           {personal ? (
-            <View style={estilos.tutor}>
+            <View className="flex-row items-center gap-[8px] border-t pt-[16px]" style={estilos.tutor}>
               <Pressable
                 style={{ flex: 1 }}
                 accessibilityRole="button"
                 accessibilityLabel={`Ver ficha de ${m.tutor}`}
                 onPress={() => router.push({ pathname: '/tutor/[id]', params: { id: m.dueno_id } })}
               >
-                <Text style={estilos.datoEtiqueta}>Tutor/a</Text>
-                <Text style={estilos.datoValor}>{m.tutor}</Text>
-                <Text style={estilos.gris}>{m.telefono || 'Sin teléfono'}</Text>
+                <Text className="text-[12px] text-gris font-bold uppercase tracking-[0.4px]">Tutor/a</Text>
+                <Text className="text-[15.5px] font-extrabold text-tinta mt-[2px]">{m.tutor}</Text>
+                <Text className="text-[13.5px] text-gris">{m.telefono || 'Sin teléfono'}</Text>
               </Pressable>
               {m.telefono ? (
                 <>
-                  <Pressable onPress={() => Linking.openURL(`tel:${m.telefono}`)} accessibilityRole="button" accessibilityLabel={`Llamar a ${m.tutor}`} style={estilos.contacto}>
+                  <Pressable onPress={() => Linking.openURL(`tel:${m.telefono}`)} accessibilityRole="button" accessibilityLabel={`Llamar a ${m.tutor}`} className="w-[46px] h-[46px] rounded-[23px] bg-cian-claro items-center justify-center">
                     <Ionicons name="call" size={20} color={colores.oscuro} />
                   </Pressable>
-                  <Pressable onPress={whatsapp} accessibilityRole="button" accessibilityLabel={`Escribir a ${m.tutor} por WhatsApp`} style={[estilos.contacto, estilos.contactoVerde]}>
+                  <Pressable onPress={whatsapp} accessibilityRole="button" accessibilityLabel={`Escribir a ${m.tutor} por WhatsApp`} className="w-[46px] h-[46px] rounded-[23px] bg-cian-claro items-center justify-center bg-[#D1FAE5]">
                     <Ionicons name="logo-whatsapp" size={21} color={colores.exitoOscuro} />
                   </Pressable>
                 </>
@@ -277,14 +261,14 @@ export default function DetalleMascota() {
         <Aparece indice={1}>
           <Hoja relleno={espacios.l} style={estilos.nota}>
             <Ionicons name="information-circle" size={22} color={colores.oscuro} />
-            <Text style={estilos.notaTexto}>
+            <Text className="flex-1 text-[13.5px] text-profundo leading-[19px]">
               Dos mascotas pueden llamarse igual: también está {iguales.map((x) => `${x.nombre} (${textoEspecie(x.especie).toLowerCase()} de ${x.tutor})`).join(', ')}. Revisa el tutor antes de aplicar una dosis.
             </Text>
           </Hoja>
         </Aparece>
       ) : null}
 
-      <Aparece indice={2} style={estilos.accesos}>
+      <Aparece indice={2} className="flex-row gap-[12px]">
         {aplica ? (
           <AccesoRapido icono="eyedrop" titulo="Aplicar" subtitulo="vacuna o dosis" onPress={() => router.push({ pathname: '/aplicar-dosis', params: { mascota: m.id } })} />
         ) : null}
@@ -323,13 +307,13 @@ export default function DetalleMascota() {
                       texto={v.motivo}
                       detalle={[fechaCorta(v.fecha), v.diagnostico, v.tratamiento].filter(Boolean).join(' · ')}
                       onPress={aplica ? () => router.push({ pathname: '/visita-form', params: { mascota: m.id, id: v.id } }) : undefined}
-                      derecha={<Text style={estilos.monto}>{formatearMonto(v.costo)}</Text>}
+                      derecha={<Text className="text-[14px] font-extrabold text-tinta">{formatearMonto(v.costo)}</Text>}
                     />
                   </View>
                 ))}
-                <View style={estilos.total}>
-                  <Text style={estilos.gris}>Total en consultas</Text>
-                  <Text style={estilos.totalValor}>{formatearMonto(total)}</Text>
+                <View className="flex-row justify-between items-center border-t pt-[12px]" style={estilos.total}>
+                  <Text className="text-[13.5px] text-gris">Total en consultas</Text>
+                  <Text className="text-[17px] font-black text-tinta">{formatearMonto(total)}</Text>
                 </View>
               </>
             )
@@ -373,7 +357,7 @@ export default function DetalleMascota() {
         <Aparece indice={4}>
           <TituloSeccion titulo="Notas" />
           <Hoja relleno={espacios.l} style={{ marginTop: espacios.m }}>
-            <Text style={estilos.notas}>{m.notas}</Text>
+            <Text className="text-[14.5px] text-tinta leading-[21px]">{m.notas}</Text>
           </Hoja>
         </Aparece>
       ) : null}
@@ -388,24 +372,7 @@ export default function DetalleMascota() {
 }
 
 const estilos = StyleSheet.create({
-  camara: { position: 'absolute', right: 0, bottom: 0, width: 30, height: 30, borderRadius: 15, backgroundColor: colores.acento, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colores.blanco },
-  cabeza: { flexDirection: 'row', alignItems: 'center', gap: espacios.l },
-  nombre: { fontSize: 26, fontWeight: '900', color: colores.tinta },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  gris: { fontSize: 13.5, color: colores.gris },
-  fuerte: { fontWeight: '800', color: colores.tinta },
-  datos: { flexDirection: 'row', flexWrap: 'wrap', backgroundColor: colores.fondo, borderRadius: 18, paddingVertical: espacios.s },
-  dato: { width: '50%', paddingVertical: espacios.s, paddingHorizontal: espacios.l },
-  datoEtiqueta: { fontSize: 12, color: colores.gris, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.4 },
-  datoValor: { fontSize: 15.5, fontWeight: '800', color: colores.tinta, marginTop: 2 },
-  tutor: { flexDirection: 'row', alignItems: 'center', gap: espacios.s, borderTopWidth: 1, borderTopColor: colores.linea, paddingTop: espacios.l },
-  contacto: { width: 46, height: 46, borderRadius: 23, backgroundColor: colores.cianClaro, alignItems: 'center', justifyContent: 'center' },
-  contactoVerde: { backgroundColor: '#D1FAE5' },
+  tutor: { borderTopColor: colores.linea },
   nota: { flexDirection: 'row', gap: espacios.m, backgroundColor: colores.cianSuave, borderWidth: 1, borderColor: colores.bordeCian },
-  notaTexto: { flex: 1, fontSize: 13.5, color: colores.profundo, lineHeight: 19 },
-  accesos: { flexDirection: 'row', gap: espacios.m },
-  monto: { fontSize: 14, fontWeight: '800', color: colores.tinta },
-  total: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTopWidth: 1, borderTopColor: colores.linea, paddingTop: espacios.m },
-  totalValor: { fontSize: 17, fontWeight: '900', color: colores.tinta },
-  notas: { fontSize: 14.5, color: colores.tinta, lineHeight: 21 },
+  total: { borderTopColor: colores.linea },
 });
