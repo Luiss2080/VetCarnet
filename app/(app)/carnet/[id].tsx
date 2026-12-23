@@ -34,7 +34,7 @@ export default function Carnet() {
   const { datos, error, recargar } = useDatos(async (): Promise<DatosCarnet | false> => {
     const m = await obtenerMascota(db, Number(id));
     if (!m || (sesion?.rol === 'tutor' && m.dueno_id !== sesion.duenoId)) return false;
-    const [dosis, clinica] = await Promise.all([dosisDeMascota(db, m.id), datosClinica(db, sesion?.titular)]);
+    const [dosis, clinica] = await Promise.all([dosisDeMascota(db, m.id), datosClinica(db)]);
     return { clinica, mascota: m, dosis: [...dosis].reverse(), hoy };
   }, [db, id, sesion?.rol, sesion?.duenoId, hoy]);
 

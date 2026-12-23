@@ -31,7 +31,7 @@ export default function DetalleDosis() {
   const { datos, error, recargar } = useDatos(async () => {
     const d = await obtenerDosis(db, dosisId);
     if (!d || (sesion?.rol === 'tutor' && d.dueno_id !== sesion.duenoId)) return false as const;
-    return { d, clinica: await datosClinica(db, sesion?.titular) };
+    return { d, clinica: await datosClinica(db) };
   }, [db, dosisId, sesion?.rol, sesion?.duenoId]);
 
   const atras = () => volver(router);

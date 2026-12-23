@@ -35,7 +35,7 @@ export default function DetalleReserva() {
   const { datos, error, recargar } = useDatos(async () => {
     const r = await obtenerReserva(db, Number(id));
     if (!r || (sesion?.rol === 'tutor' && r.dueno_id !== sesion.duenoId)) return false as const;
-    return { r, clinica: await datosClinica(db, sesion?.titular) };
+    return { r, clinica: await datosClinica(db) };
   }, [db, id, sesion?.rol, sesion?.duenoId]);
 
   const atras = () => volver(router, '/reservas');

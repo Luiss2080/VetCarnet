@@ -33,9 +33,9 @@ import { cerrarSesion, filtroTutor, useSesion } from '../../../src/lib/sesion';
 import { marca, vacios } from '../../../src/ui/imagenes';
 import { colores, espacios } from '../../../src/ui/tokens';
 
-async function cargarInicio(db: SQLiteDatabase, filtro: number | null, hoy: string, titular?: string) {
+async function cargarInicio(db: SQLiteDatabase, filtro: number | null, hoy: string) {
   const [clinica, mascotas, pendientes, ultimas, turnosHoy, porResponder, proximosTurnos] = await Promise.all([
-    datosClinica(db, titular),
+    datosClinica(db),
     listarMascotas(db, filtro),
     dosisPendientes(db, { hasta: sumarDias(hoy, 7), duenoId: filtro }),
     ultimasAplicaciones(db, 4, filtro),
@@ -55,7 +55,7 @@ export default function Inicio() {
   const filtro = filtroTutor(sesion);
   const hoy = hoyISO();
 
-  const { datos, error, recargar } = useDatos(() => cargarInicio(db, filtro, hoy, sesion?.titular), [db, filtro, hoy, sesion?.titular]);
+  const { datos, error, recargar } = useDatos(() => cargarInicio(db, filtro, hoy), [db, filtro, hoy]);
 
   async function salir() {
     const ok = await dialogos.confirmar({ titulo: '¿Cerrar sesión?', mensaje: 'Los datos quedan guardados en este teléfono.', icono: 'log-out-outline' });

@@ -20,7 +20,7 @@ export default function Ajustes() {
   const respaldo = usePermiso('respaldo');
   const personal = usePermiso('verRecordatorios');
   const panel = usePermiso('verPanel');
-  const { datos } = useDatos(() => datosClinica(db, sesion?.titular), [db, sesion?.titular]);
+  const { datos } = useDatos(() => datosClinica(db), [db]);
 
   async function salir() {
     const ok = await dialogos.confirmar({ titulo: '¿Cerrar sesión?', mensaje: 'Los datos quedan guardados en este teléfono.', icono: 'log-out-outline', textoAceptar: 'Cerrar sesión' });

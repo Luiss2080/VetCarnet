@@ -63,7 +63,7 @@ export default function DetalleMascota() {
       totalVisitas(db, mascotaId),
       reservasDeMascota(db, mascotaId),
       personal ? homonimas(db, m.nombre, m.id) : Promise.resolve([]),
-      datosClinica(db, sesion?.titular),
+      datosClinica(db),
     ]);
     return { m, dosis, visitas, total, turnos, iguales, clinica };
   }, [db, mascotaId, sesion?.rol, sesion?.duenoId, personal]);

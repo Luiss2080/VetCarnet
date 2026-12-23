@@ -11,7 +11,6 @@ import { hoyISO, sumarDias } from '../../src/lib/fechas';
 import { armarMensaje } from '../../src/lib/mensajes';
 import { volver } from '../../src/lib/navegacion';
 import { reprogramarAvisos } from '../../src/lib/notificaciones';
-import { useSesion } from '../../src/lib/sesion';
 import { validarClinica, type Errores, type FormClinica } from '../../src/lib/validacion';
 import { colores, espacios } from '../../src/ui/tokens';
 
@@ -27,18 +26,17 @@ function Clinica() {
   const db = useSQLiteContext();
   const router = useRouter();
   const dialogos = useDialogos();
-  const sesion = useSesion();
   const [f, setF] = useState<(FormClinica & { avisos: boolean }) | null>(null);
   const [inicial, setInicial] = useState('');
   const [errores, setErrores] = useState<Errores<FormClinica>>({});
   const [guardando, setGuardando] = useState(false);
 
   useEffect(() => {
-    datosClinica(db, sesion?.titular).then((d) => {
+    datosClinica(db).then((d) => {
       setF(d);
       setInicial(JSON.stringify(d));
     });
-  }, [db, sesion?.titular]);
+  }, [db]);
 
   const { permitirSalida } = useAvisoCambios(!!f && JSON.stringify(f) !== inicial && !guardando);
   // Al corregir un campo, su error se borra.

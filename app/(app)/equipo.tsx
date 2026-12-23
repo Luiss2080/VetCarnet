@@ -26,6 +26,7 @@ import { crearCuentaEquipo, eliminarCuentaEquipo, ERROR_USUARIO_TOMADO, listarEq
 import { listarTutores } from '../../src/db/mascotas';
 import { useDatos } from '../../src/hooks/useDatos';
 import { validarRegistro, type ErroresRegistro, type FormRegistro } from '../../src/lib/cuenta';
+import { cantidad } from '../../src/lib/format';
 import { volver } from '../../src/lib/navegacion';
 import { etiquetaRol } from '../../src/lib/roles';
 import { useSesion } from '../../src/lib/sesion';
@@ -140,7 +141,7 @@ function Equipo() {
       encabezado={
         <EncabezadoApp
           titulo="Equipo y accesos"
-          subtitulo={datos ? `${datos.cuentas.length} ${datos.cuentas.length === 1 ? 'cuenta' : 'cuentas'} además de la tuya` : 'Cargando…'}
+          subtitulo={!datos ? 'Cargando…' : datos.cuentas.length ? `${cantidad(datos.cuentas.length, 'cuenta')} además de la tuya` : 'Solo tu cuenta por ahora'}
           onAtras={() => volver(router)}
           acciones={!creando ? <BotonRedondo icono="person-add" etiqueta="Dar acceso" onPress={() => setCreando(true)} /> : null}
         />
