@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { Aparece, Aviso, BotonContorno, BotonDegradado, BotonRedondo, Campo, Cargando, Chips, EncabezadoApp, FilaDato, Hoja, HojaBase, Pantalla, TituloSeccion, useDialogos } from '../../../src/components/ui';
 import { ChipReclamo } from '../../../src/components/vet';
@@ -87,18 +87,18 @@ export default function DetalleReclamo() {
         <>
           <Aparece>
             <Hoja relleno={espacios.xl} style={{ gap: espacios.l }}>
-              <View style={estilos.cabeza}>
-                <Text style={estilos.etiqueta}>Seguimiento</Text>
+              <View className="flex-row items-center justify-between">
+                <Text className="text-[12px] text-gris font-extrabold uppercase tracking-[0.5px]">Seguimiento</Text>
                 <ChipReclamo estado={r.estado} />
               </View>
-              <View style={estilos.linea} accessibilityLabel={`Estado: paso ${paso + 1} de 3`}>
+              <View className="flex-row" accessibilityLabel={`Estado: paso ${paso + 1} de 3`}>
                 {ESTADOS_RECLAMO.map((e, i) => (
-                  <View key={e.valor} style={estilos.paso}>
-                    <View style={[estilos.punto, i <= paso && estilos.puntoHecho]}>
+                  <View key={e.valor} className="flex-1 items-center gap-[6px]">
+                    <View className={`w-[30px] h-[30px] rounded-[15px] border-[2px] items-center justify-center z-[1] ${i <= paso ? 'bg-secundario border-secundario' : 'border-linea bg-white'}`}>
                       <Ionicons name={i < paso || r.estado === 'resuelto' ? 'checkmark' : i === paso ? 'ellipse' : 'ellipse-outline'} size={i === paso && r.estado !== 'resuelto' ? 10 : 16} color={i <= paso ? colores.blanco : colores.gris} />
                     </View>
-                    {i < ESTADOS_RECLAMO.length - 1 ? <View style={[estilos.tramo, i < paso && estilos.tramoHecho]} /> : null}
-                    <Text style={[estilos.textoPaso, i <= paso && { color: colores.tinta, fontWeight: '800' }]}>{e.texto}</Text>
+                    {i < ESTADOS_RECLAMO.length - 1 ? <View className={`absolute top-[14px] left-[60%] right-[-40%] h-[3px] ${i < paso ? 'bg-secundario' : 'bg-linea'}`} /> : null}
+                    <Text className="text-[12.5px] text-gris text-center" style={i <= paso && { color: colores.tinta, fontWeight: '800' }}>{e.texto}</Text>
                   </View>
                 ))}
               </View>
@@ -108,7 +108,7 @@ export default function DetalleReclamo() {
           <Aparece indice={1}>
             <Hoja relleno={espacios.xl} style={{ gap: espacios.s }}>
               <TituloSeccion titulo="Lo que nos contaste" icono="chatbox-ellipses" />
-              <Text style={estilos.texto}>{r.detalle}</Text>
+              <Text className="text-[15px] text-tinta leading-[22px]">{r.detalle}</Text>
               <FilaDato etiqueta="Escrito por" valor={r.autor} />
               <FilaDato etiqueta="Última actualización" valor={fechaCorta(r.actualizado.slice(0, 10))} />
             </Hoja>
@@ -117,7 +117,7 @@ export default function DetalleReclamo() {
           <Aparece indice={2}>
             <Hoja relleno={espacios.xl} style={{ gap: espacios.s }}>
               <TituloSeccion titulo="Respuesta de la clínica" icono="medkit" />
-              <Text style={r.respuesta ? estilos.texto : estilos.gris}>{r.respuesta ?? 'Todavía no hay respuesta. Te avisamos dentro de la app cuando la haya.'}</Text>
+              <Text className={`${r.respuesta ? 'text-[15px] text-tinta leading-[22px]' : 'text-[14px] text-gris leading-[20px]'}`}>{r.respuesta ?? 'Todavía no hay respuesta. Te avisamos dentro de la app cuando la haya.'}</Text>
             </Hoja>
           </Aparece>
           {!personal ? <BotonContorno texto="Escribir otro reclamo" icono="create-outline" onPress={() => router.push('/reclamo-nuevo')} /> : null}
@@ -134,17 +134,3 @@ export default function DetalleReclamo() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  cabeza: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  etiqueta: { fontSize: 12, color: colores.gris, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.5 },
-  linea: { flexDirection: 'row' },
-  paso: { flex: 1, alignItems: 'center', gap: 6 },
-  punto: { width: 30, height: 30, borderRadius: 15, borderWidth: 2, borderColor: colores.linea, alignItems: 'center', justifyContent: 'center', backgroundColor: colores.blanco, zIndex: 1 },
-  puntoHecho: { backgroundColor: colores.secundario, borderColor: colores.secundario },
-  tramo: { position: 'absolute', top: 14, left: '60%', right: '-40%', height: 3, backgroundColor: colores.linea },
-  tramoHecho: { backgroundColor: colores.secundario },
-  textoPaso: { fontSize: 12.5, color: colores.gris, textAlign: 'center' },
-  texto: { fontSize: 15, color: colores.tinta, lineHeight: 22 },
-  gris: { fontSize: 14, color: colores.gris, lineHeight: 20 },
-});
