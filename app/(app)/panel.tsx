@@ -10,6 +10,7 @@ import { dosisPendientes } from '../../src/db/dosis';
 import { contarPendientes, turnosEntre } from '../../src/db/reservas';
 import { useDatos } from '../../src/hooks/useDatos';
 import { diaCorto, fechaConDia, fechaDiaMes, hoyISO, inicioSemana, sumarDias } from '../../src/lib/fechas';
+import { cantidad } from '../../src/lib/format';
 import { armarSemana, totalesSemana } from '../../src/lib/panel';
 import { fechaVigente } from '../../src/lib/reservas';
 import { volver } from '../../src/lib/navegacion';
@@ -134,7 +135,7 @@ function Panel() {
                     icono={d.fecha === hoy ? 'today' : 'calendar-outline'}
                     variante={d.fecha === hoy ? 'acento' : 'marca'}
                     texto={fechaConDia(d.fecha).replace(/^./, (c) => c.toUpperCase())}
-                    detalle={d.turnos + d.dosis === 0 ? 'Sin carga' : `${d.turnos} turnos · ${d.dosis} dosis${d.vencidas ? ` (${d.vencidas} vencidas)` : ''}`}
+                    detalle={d.turnos + d.dosis === 0 ? 'Sin carga' : `${cantidad(d.turnos, 'turno')} · ${cantidad(d.dosis, 'dosis', 'dosis')}${d.vencidas ? ` (${cantidad(d.vencidas, 'vencida')})` : ''}`}
                     onPress={() => router.push('/agenda')}
                   />
                 </View>

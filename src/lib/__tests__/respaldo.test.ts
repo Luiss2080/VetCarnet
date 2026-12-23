@@ -6,7 +6,7 @@ describe('respaldo', () => {
   it('lee de vuelta lo que exporta', () => {
     const r = armarRespaldo({ ...(vacio as object), mascotas: [{ id: 1, nombre: 'Toby' }] } as never, new Date(2026, 2, 10));
     const leido = leerRespaldo(JSON.stringify(r));
-    expect('respaldo' in leido && resumenRespaldo(leido.respaldo)).toBe('1 mascotas, 0 tutores, 0 dosis, 0 visitas y 0 turnos');
+    expect('respaldo' in leido && resumenRespaldo(leido.respaldo)).toBe('1 mascota, 0 tutores, 0 dosis, 0 visitas y 0 turnos');
   });
   it('explica por qué un archivo no sirve', () => {
     expect(leerRespaldo('no es json')).toEqual({ error: expect.stringContaining('JSON') });

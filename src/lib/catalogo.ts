@@ -29,8 +29,8 @@ export const SEXOS: { valor: Sexo; texto: string }[] = [
 ];
 
 export const FRANJAS: { valor: Franja; texto: string; horario: string }[] = [
-  { valor: 'manana', texto: 'Mañana', horario: '08:30 a 12:30' },
-  { valor: 'tarde', texto: 'Tarde', horario: '14:30 a 19:00' },
+  { valor: 'manana', texto: 'Por la mañana', horario: '08:30 a 12:30' },
+  { valor: 'tarde', texto: 'Por la tarde', horario: '14:30 a 19:00' },
 ];
 
 /** Nombre visible de una especie guardada (texto libre de versiones viejas incluido). */

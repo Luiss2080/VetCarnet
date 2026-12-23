@@ -35,3 +35,8 @@ export function iniciales(nombre: string): string {
   const partes = nombre.trim().split(/\s+/).filter((p) => !/^(dr|dra)\.?$/i.test(p));
   return ((partes[0]?.[0] ?? '') + (partes[1]?.[0] ?? '')).toUpperCase() || '?';
 }
+
+/** «1 turno», «3 turnos»: cantidad con el sustantivo en singular o plural. */
+export function cantidad(n: number, singular: string, plural = `${singular}s`): string {
+  return `${n} ${n === 1 ? singular : plural}`;
+}

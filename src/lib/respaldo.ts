@@ -1,3 +1,5 @@
+import { cantidad } from './format';
+
 /** Formato del respaldo: un JSON con todas las tablas de la clínica (F4-T2). */
 export const TABLAS_RESPALDO = ['duenos', 'mascotas', 'vacunas', 'consultas', 'esquemas', 'reservas', 'ajustes'] as const;
 export type TablaRespaldo = (typeof TABLAS_RESPALDO)[number];
@@ -41,6 +43,5 @@ export function nombreArchivoRespaldo(ahora = new Date()): string {
 }
 
 export function resumenRespaldo(r: Respaldo): string {
-  const n = (t: TablaRespaldo) => r.tablas[t].length;
-  return `${n('mascotas')} mascotas, ${n('duenos')} tutores, ${n('vacunas')} dosis, ${n('consultas')} visitas y ${n('reservas')} turnos`;
+  return `${cantidad(r.tablas.mascotas.length, 'mascota')}, ${cantidad(r.tablas.duenos.length, 'tutor', 'tutores')}, ${cantidad(r.tablas.vacunas.length, 'dosis', 'dosis')}, ${cantidad(r.tablas.consultas.length, 'visita')} y ${cantidad(r.tablas.reservas.length, 'turno')}`;
 }

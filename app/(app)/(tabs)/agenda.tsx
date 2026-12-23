@@ -11,6 +11,7 @@ import { turnosEntre } from '../../../src/db/reservas';
 import { useDatos } from '../../../src/hooks/useDatos';
 import { textoFranja } from '../../../src/lib/catalogo';
 import { diaCorto, diasDeSemana, fechaConDia, fechaDiaMes, hoyISO, inicioSemana, sumarDias } from '../../../src/lib/fechas';
+import { cantidad } from '../../../src/lib/format';
 import { armarSemana } from '../../../src/lib/panel';
 import { fechaVigente } from '../../../src/lib/reservas';
 import { filtroTutor, usePermiso, useSesion } from '../../../src/lib/sesion';
@@ -130,7 +131,7 @@ export default function Agenda() {
             </Aparece>
           ) : null}
           <Aparece indice={2}>
-            <TituloSeccion titulo={fechaConDia(dia).replace(/^./, (c) => c.toUpperCase())} subtitulo={`${turnosDia.length} turnos · ${dosisDia.length} dosis`} icono="calendar" />
+            <TituloSeccion titulo={fechaConDia(dia).replace(/^./, (c) => c.toUpperCase())} subtitulo={`${cantidad(turnosDia.length, 'turno')} · ${cantidad(dosisDia.length, 'dosis', 'dosis')}`} icono="calendar" />
           </Aparece>
           {turnosDia.length === 0 && dosisDia.length === 0 ? (
             <Aparece indice={3}>
