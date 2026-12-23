@@ -157,7 +157,7 @@ Tablas actuales: `duenos`, `mascotas`, `vacunas`, `consultas`. Cambios previstos
 | expo-sqlite | Datos locales |
 | expo-sharing | Compartir archivos |
 | expo-notifications | Avisos locales |
-| react-native-svg | Captura de firma |
+| react-native-svg | Gráficos de estadísticas (la propuesta no usa firma) |
 
 ## 9. Riesgos y mitigaciones
 | Riesgo | Mitigación |
@@ -169,11 +169,11 @@ Tablas actuales: `duenos`, `mascotas`, `vacunas`, `consultas`. Cambios previstos
 | Costo y caídas del servidor | La app sigue registrando sin conexión y reintenta |
 
 ## 10. Criterios para lanzar la 1.0.0
-- [ ] Todas las historias aceptadas.
+- [x] Todas las historias aceptadas (ver [AUDITORIA.md](AUDITORIA.md)).
 - [x] `npx tsc --noEmit` y `npm test` sin errores.
-- [ ] APK probado en un teléfono limpio y en modo avión.
-- [ ] Respaldo y restauración probados.
-- [ ] Piloto de dos semanas sin errores que impidan trabajar.
+- [ ] APK probado en un teléfono limpio y en modo avión (requiere teléfono; el APK lo genera el usuario).
+- [x] Respaldo y restauración probados (archivo y SQLite reales, y en el navegador).
+- [ ] Piloto de dos semanas sin errores que impidan trabajar (decisión del usuario).
 
 ## 11. Glosario
 - **duenos**: tabla con nombre, telefono.
