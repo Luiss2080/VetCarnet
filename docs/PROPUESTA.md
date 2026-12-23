@@ -81,7 +81,7 @@
 | HU-05 | Panel semanal |
 
 ## 6. Datos sugeridos
-Se agregan como migraciones nuevas sobre `src/db/schema.ts`; revisá las tablas existentes antes de crear otra con el mismo nombre.
+Se agregan como migraciones nuevas sobre `src/db/schema.ts`; revisa las tablas existentes antes de crear otra con el mismo nombre.
 
 | Historia | Tablas y campos |
 |---|---|
@@ -101,7 +101,7 @@ Se agregan como migraciones nuevas sobre `src/db/schema.ts`; revisá las tablas 
 - Solicitud de reserva: la clínica confirma o propone otra.
 - Panel de la clínica: veo reservas y dosis pendientes.
 
-Todavía no está elegido; anotá aquí la decisión antes de la fase que lo use.
+Todavía no está elegido; anota aquí la decisión antes de la fase que lo use.
 
 ## 9. Privacidad
 Guardar solo los datos necesarios, pedir consentimiento antes de usar datos de terceros y permitir borrarlos.
