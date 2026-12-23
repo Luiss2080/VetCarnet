@@ -13,6 +13,7 @@ import { useDatos } from '../../src/hooks/useDatos';
 import { agruparRecordatorios } from '../../src/lib/carnet';
 import { hoyISO, relativo, sumarDias } from '../../src/lib/fechas';
 import { armarMensaje, enlaceWhatsApp } from '../../src/lib/mensajes';
+import { usePreferencias } from '../../src/lib/preferencias';
 import { volver } from '../../src/lib/navegacion';
 import { estadoPermiso, pedirPermiso, reprogramarAvisos, type EstadoPermiso } from '../../src/lib/notificaciones';
 import { vacios } from '../../src/ui/imagenes';
@@ -32,7 +33,8 @@ function Recordatorios() {
   const db = useSQLiteContext();
   const router = useRouter();
   const dialogos = useDialogos();
-  const [rango, setRango] = useState<Rango>('14');
+  const { diasRecordatorio } = usePreferencias();
+  const [rango, setRango] = useState<Rango>(String(diasRecordatorio) as Rango);
   const [permiso, setPermiso] = useState<EstadoPermiso | null>(null);
   const hoy = hoyISO();
   const { datos, error, recargar } = useDatos(async () => {
