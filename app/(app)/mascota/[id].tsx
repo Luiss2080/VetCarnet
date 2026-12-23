@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import {
   AccesoRapido,
@@ -24,13 +24,15 @@ import {
 import { ChipEstado, ChipReserva, FilaDosis, Miniatura } from '../../../src/components/vet';
 import { datosClinica } from '../../../src/db/ajustes';
 import { dosisDeMascota } from '../../../src/db/dosis';
-import { borrarMascota, homonimas, obtenerMascota } from '../../../src/db/mascotas';
+import { alternarFavorito, esFavorito } from '../../../src/db/favoritos';
+import { borrarMascota, guardarFotoMascota, homonimas, obtenerMascota } from '../../../src/db/mascotas';
 import { reservasDeMascota } from '../../../src/db/reservas';
 import { totalVisitas, visitasDeMascota } from '../../../src/db/visitas';
 import { useDatos } from '../../../src/hooks/useDatos';
 import { estadoCarnet } from '../../../src/lib/carnet';
 import { textoEspecie, textoFranja, textoSexo } from '../../../src/lib/catalogo';
 import { edad, fechaCorta, hoyISO } from '../../../src/lib/fechas';
+import { elegirFoto, type OrigenFoto } from '../../../src/lib/foto';
 import { formatearMonto, formatearPeso } from '../../../src/lib/format';
 import { armarMensaje, enlaceWhatsApp } from '../../../src/lib/mensajes';
 import { volver } from '../../../src/lib/navegacion';
@@ -57,15 +59,16 @@ export default function DetalleMascota() {
   const { datos, error, recargar } = useDatos(async () => {
     const m = await obtenerMascota(db, mascotaId);
     if (!m || (sesion?.rol === 'tutor' && m.dueno_id !== sesion.duenoId)) return false as const;
-    const [dosis, visitas, total, turnos, iguales, clinica] = await Promise.all([
+    const [dosis, visitas, total, turnos, iguales, clinica, favorita] = await Promise.all([
       dosisDeMascota(db, mascotaId),
       visitasDeMascota(db, mascotaId),
       totalVisitas(db, mascotaId),
       reservasDeMascota(db, mascotaId),
       personal ? homonimas(db, m.nombre, m.id) : Promise.resolve([]),
       datosClinica(db),
+      sesion ? esFavorito(db, sesion.cuentaId, mascotaId) : Promise.resolve(false),
     ]);
-    return { m, dosis, visitas, total, turnos, iguales, clinica };
+    return { m, dosis, visitas, total, turnos, iguales, clinica, favorita };
   }, [db, mascotaId, sesion?.rol, sesion?.duenoId, personal]);
 
   const hoy = hoyISO();
@@ -90,7 +93,7 @@ export default function DetalleMascota() {
     );
   }
 
-  const { m, dosis, visitas, total, turnos, iguales, clinica } = datos;
+  const { m, dosis, visitas, total, turnos, iguales, clinica, favorita } = datos;
   const vacunas = dosis.filter((d) => d.tipo === 'vacuna');
   const parasitos = dosis.filter((d) => d.tipo !== 'vacuna');
   const estado = estadoCarnet(dosis.filter((d) => !d.cumplida), hoy);
@@ -106,6 +109,61 @@ export default function DetalleMascota() {
       return;
     }
     Linking.openURL(url).catch(() => dialogos.avisar({ titulo: 'No se pudo abrir WhatsApp', mensaje: 'Revisa que esté instalado.', tipo: 'error' }));
+  }
+
+  async function estrella() {
+    if (!sesion) return;
+    const ahora = await alternarFavorito(db, sesion.cuentaId, m.id);
+    recargar();
+    dialogos.toast(ahora ? `${m.nombre} quedó en favoritas` : `${m.nombre} salió de favoritas`, {
+      accion: 'Deshacer',
+      onAccion: async () => {
+        await alternarFavorito(db, sesion.cuentaId, m.id);
+        recargar();
+      },
+    });
+  }
+
+  async function ponerFoto(origen: OrigenFoto) {
+    const r = await elegirFoto(origen);
+    if (r === 'sin-permiso') return dialogos.avisar({ titulo: 'Sin permiso para la cámara', mensaje: 'Actívalo en los ajustes del teléfono.', tipo: 'aviso' });
+    if (!r) return;
+    await guardarFotoMascota(db, m.id, r);
+    dialogos.toast(`Foto de ${m.nombre} guardada`);
+    recargar();
+  }
+
+  function opcionesFoto() {
+    const previa = m.foto ?? null;
+    dialogos.opciones(`Foto de ${m.nombre}`, [
+      { icono: 'images', texto: 'Elegir de la galería', onPress: () => ponerFoto('galeria') },
+      ...(Platform.OS !== 'web' ? [{ icono: 'camera' as const, texto: 'Sacar una foto', onPress: () => ponerFoto('camara') }] : []),
+      ...(previa
+        ? [
+            {
+              icono: 'trash' as const,
+              texto: 'Volver a la ilustración',
+              peligro: true,
+              onPress: async () => {
+                await guardarFotoMascota(db, m.id, null);
+                recargar();
+                dialogos.toast('Foto quitada', { accion: 'Deshacer', onAccion: async () => { await guardarFotoMascota(db, m.id, previa); recargar(); } });
+              },
+            },
+          ]
+        : []),
+    ]);
+  }
+
+  function masOpciones() {
+    dialogos.opciones(m.nombre, [
+      { icono: favorita ? 'star' : 'star-outline', texto: favorita ? 'Quitar de favoritas' : 'Marcar como favorita', variante: 'acento', onPress: estrella },
+      { icono: 'time', texto: 'Historial clínico', detalle: 'Dosis y visitas con filtros', onPress: () => router.push({ pathname: '/historial', params: { mascota: m.id } }) },
+      { icono: 'id-card', texto: 'Ver carnet', detalle: 'PDF para compartir', onPress: () => router.push({ pathname: '/carnet/[id]', params: { id: m.id } }) },
+      ...(gestiona ? [{ icono: 'camera' as const, texto: 'Cambiar foto', onPress: opcionesFoto }] : []),
+      ...(gestiona ? [{ icono: 'create' as const, texto: 'Editar ficha', onPress: () => router.push({ pathname: '/mascota-form', params: { id: m.id } }) }] : []),
+      ...(borra ? [{ icono: 'trash' as const, texto: 'Borrar mascota', peligro: true, onPress: borrar }] : []),
+    ]);
   }
 
   async function borrar() {
@@ -138,8 +196,8 @@ export default function DetalleMascota() {
           onAtras={atras}
           acciones={
             <>
-              <BotonRedondo icono="id-card-outline" etiqueta="Ver carnet" onPress={() => router.push({ pathname: '/carnet/[id]', params: { id: m.id } })} />
-              {gestiona ? <BotonRedondo icono="create-outline" etiqueta="Editar ficha" onPress={() => router.push({ pathname: '/mascota-form', params: { id: m.id } })} /> : null}
+              <BotonRedondo icono={favorita ? 'star' : 'star-outline'} etiqueta={favorita ? 'Quitar de favoritas' : 'Marcar como favorita'} onPress={estrella} />
+              <BotonRedondo icono="ellipsis-horizontal" etiqueta="Más opciones" onPress={masOpciones} />
             </>
           }
         />
@@ -148,7 +206,14 @@ export default function DetalleMascota() {
       <Aparece>
         <Hoja acento relleno={espacios.xl} style={{ gap: espacios.l }}>
           <View style={estilos.cabeza}>
-            <Miniatura especie={m.especie} tamano={92} />
+            <Pressable onPress={gestiona ? opcionesFoto : undefined} disabled={!gestiona} accessibilityRole="button" accessibilityLabel={gestiona ? `Cambiar foto de ${m.nombre}` : m.nombre}>
+              <Miniatura especie={m.especie} foto={m.foto} tamano={92} />
+              {gestiona ? (
+                <View style={estilos.camara}>
+                  <Ionicons name="camera" size={15} color={colores.blanco} />
+                </View>
+              ) : null}
+            </Pressable>
             <View style={{ flex: 1, gap: 6 }}>
               <Text style={estilos.nombre} numberOfLines={1}>
                 {m.nombre}
@@ -323,6 +388,7 @@ export default function DetalleMascota() {
 }
 
 const estilos = StyleSheet.create({
+  camara: { position: 'absolute', right: 0, bottom: 0, width: 30, height: 30, borderRadius: 15, backgroundColor: colores.acento, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colores.blanco },
   cabeza: { flexDirection: 'row', alignItems: 'center', gap: espacios.l },
   nombre: { fontSize: 26, fontWeight: '900', color: colores.tinta },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
