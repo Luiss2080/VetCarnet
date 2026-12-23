@@ -4,23 +4,7 @@ import { useSQLiteContext, type SQLiteDatabase } from 'expo-sqlite';
 import { useState } from 'react';
 import { Image, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 
-import {
-  AccesoRapido,
-  Aparece,
-  Avatar,
-  Aviso,
-  BotonRedondo,
-  Cargando,
-  Contador,
-  EncabezadoApp,
-  Hoja,
-  OpcionHoja,
-  Pantalla,
-  Rejilla,
-  Separador,
-  TituloSeccion,
-  useDialogos,
-} from '../../../src/components/ui';
+import { AccesoRapido, Aparece, Avatar, Aviso, BotonRedondo, Cargando, Contador, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Rejilla, Separador, TituloSeccion, useDialogos } from '../../../src/components/ui';
 import { ChipReserva, FilaDosis, FilaMascota, Miniatura } from '../../../src/components/vet';
 import { datosClinica } from '../../../src/db/ajustes';
 import { contarNoLeidos, destinatarios, sincronizarAvisos } from '../../../src/db/avisos';
@@ -127,22 +111,22 @@ export default function Inicio() {
         <>
           <Aparece>
             <Hoja acento relleno={espacios.xl} style={{ gap: espacios.m }}>
-              <View style={estilos.filaMarca}>
+              <View className="flex-row items-center gap-[12px]">
                 <Image source={marca.icono} style={estilos.logo} accessibilityIgnoresInvertColors />
                 <View style={{ flex: 1 }}>
-                  <Text style={estilos.app} numberOfLines={1}>
+                  <Text className="text-[20px] font-black text-tinta" numberOfLines={1}>
                     {datos.clinica.nombre}
                   </Text>
-                  <Text style={estilos.gris}>{fechaConDia(hoy).replace(/^./, (c) => c.toUpperCase())}</Text>
+                  <Text className="text-[13.5px] text-gris">{fechaConDia(hoy).replace(/^./, (c) => c.toUpperCase())}</Text>
                 </View>
               </View>
-              <View style={estilos.filaNumero}>
+              <View className="flex-row items-center gap-[12px]">
                 <Contador valor={deHoy.length + datos.turnosHoy.length} style={estilos.numero} accessibilityLabel={`${deHoy.length + datos.turnosHoy.length} pendientes para hoy`} />
-                <Text style={estilos.numeroTexto}>
+                <Text className="text-[15px] font-bold text-gris leading-[20px]">
                   dosis y turnos{'\n'}para hoy
                 </Text>
               </View>
-              <View style={estilos.pildoras}>
+              <View className="flex-row gap-[8px] flex-wrap">
                 <Pastilla icono="alert-circle" color={colores.peligro} etiqueta="Vencidas" valor={vencidas.length} onPress={() => router.push('/recordatorios')} />
                 <Pastilla icono="time" color={colores.aviso} etiqueta="7 días" valor={semana.length} onPress={() => router.push('/recordatorios')} />
                 <Pastilla icono="mail-unread" color={colores.secundario} etiqueta="Turnos" valor={datos.porResponder} onPress={() => router.push('/reservas')} />
@@ -150,17 +134,17 @@ export default function Inicio() {
             </Hoja>
           </Aparece>
 
-          <Aparece indice={1} style={estilos.accesos}>
+          <Aparece indice={1} className="flex-row gap-[12px]">
             <AccesoRapido icono="eyedrop" titulo="Aplicar" subtitulo="vacuna o dosis" onPress={() => router.push('/aplicar-dosis')} />
             <AccesoRapido icono="paw" titulo="Mascota" subtitulo="ficha nueva" onPress={() => router.push('/mascota-form')} />
             <AccesoRapido icono="logo-whatsapp" titulo="Avisar" subtitulo="a los tutores" variante="acento" onPress={() => router.push('/recordatorios')} />
           </Aparece>
-          <Aparece indice={2} style={estilos.accesos}>
+          <Aparece indice={2} className="flex-row gap-[12px]">
             <AccesoRapido icono="file-tray-full" titulo="Turnos" subtitulo="bandeja" variante="oscuro" onPress={() => router.push('/reservas')} />
             <AccesoRapido icono="stats-chart" titulo="Panel" subtitulo="de la semana" variante="oscuro" onPress={() => router.push('/panel')} />
             <AccesoRapido icono="people" titulo="Tutores" subtitulo="y contactos" variante="oscuro" onPress={() => router.push('/tutores')} />
           </Aparece>
-          <Aparece indice={2} style={estilos.accesos}>
+          <Aparece indice={2} className="flex-row gap-[12px]">
             <AccesoRapido icono="bar-chart" titulo="Estadísticas" subtitulo="con gráficos" onPress={() => router.push('/estadisticas')} />
             <AccesoRapido icono="time" titulo="Historial" subtitulo="clínico" onPress={() => router.push('/historial')} />
             <AccesoRapido icono="help-buoy" titulo="Ayuda" subtitulo="y reclamos" variante="acento" onPress={() => router.push('/ayuda')} />
@@ -269,8 +253,8 @@ function Pastilla({ icono, color, etiqueta, valor, onPress }: { icono: keyof typ
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${etiqueta}: ${valor}`} style={({ pressed }) => [estilos.pildora, pressed && { opacity: 0.8 }]}>
       <Ionicons name={icono} size={20} color={color} />
       <View>
-        <Text style={estilos.pildoraEtiqueta}>{etiqueta}</Text>
-        <Text style={estilos.pildoraValor}>{valor}</Text>
+        <Text className="text-[12px] text-gris">{etiqueta}</Text>
+        <Text className="text-[15px] font-extrabold text-tinta">{valor}</Text>
       </View>
     </Pressable>
   );
@@ -297,38 +281,38 @@ function VistaTutor({ datos, hoy }: { datos: Datos; hoy: string }) {
     <>
       <Aparece>
         <Hoja acento relleno={espacios.xl} style={{ gap: espacios.m }}>
-          <View style={estilos.filaMarca}>
+          <View className="flex-row items-center gap-[12px]">
             <Image source={marca.icono} style={estilos.logo} accessibilityIgnoresInvertColors />
             <View style={{ flex: 1 }}>
-              <Text style={estilos.app}>Carnet de tus mascotas</Text>
-              <Text style={estilos.gris}>Atendidas en {datos.clinica.nombre}</Text>
+              <Text className="text-[20px] font-black text-tinta">Carnet de tus mascotas</Text>
+              <Text className="text-[13.5px] text-gris">Atendidas en {datos.clinica.nombre}</Text>
             </View>
           </View>
           {proxima ? (
-            <View style={estilos.proxima}>
+            <View className="flex-row items-center gap-[12px] bg-cian-suave rounded-boton p-[12px] border border-borde-cian">
               <Miniatura tipo={proxima.tipo} tamano={56} fondo={colores.blanco} />
               <View style={{ flex: 1 }}>
-                <Text style={estilos.proximaEtiqueta}>{proxima.proxima! < hoy ? 'Dosis vencida' : 'Próxima dosis'}</Text>
-                <Text style={estilos.proximaTitulo} numberOfLines={1}>
+                <Text className="text-[12px] font-extrabold text-oscuro uppercase tracking-[0.4px]">{proxima.proxima! < hoy ? 'Dosis vencida' : 'Próxima dosis'}</Text>
+                <Text className="text-[16px] font-extrabold text-tinta" numberOfLines={1}>
                   {proxima.mascota}: {proxima.nombre}
                 </Text>
-                <Text style={estilos.gris}>
+                <Text className="text-[13.5px] text-gris">
                   {relativo(proxima.proxima!, hoy)} · {fechaCorta(proxima.proxima)}
                 </Text>
               </View>
             </View>
           ) : (
-            <Text style={estilos.gris}>Todas las vacunas están al día en los próximos 7 días.</Text>
+            <Text className="text-[13.5px] text-gris">Todas las vacunas están al día en los próximos 7 días.</Text>
           )}
         </Hoja>
       </Aparece>
 
-      <Aparece indice={1} style={estilos.accesos}>
+      <Aparece indice={1} className="flex-row gap-[12px]">
         <AccesoRapido icono="calendar-number" titulo="Pedir turno" subtitulo="a la clínica" variante="acento" onPress={() => router.push('/reserva-nueva')} />
         <AccesoRapido icono="chatbubbles" titulo="Mis turnos" subtitulo={datos.porResponder ? `${datos.porResponder} por responder` : 'y respuestas'} onPress={() => router.push('/reservas')} />
         <AccesoRapido icono="paw" titulo="Mascotas" subtitulo={`${datos.mascotas.length} con carnet`} variante="oscuro" onPress={() => router.push('/mascotas')} />
       </Aparece>
-      <Aparece indice={1} style={estilos.accesos}>
+      <Aparece indice={1} className="flex-row gap-[12px]">
         <AccesoRapido icono="time" titulo="Historial" subtitulo="de vacunas" onPress={() => router.push('/historial')} />
         <AccesoRapido icono="bar-chart" titulo="Resumen" subtitulo="con gráficos" variante="oscuro" onPress={() => router.push('/estadisticas')} />
         <AccesoRapido icono="help-buoy" titulo="Ayuda" subtitulo="y reclamos" variante="acento" onPress={() => router.push('/ayuda')} />
@@ -376,19 +360,7 @@ function VistaTutor({ datos, hoy }: { datos: Datos; hoy: string }) {
 }
 
 const estilos = StyleSheet.create({
-  filaMarca: { flexDirection: 'row', alignItems: 'center', gap: espacios.m },
   logo: { width: 56, height: 56, borderRadius: 16 },
-  app: { fontSize: 20, fontWeight: '900', color: colores.tinta },
-  gris: { fontSize: 13.5, color: colores.gris },
-  filaNumero: { flexDirection: 'row', alignItems: 'center', gap: espacios.m },
   numero: { fontSize: 52, fontWeight: '900', color: colores.tinta, letterSpacing: -1 },
-  numeroTexto: { fontSize: 15, fontWeight: '700', color: colores.gris, lineHeight: 20 },
-  pildoras: { flexDirection: 'row', gap: espacios.s, flexWrap: 'wrap' },
   pildora: { flexGrow: 1, flexBasis: 90, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colores.fondo, borderRadius: 999, paddingVertical: 9, paddingHorizontal: 12 },
-  pildoraEtiqueta: { fontSize: 12, color: colores.gris },
-  pildoraValor: { fontSize: 15, fontWeight: '800', color: colores.tinta },
-  accesos: { flexDirection: 'row', gap: espacios.m },
-  proxima: { flexDirection: 'row', alignItems: 'center', gap: espacios.m, backgroundColor: colores.cianSuave, borderRadius: 18, padding: espacios.m, borderWidth: 1, borderColor: colores.bordeCian },
-  proximaEtiqueta: { fontSize: 12, fontWeight: '800', color: colores.oscuro, textTransform: 'uppercase', letterSpacing: 0.4 },
-  proximaTitulo: { fontSize: 16, fontWeight: '800', color: colores.tinta },
 });
