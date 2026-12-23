@@ -1,10 +1,27 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { BottomTabBarProps } from 'expo-router/build/layouts/Tabs';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colores, degradados } from '../../ui/tokens';
+import { useReducirMovimiento } from './movimiento';
+
+/** Ícono de pestaña que salta con resorte al activarse. */
+function IconoPestana({ nombre, activa }: { nombre: keyof typeof Ionicons.glyphMap; activa: boolean }) {
+  const reducir = useReducirMovimiento();
+  const [v] = useState(() => new Animated.Value(activa ? 1 : 0));
+  useEffect(() => {
+    if (reducir) v.setValue(activa ? 1 : 0);
+    else Animated.spring(v, { toValue: activa ? 1 : 0, useNativeDriver: Platform.OS !== 'web', speed: 18, bounciness: 12 }).start();
+  }, [activa, reducir, v]);
+  return (
+    <Animated.View style={{ transform: [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [1, 1.15] }) }, { translateY: v.interpolate({ inputRange: [0, 1], outputRange: [0, -2] }) }] }}>
+      <Ionicons name={nombre} size={24} color={activa ? '#67E8F9' : colores.blanco} />
+    </Animated.View>
+  );
+}
 
 export type Pestana = { icono: keyof typeof Ionicons.glyphMap; iconoActivo: keyof typeof Ionicons.glyphMap; titulo: string };
 
@@ -54,7 +71,7 @@ export function BarraInferior({ state, navigateToTab, pestanas, central, onCentr
               accessibilityLabel={p.titulo}
               style={estilos.item}
             >
-              <Ionicons name={activa ? p.iconoActivo : p.icono} size={24} color={activa ? '#67E8F9' : colores.blanco} />
+              <IconoPestana nombre={activa ? p.iconoActivo : p.icono} activa={activa} />
               <Text style={[estilos.texto, activa && estilos.textoActivo]} numberOfLines={1}>
                 {p.titulo}
               </Text>

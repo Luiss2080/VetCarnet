@@ -1,6 +1,6 @@
 import { Tabs, useRouter } from 'expo-router';
 
-import { BarraInferior, type Pestana } from '../../../src/components/ui';
+import { BarraInferior, useReducirMovimiento, type Pestana } from '../../../src/components/ui';
 import { useSesion } from '../../../src/lib/sesion';
 
 const PERSONAL: Record<string, Pestana> = {
@@ -22,9 +22,11 @@ export default function TabsLayout() {
   const router = useRouter();
   const sesion = useSesion();
   const tutor = sesion?.rol === 'tutor';
+  const reducir = useReducirMovimiento();
   return (
     <Tabs
-      screenOptions={{ headerShown: false }}
+      // Transición entre pestañas: las pantallas se deslizan apenas al cambiar (sin movimiento si se pidió reducirlo).
+      screenOptions={{ headerShown: false, animation: reducir ? 'none' : 'shift' }}
       tabBar={(props) => (
         <BarraInferior
           {...props}
