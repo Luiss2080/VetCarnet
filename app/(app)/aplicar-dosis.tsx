@@ -4,7 +4,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Aparece, Aviso, BotonDegradado, Campo, Cargando, EncabezadoApp, Hoja, OpcionHoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
+import { Aparece, Aviso, BotonDegradado, Campo, Cargando, EncabezadoApp, FilaCampos, Hoja, OpcionHoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { CampoFecha, Miniatura, Restringido, SelectorImagen } from '../../src/components/vet';
 import { datosClinica } from '../../src/db/ajustes';
 import { guardarDosis, obtenerDosis } from '../../src/db/dosis';
@@ -218,8 +218,10 @@ function AplicarDosis() {
                   })}
                 </View>
               ) : null}
-              <Campo etiqueta="Lote" icono="barcode-outline" placeholder="Número de lote del frasco" value={f.lote} onChangeText={set('lote')} error={errores.lote} autoCapitalize="characters" />
-              <CampoFecha etiqueta="Fecha de aplicación" valor={f.fecha} onCambiar={set('fecha')} maximo={hoy} error={errores.fecha} />
+              <FilaCampos>
+                <Campo etiqueta="Lote" icono="barcode-outline" placeholder="Número de lote del frasco" value={f.lote} onChangeText={set('lote')} error={errores.lote} autoCapitalize="characters" />
+                <CampoFecha etiqueta="Fecha de aplicación" valor={f.fecha} onCambiar={set('fecha')} maximo={hoy} error={errores.fecha} />
+              </FilaCampos>
             </Hoja>
           </Aparece>
 
@@ -271,8 +273,10 @@ function AplicarDosis() {
           <Aparece indice={3}>
             <Hoja relleno={espacios.xl} style={{ gap: espacios.l }}>
               <TituloSeccion titulo="Control" subtitulo="Opcional" />
-              <Campo etiqueta="Peso del día (kg)" icono="scale-outline" placeholder={mascota?.peso ? String(mascota.peso).replace('.', ',') : '12,5'} value={f.peso} onChangeText={set('peso')} error={errores.peso} keyboardType="decimal-pad" ayuda="Si es de hoy, actualiza el peso de la ficha" />
-              <Campo etiqueta="Nota" icono="chatbox-ellipses-outline" placeholder="Reacción, dosis de cachorro…" value={f.nota} onChangeText={set('nota')} error={errores.nota} />
+              <FilaCampos>
+                <Campo etiqueta="Peso del día (kg)" icono="scale-outline" placeholder={mascota?.peso ? String(mascota.peso).replace('.', ',') : '12,5'} value={f.peso} onChangeText={set('peso')} error={errores.peso} keyboardType="decimal-pad" ayuda="Si es de hoy, actualiza el peso de la ficha" />
+                <Campo etiqueta="Nota" icono="chatbox-ellipses-outline" placeholder="Reacción, dosis de cachorro…" value={f.nota} onChangeText={set('nota')} error={errores.nota} />
+              </FilaCampos>
             </Hoja>
           </Aparece>
         </>
