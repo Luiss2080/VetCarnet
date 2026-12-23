@@ -1,4 +1,5 @@
 const { getDefaultConfig } = require('expo/metro-config');
+const { withNativeWind } = require('nativewind/metro');
 
 const config = getDefaultConfig(__dirname);
 
@@ -21,4 +22,5 @@ config.server.enhanceMiddleware = (middleware, metroServer) => {
   };
 };
 
-module.exports = config;
+// NativeWind compila global.css (Tailwind) para web y teléfono; las cabeceras de arriba se conservan.
+module.exports = withNativeWind(config, { input: './global.css' });
