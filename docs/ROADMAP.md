@@ -2,7 +2,17 @@
 
 > La veterinaria envía recordatorios y el dueño reserva la vacuna desde el carnet.
 
-La base ya está programada: proyecto Expo, SQLite, lista, alta, detalle y formularios (ver [ESTADO.md](ESTADO.md)). Falta probarla en un teléfono.
+## Progreso
+
+| Fase | Estado |
+|---|---|
+| 1. Completar la base | Hecha: alta, edición, borrado con confirmación, migraciones limpias y pruebas. |
+| 2. Núcleo de la propuesta | Hecha: fichas y carnet (HU-01), calendario de dosis (HU-02) y recordatorios (HU-03). |
+| 3. Diferenciador | Hecha sin servidor: turnos (HU-04) y panel (HU-05) funcionan en el teléfono de la clínica. Falta el servidor para usarlos desde otro teléfono. |
+| 4. Piloto y lanzamiento | Pendiente: datos de ejemplo y respaldo listos; faltan APK, piloto y publicación. |
+
+Además: avisos dentro de la app, estadísticas, historial, favoritas, ayuda con reclamos, perfil, preferencias,
+bienvenida guiada, diseño para tableta y estilos con Tailwind (ver [ESTADO.md](ESTADO.md)). Falta probar en un teléfono real.
 
 ## Resumen
 - **Objetivo:** La veterinaria envía recordatorios y el dueño reserva la vacuna desde el carnet.
