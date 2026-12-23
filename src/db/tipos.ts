@@ -19,6 +19,8 @@ export interface Mascota {
   peso: number | null;
   color: string | null;
   notas: string | null;
+  /** Foto propia (data URI); si falta se muestra la ilustración de la especie. */
+  foto?: string | null;
   tutor: string;
   telefono: string | null;
 }

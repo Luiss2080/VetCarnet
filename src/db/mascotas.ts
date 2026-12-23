@@ -38,13 +38,13 @@ export async function borrarTutor(db: SQLiteDatabase, id: number): Promise<void>
 
 // ---------- Mascotas ----------
 
-const SELECT_MASCOTA = `SELECT m.id, m.dueno_id, m.nombre, m.especie, m.raza, m.nacimiento, m.sexo, m.peso, m.color, m.notas,
+const SELECT_MASCOTA = `SELECT m.id, m.dueno_id, m.nombre, m.especie, m.raza, m.nacimiento, m.sexo, m.peso, m.color, m.notas, m.foto,
   d.nombre AS tutor, d.telefono FROM mascotas m JOIN duenos d ON d.id = m.dueno_id`;
 
 /** Lista con la próxima dosis pendiente de cada mascota. `duenoId` limita a las de un tutor. */
 export function listarMascotas(db: SQLiteDatabase, duenoId?: number | null): Promise<MascotaLista[]> {
   return db.getAllAsync<MascotaLista>(
-    `SELECT m.id, m.dueno_id, m.nombre, m.especie, m.raza, m.nacimiento, m.sexo, m.peso, m.color, m.notas,
+    `SELECT m.id, m.dueno_id, m.nombre, m.especie, m.raza, m.nacimiento, m.sexo, m.peso, m.color, m.notas, m.foto,
        d.nombre AS tutor, d.telefono,
        (SELECT MIN(v.proxima) FROM vacunas v WHERE v.mascota_id = m.id AND v.cumplida = 0 AND v.proxima IS NOT NULL) AS proxima,
        (SELECT v.nombre FROM vacunas v WHERE v.mascota_id = m.id AND v.cumplida = 0 AND v.proxima IS NOT NULL ORDER BY v.proxima LIMIT 1) AS proxima_nombre,
@@ -106,4 +106,9 @@ export async function borrarMascota(db: SQLiteDatabase, id: number): Promise<voi
 
 export async function actualizarPeso(db: SQLiteDatabase, id: number, peso: number): Promise<void> {
   await db.runAsync('UPDATE mascotas SET peso = ? WHERE id = ?', peso, id);
+}
+
+/** Foto propia de la mascota (data URI comprimido) o null para volver a la ilustración de la especie. */
+export async function guardarFotoMascota(db: SQLiteDatabase, id: number, foto: string | null): Promise<void> {
+  await db.runAsync('UPDATE mascotas SET foto = ? WHERE id = ?', foto, id);
 }
