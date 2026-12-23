@@ -17,13 +17,14 @@ export function Toast({ datos, onCerrar }: { datos: DatosToast | null; onCerrar:
   const [v] = useState(() => new Animated.Value(0));
   const [visible, setVisible] = useState<DatosToast | null>(null);
   const nativo = Platform.OS !== 'web';
+  // Un aviso nuevo reemplaza al que está en pantalla.
+  if (datos && datos.id !== visible?.id) setVisible(datos);
 
   useEffect(() => {
     if (!datos) {
       Animated.timing(v, { toValue: 0, duration: reducir ? 0 : 180, useNativeDriver: nativo }).start(() => setVisible(null));
       return;
     }
-    setVisible(datos);
     v.setValue(0);
     if (reducir) v.setValue(1);
     else Animated.spring(v, { toValue: 1, useNativeDriver: nativo, damping: 16, stiffness: 200 }).start();
