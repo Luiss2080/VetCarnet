@@ -83,8 +83,8 @@ export default function Reservas() {
                 <OpcionHoja
                   icono="calendar"
                   variante={r.estado === 'pendiente' ? 'acento' : 'marca'}
-                  texto={`${fechaDiaMes(fechaVigente(r))} · ${r.mascota}${tutor ? '' : ` (${r.tutor})`}`}
-                  detalle={`${textoFranja(r.franja)}${r.motivo ? ` · ${r.motivo}` : ''}${r.estado === 'propuesta' ? ` · pedido para el ${fechaCorta(r.fecha)}` : ''}`}
+                  texto={`${fechaDiaMes(fechaVigente(r))} · ${r.mascota}`}
+                  detalle={`${tutor ? '' : `${r.tutor} · `}${textoFranja(r.franja)}${r.motivo ? ` · ${r.motivo}` : ''}${r.estado === 'propuesta' ? ` · pedido para el ${fechaCorta(r.fecha)}` : ''}`}
                   onPress={() => router.push({ pathname: '/reserva/[id]', params: { id: r.id } })}
                   derecha={<ChipReserva estado={r.estado} />}
                 />
