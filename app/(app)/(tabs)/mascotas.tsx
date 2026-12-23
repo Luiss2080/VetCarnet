@@ -1,10 +1,11 @@
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useMemo, useState } from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, RefreshControl, StyleSheet, Text, View } from 'react-native';
 
-import { Aparece, Aviso, BotonRedondo, Buscador, Cargando, EncabezadoApp, Hoja, Pantalla, Pulsa, Separador, TituloSeccion } from '../../../src/components/ui';
+import { Aparece, Aviso, BotonRedondo, Buscador, Cargando, EncabezadoApp, Hoja, Pantalla, Pulsa, Rejilla, Separador, TituloSeccion, useDialogos } from '../../../src/components/ui';
 import { FilaMascota } from '../../../src/components/vet';
+import { alternarFavorito, idsFavoritos } from '../../../src/db/favoritos';
 import { listarMascotas } from '../../../src/db/mascotas';
 import { useDatos } from '../../../src/hooks/useDatos';
 import { estadoDosis } from '../../../src/lib/carnet';
@@ -13,9 +14,11 @@ import { hoyISO } from '../../../src/lib/fechas';
 import { filtroTutor, usePermiso, useSesion } from '../../../src/lib/sesion';
 import { coincide } from '../../../src/lib/texto';
 import { especies as imagenes, vacios } from '../../../src/ui/imagenes';
+import { useDisposicion } from '../../../src/ui/responsivo';
 import { colores, espacios, radios } from '../../../src/ui/tokens';
 
-type Estado = 'todas' | 'vencidas' | 'pronto';
+type Estado = 'todas' | 'vencidas' | 'pronto' | 'favoritas';
+type Orden = 'nombre' | 'proxima' | 'tutor';
 
 export default function Mascotas() {
   const db = useSQLiteContext();
@@ -26,7 +29,17 @@ export default function Mascotas() {
   const [busqueda, setBusqueda] = useState('');
   const [especie, setEspecie] = useState<Especie | null>(null);
   const [estado, setEstado] = useState<Estado>('todas');
-  const { datos: lista, error, recargar } = useDatos(() => listarMascotas(db, filtro), [db, filtro]);
+  const [orden, setOrden] = useState<Orden>('nombre');
+  const [refrescando, setRefrescando] = useState(false);
+  const dialogos = useDialogos();
+  const { tablet } = useDisposicion();
+  const cuenta = sesion?.cuentaId ?? 0;
+  const { datos, error, recargar } = useDatos(async () => {
+    const [l, f] = await Promise.all([listarMascotas(db, filtro), idsFavoritos(db, cuenta)]);
+    return { l, f };
+  }, [db, filtro, cuenta]);
+  const lista = datos?.l ?? null;
+  const favoritas = datos?.f ?? new Set<number>();
 
   const hoy = hoyISO();
   const conEstado = useMemo(
@@ -37,15 +50,53 @@ export default function Mascotas() {
   const visibles = conEstado.filter(
     ({ m, e }) =>
       (!especie || claveEspecie(m.especie) === especie) &&
-      (estado === 'todas' || (estado === 'vencidas' ? e === 'vencida' : e === 'hoy' || e === 'pronto')) &&
+      (estado === 'todas' || (estado === 'favoritas' ? favoritas.has(m.id) : estado === 'vencidas' ? e === 'vencida' : e === 'hoy' || e === 'pronto')) &&
       coincide(busqueda, m.nombre, m.raza, m.tutor, m.telefono),
   );
+  visibles.sort((a, b) =>
+    orden === 'proxima'
+      ? (a.m.proxima ?? '9999').localeCompare(b.m.proxima ?? '9999')
+      : orden === 'tutor'
+        ? a.m.tutor.localeCompare(b.m.tutor) || a.m.nombre.localeCompare(b.m.nombre)
+        : 0,
+  );
   const vencidas = conEstado.filter(({ e }) => e === 'vencida').length;
+
+  function ordenar() {
+    dialogos.opciones('Ordenar mascotas', [
+      { icono: 'text', texto: 'Por nombre', marcada: orden === 'nombre', onPress: () => setOrden('nombre') },
+      { icono: 'calendar', texto: 'Por próxima dosis', marcada: orden === 'proxima', onPress: () => setOrden('proxima') },
+      ...(sesion?.rol !== 'tutor' ? [{ icono: 'people' as const, texto: 'Por tutor', marcada: orden === 'tutor', onPress: () => setOrden('tutor') }] : []),
+    ]);
+  }
+
+  function acciones(id: number, nombre: string) {
+    const fav = favoritas.has(id);
+    dialogos.opciones(nombre, [
+      { icono: fav ? 'star' : 'star-outline', texto: fav ? 'Quitar de favoritas' : 'Marcar como favorita', variante: 'acento', onPress: async () => { await alternarFavorito(db, cuenta, id); recargar(); dialogos.toast(fav ? `${nombre} salió de favoritas` : `${nombre} quedó en favoritas`, { accion: 'Deshacer', onAccion: async () => { await alternarFavorito(db, cuenta, id); recargar(); } }); } },
+      { icono: 'id-card', texto: 'Ver carnet', onPress: () => router.push({ pathname: '/carnet/[id]', params: { id } }) },
+      { icono: 'time', texto: 'Historial clínico', onPress: () => router.push({ pathname: '/historial', params: { mascota: id } }) },
+      ...(gestiona ? [{ icono: 'eyedrop' as const, texto: 'Aplicar dosis', onPress: () => router.push({ pathname: '/aplicar-dosis', params: { mascota: id } }) }] : []),
+      ...(!gestiona ? [{ icono: 'calendar-number' as const, texto: 'Pedir turno', onPress: () => router.push({ pathname: '/reserva-nueva', params: { mascota: id } }) }] : []),
+    ]);
+  }
   const pronto = conEstado.filter(({ e }) => e === 'hoy' || e === 'pronto').length;
 
   return (
     <Pantalla
       conBarraInferior
+      refreshControl={
+        <RefreshControl
+          refreshing={refrescando}
+          tintColor={colores.secundario}
+          colors={[colores.secundario]}
+          onRefresh={async () => {
+            setRefrescando(true);
+            await recargar();
+            setRefrescando(false);
+          }}
+        />
+      }
       encabezado={
         <EncabezadoApp
           titulo={sesion?.rol === 'tutor' ? 'Mis mascotas' : 'Mascotas'}
@@ -70,6 +121,7 @@ export default function Mascotas() {
                 ['todas', `Todas · ${lista?.length ?? 0}`],
                 ['vencidas', `Vencidas · ${vencidas}`],
                 ['pronto', `Por vencer · ${pronto}`],
+                ['favoritas', `Favoritas · ${favoritas.size}`],
               ] as const
             ).map(([v, t]) => (
               <Pulsa
@@ -141,18 +193,35 @@ export default function Mascotas() {
       ) : (
         <>
           <Aparece indice={1}>
-            <TituloSeccion titulo={`${visibles.length} ${visibles.length === 1 ? 'mascota' : 'mascotas'}`} subtitulo="Ordenadas por nombre" />
+            <TituloSeccion
+              titulo={`${visibles.length} ${visibles.length === 1 ? 'mascota' : 'mascotas'}`}
+              subtitulo={`${orden === 'nombre' ? 'Por nombre' : orden === 'proxima' ? 'Por próxima dosis' : 'Por tutor'} · mantén presionada una para más opciones`}
+              accion="Ordenar"
+              onAccion={ordenar}
+            />
           </Aparece>
-          <Aparece indice={2}>
-            <Hoja relleno={espacios.m}>
+          {tablet ? (
+            <Rejilla maximo={2} separacion={espacios.m}>
               {visibles.map(({ m }, i) => (
-                <View key={m.id}>
-                  {i > 0 ? <Separador /> : null}
-                  <FilaMascota m={m} conTutor={sesion?.rol !== 'tutor'} onPress={() => router.push({ pathname: '/mascota/[id]', params: { id: m.id } })} />
-                </View>
+                <Aparece key={m.id} indice={i + 2}>
+                  <Hoja relleno={espacios.s} style={{ paddingHorizontal: espacios.l }}>
+                    <FilaMascota m={m} conTutor={sesion?.rol !== 'tutor'} favorita={favoritas.has(m.id)} onLongPress={() => acciones(m.id, m.nombre)} onPress={() => router.push({ pathname: '/mascota/[id]', params: { id: m.id } })} />
+                  </Hoja>
+                </Aparece>
               ))}
-            </Hoja>
-          </Aparece>
+            </Rejilla>
+          ) : (
+            <Aparece indice={2}>
+              <Hoja relleno={espacios.m}>
+                {visibles.map(({ m }, i) => (
+                  <Aparece key={m.id} indice={i}>
+                    {i > 0 ? <Separador /> : null}
+                    <FilaMascota m={m} conTutor={sesion?.rol !== 'tutor'} favorita={favoritas.has(m.id)} onLongPress={() => acciones(m.id, m.nombre)} onPress={() => router.push({ pathname: '/mascota/[id]', params: { id: m.id } })} />
+                  </Aparece>
+                ))}
+              </Hoja>
+            </Aparece>
+          )}
         </>
       )}
     </Pantalla>
