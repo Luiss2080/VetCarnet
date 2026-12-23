@@ -185,10 +185,10 @@ Tablas actuales: `duenos`, `mascotas`, `vacunas`, `consultas`. Cambios previstos
 | Situación | Mensaje |
 |---|---|
 | Guardado | Guardado correctamente. |
-| Error al guardar | No se pudo guardar. Intentá de nuevo. |
-| Campo vacío | Completá este campo. |
+| Error al guardar | No se pudo guardar. Intenta de nuevo. |
+| Campo vacío | Completa este campo. |
 | Lista vacía | Todavía no hay registros. |
-| Confirmar borrado | ¿Seguro que querés borrarlo? Esta acción no se puede deshacer. |
+| Confirmar borrado | ¿Seguro que quieres borrarlo? Esta acción no se puede deshacer. |
 | RP-01 | Dos mascotas pueden llamarse igual. |
 | RP-02 | El veterinario puede cambiar la fecha sugerida. |
 | RP-03 | Aplicar la dosis cancela el aviso. |
