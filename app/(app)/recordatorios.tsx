@@ -4,12 +4,13 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
 import { Linking, Pressable, Text, View } from 'react-native';
 
-import { Aparece, Aviso, BotonDegradado, Cargando, Chip, Chips, EncabezadoApp, Hoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
+import { Aparece, Aviso, BotonDegradado, Cargando, Chip, Chips, EncabezadoApp, Hoja, Pantalla, Separador, TituloSeccion, useDialogos, VerMas } from '../../src/components/ui';
 import { FilaDosis, Restringido } from '../../src/components/vet';
 import { datosClinica } from '../../src/db/ajustes';
 import { dosisPendientes, marcarAvisado } from '../../src/db/dosis';
 import type { DosisConMascota } from '../../src/db/tipos';
 import { useDatos } from '../../src/hooks/useDatos';
+import { useTanda } from '../../src/hooks/useTanda';
 import { agruparRecordatorios } from '../../src/lib/carnet';
 import { hoyISO, relativo, sumarDias } from '../../src/lib/fechas';
 import { armarMensaje, enlaceWhatsApp } from '../../src/lib/mensajes';
@@ -73,12 +74,16 @@ function Recordatorios() {
 
   const grupos = datos ? agruparRecordatorios(datos.lista, hoy, Number(rango)) : null;
   const total = grupos ? grupos.vencidas.length + grupos.hoy.length + grupos.proximas.length : 0;
+  // Por tandas de 40 entre las tres secciones, en orden: vencidas, hoy y próximas.
+  const { visibles: enPantalla, quedan, verMas } = useTanda(grupos ? [...grupos.vencidas, ...grupos.hoy, ...grupos.proximas] : [], rango);
+  const mostradas = new Set(enPantalla.map((d) => d.id));
 
-  const seccion = (titulo: string, subtitulo: string, lista: DosisConMascota[], indice: number) =>
-    lista.length === 0 ? null : (
+  const seccion = (titulo: string, subtitulo: string, completa: DosisConMascota[], indice: number) => {
+    const lista = completa.filter((d) => mostradas.has(d.id));
+    return lista.length === 0 ? null : (
       <>
         <Aparece indice={indice}>
-          <TituloSeccion titulo={`${titulo} · ${lista.length}`} subtitulo={subtitulo} />
+          <TituloSeccion titulo={`${titulo} · ${completa.length}`} subtitulo={subtitulo} />
         </Aparece>
         <Aparece indice={indice + 1}>
           <Hoja relleno={espacios.m}>
@@ -109,6 +114,7 @@ function Recordatorios() {
         </Aparece>
       </>
     );
+  };
 
   return (
     <Pantalla encabezado={<EncabezadoApp titulo="Recordatorios" subtitulo={grupos ? `${total} dosis por avisar` : 'Cargando…'} onAtras={() => volver(router)} />}>
@@ -154,6 +160,7 @@ function Recordatorios() {
           {seccion('Vencidas', 'Ya pasó la fecha: escribe al tutor', grupos.vencidas, 1)}
           {seccion('Hoy', 'Les toca hoy', grupos.hoy, 3)}
           {seccion('Próximas', `En los próximos ${rango} días`, grupos.proximas, 5)}
+          <VerMas quedan={quedan} onPress={verMas} cosa="dosis" />
         </>
       )}
     </Pantalla>

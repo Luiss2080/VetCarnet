@@ -3,10 +3,11 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { Aparece, Aviso, BotonRedondo, Buscador, Cargando, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Separador } from '../../src/components/ui';
+import { Aparece, Aviso, BotonRedondo, Buscador, Cargando, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Separador, VerMas } from '../../src/components/ui';
 import { Restringido } from '../../src/components/vet';
 import { listarTutores } from '../../src/db/mascotas';
 import { useDatos } from '../../src/hooks/useDatos';
+import { useTanda } from '../../src/hooks/useTanda';
 import { volver } from '../../src/lib/navegacion';
 import { coincide } from '../../src/lib/texto';
 import { vacios } from '../../src/ui/imagenes';
@@ -26,6 +27,7 @@ function Tutores() {
   const [busqueda, setBusqueda] = useState('');
   const { datos: lista, error, recargar } = useDatos(() => listarTutores(db), [db]);
   const visibles = (lista ?? []).filter((t) => coincide(busqueda, t.nombre, t.telefono, t.direccion));
+  const { visibles: enPantalla, quedan, verMas } = useTanda(visibles, busqueda);
 
   return (
     <Pantalla
@@ -54,7 +56,7 @@ function Tutores() {
       ) : (
         <Aparece indice={1}>
           <Hoja relleno={espacios.m}>
-            {visibles.map((t, i) => (
+            {enPantalla.map((t, i) => (
               <View key={t.id}>
                 {i > 0 ? <Separador /> : null}
                 <OpcionHoja
@@ -66,6 +68,9 @@ function Tutores() {
               </View>
             ))}
           </Hoja>
+          <View style={{ marginTop: espacios.l }}>
+            <VerMas quedan={quedan} onPress={verMas} cosa="tutores" />
+          </View>
         </Aparece>
       )}
     </Pantalla>

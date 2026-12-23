@@ -4,11 +4,12 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useMemo, useState } from 'react';
 import { RefreshControl, Text, View } from 'react-native';
 
-import { Aparece, Aviso, BotonRedondo, Buscador, Chips, EncabezadoApp, EsqueletoLista, Hoja, Pantalla, Pulsa, Rejilla, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
+import { Aparece, Aviso, BotonRedondo, Buscador, Chips, EncabezadoApp, EsqueletoLista, Hoja, Pantalla, Pulsa, Rejilla, Separador, TituloSeccion, useDialogos, VerMas } from '../../src/components/ui';
 import { Miniatura } from '../../src/components/vet';
 import { eventosHistorial } from '../../src/db/historial';
 import { obtenerMascota } from '../../src/db/mascotas';
 import { useDatos } from '../../src/hooks/useDatos';
+import { useTanda } from '../../src/hooks/useTanda';
 import { compartirTexto } from '../../src/lib/compartir';
 import { hoyISO, sumarDias } from '../../src/lib/fechas';
 import { formatearMontoCorto } from '../../src/lib/format';
@@ -41,7 +42,8 @@ export default function Historial() {
   );
 
   const lista = useMemo(() => filtrarHistorial(datos?.eventos ?? [], filtro, busqueda, orden), [datos, filtro, busqueda, orden]);
-  const grupos = agruparPorFecha(lista, hoy, sumarDias(hoy, -1));
+  const { visibles: enPantalla, quedan, verMas } = useTanda(lista, `${filtro}|${busqueda}|${orden}`);
+  const grupos = agruparPorFecha(enPantalla, hoy, sumarDias(hoy, -1));
   const cuenta = (f: FiltroHistorial) => filtrarHistorial(datos?.eventos ?? [], f, '').length;
   const titulo = datos?.mascota ? `Historial de ${datos.mascota.nombre}` : 'Historial clínico';
 
@@ -142,6 +144,7 @@ export default function Historial() {
           ))}
         </Rejilla>
       )}
+      {datos && lista.length > 0 ? <VerMas quedan={quedan} onPress={verMas} cosa="registros" /> : null}
     </Pantalla>
   );
 }

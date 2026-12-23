@@ -3,11 +3,12 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useMemo, useState } from 'react';
 import { Image, RefreshControl, StyleSheet, Text, View } from 'react-native';
 
-import { Aparece, Aviso, BotonRedondo, Buscador, Cargando, EncabezadoApp, Hoja, Pantalla, Pulsa, Rejilla, Separador, TituloSeccion, useDialogos } from '../../../src/components/ui';
+import { Aparece, Aviso, BotonRedondo, Buscador, Cargando, EncabezadoApp, Hoja, Pantalla, Pulsa, Rejilla, Separador, TituloSeccion, useDialogos, VerMas } from '../../../src/components/ui';
 import { FilaMascota } from '../../../src/components/vet';
 import { alternarFavorito, idsFavoritos } from '../../../src/db/favoritos';
 import { listarMascotas } from '../../../src/db/mascotas';
 import { useDatos } from '../../../src/hooks/useDatos';
+import { useTanda } from '../../../src/hooks/useTanda';
 import { estadoDosis } from '../../../src/lib/carnet';
 import { claveEspecie, ESPECIES, type Especie } from '../../../src/lib/catalogo';
 import { hoyISO } from '../../../src/lib/fechas';
@@ -60,6 +61,7 @@ export default function Mascotas() {
         ? a.m.tutor.localeCompare(b.m.tutor) || a.m.nombre.localeCompare(b.m.nombre)
         : 0,
   );
+  const { visibles: enPantalla, quedan, verMas } = useTanda(visibles, `${busqueda}|${especie}|${estado}|${orden}`);
   const vencidas = conEstado.filter(({ e }) => e === 'vencida').length;
 
   function ordenar() {
@@ -202,7 +204,7 @@ export default function Mascotas() {
           </Aparece>
           {tablet ? (
             <Rejilla maximo={2} separacion={espacios.m}>
-              {visibles.map(({ m }, i) => (
+              {enPantalla.map(({ m }, i) => (
                 <Aparece key={m.id} indice={i + 2}>
                   <Hoja relleno={espacios.s} style={{ paddingHorizontal: espacios.l }}>
                     <FilaMascota m={m} conTutor={sesion?.rol !== 'tutor'} favorita={favoritas.has(m.id)} onLongPress={() => acciones(m.id, m.nombre)} onPress={() => router.push({ pathname: '/mascota/[id]', params: { id: m.id } })} />
@@ -213,7 +215,7 @@ export default function Mascotas() {
           ) : (
             <Aparece indice={2}>
               <Hoja relleno={espacios.m}>
-                {visibles.map(({ m }, i) => (
+                {enPantalla.map(({ m }, i) => (
                   <Aparece key={m.id} indice={i}>
                     {i > 0 ? <Separador /> : null}
                     <FilaMascota m={m} conTutor={sesion?.rol !== 'tutor'} favorita={favoritas.has(m.id)} onLongPress={() => acciones(m.id, m.nombre)} onPress={() => router.push({ pathname: '/mascota/[id]', params: { id: m.id } })} />
@@ -222,6 +224,7 @@ export default function Mascotas() {
               </Hoja>
             </Aparece>
           )}
+          <VerMas quedan={quedan} onPress={verMas} cosa="mascotas" />
         </>
       )}
     </Pantalla>

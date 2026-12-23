@@ -4,9 +4,10 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
 import { RefreshControl, Text, View } from 'react-native';
 
-import { AccionesFila, Aparece, Aviso, BotonRedondo, Chips, Deslizable, EncabezadoApp, EsqueletoLista, Hoja, Pantalla, Pulsa, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
+import { AccionesFila, Aparece, Aviso, BotonRedondo, Chips, Deslizable, EncabezadoApp, EsqueletoLista, Hoja, Pantalla, Pulsa, Separador, TituloSeccion, useDialogos, VerMas } from '../../src/components/ui';
 import { destinatarios, listarAvisos, marcarLeido, marcarTodosLeidos, ocultarAviso, restaurarAviso, sincronizarAvisos, type Aviso as AvisoApp } from '../../src/db/avisos';
 import { useDatos } from '../../src/hooks/useDatos';
+import { useTanda } from '../../src/hooks/useTanda';
 import { hoyISO, sumarDias } from '../../src/lib/fechas';
 import { agruparPorFecha } from '../../src/lib/historial';
 import { volver } from '../../src/lib/navegacion';
@@ -37,7 +38,8 @@ export default function Notificaciones() {
 
   const lista = (datos ?? []).filter((a) => (filtro === 'todos' ? true : filtro === 'no-leidos' ? a.leido === 0 : a.tipo === filtro));
   const noLeidos = (datos ?? []).filter((a) => a.leido === 0).length;
-  const grupos = agruparPorFecha(lista.map((a) => ({ ...a, fecha: a.creado.slice(0, 10) })), hoy, sumarDias(hoy, -1));
+  const { visibles: enPantalla, quedan, verMas } = useTanda(lista, filtro);
+  const grupos = agruparPorFecha(enPantalla.map((a) => ({ ...a, fecha: a.creado.slice(0, 10) })), hoy, sumarDias(hoy, -1));
 
   async function abrir(a: AvisoApp) {
     if (!a.leido) await marcarLeido(db, a.id);
@@ -159,6 +161,7 @@ export default function Notificaciones() {
           </View>
         ))
       )}
+      <VerMas quedan={quedan} onPress={verMas} cosa="avisos" />
       {datos && lista.length > 0 ? <Text className="text-center text-[12px] text-gris">Desliza un aviso a la derecha para marcarlo y a la izquierda para borrarlo.</Text> : null}
     </Pantalla>
   );

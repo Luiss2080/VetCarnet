@@ -34,4 +34,5 @@ export { Pantalla } from './Pantalla';
 export { Pulsa } from './Pulsa';
 export { FilaCampos, Rejilla } from './Rejilla';
 export { TituloSeccion } from './TituloSeccion';
+export { VerMas } from './VerMas';
 export { useReducirMovimiento } from './movimiento';

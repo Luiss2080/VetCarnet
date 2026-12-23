@@ -3,10 +3,11 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { Aparece, Aviso, BotonRedondo, Cargando, Chips, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Separador } from '../../src/components/ui';
+import { Aparece, Aviso, BotonRedondo, Cargando, Chips, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Separador, VerMas } from '../../src/components/ui';
 import { ChipReserva } from '../../src/components/vet';
 import { cerrarTurnosPasados, listarReservas } from '../../src/db/reservas';
 import { useDatos } from '../../src/hooks/useDatos';
+import { useTanda } from '../../src/hooks/useTanda';
 import { textoFranja } from '../../src/lib/catalogo';
 import { fechaCorta, fechaDiaMes } from '../../src/lib/fechas';
 import { volver } from '../../src/lib/navegacion';
@@ -33,6 +34,7 @@ export default function Reservas() {
   const proximos = (lista ?? []).filter((r) => r.estado === 'confirmada').sort((a, b) => (a.fecha < b.fecha ? -1 : 1));
   const cerrados = (lista ?? []).filter((r) => r.estado === 'rechazada' || r.estado === 'cancelada' || r.estado === 'atendida');
   const visibles = ver === 'responder' ? porResponder : ver === 'proximos' ? proximos : cerrados;
+  const { visibles: enPantalla, quedan, verMas } = useTanda(visibles, ver);
 
   return (
     <Pantalla
@@ -77,7 +79,7 @@ export default function Reservas() {
       ) : (
         <Aparece indice={1}>
           <Hoja relleno={espacios.m}>
-            {visibles.map((r, i) => (
+            {enPantalla.map((r, i) => (
               <View key={r.id}>
                 {i > 0 ? <Separador /> : null}
                 <OpcionHoja
@@ -91,6 +93,9 @@ export default function Reservas() {
               </View>
             ))}
           </Hoja>
+          <View style={{ marginTop: espacios.l }}>
+            <VerMas quedan={quedan} onPress={verMas} cosa="turnos" />
+          </View>
         </Aparece>
       )}
     </Pantalla>
