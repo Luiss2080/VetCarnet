@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
-import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, Text, View } from 'react-native';
 
 import { Aparece, Aviso, BotonDegradado, Cargando, Chip, Chips, EncabezadoApp, Hoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { FilaDosis, Restringido } from '../../src/components/vet';
@@ -90,16 +90,16 @@ function Recordatorios() {
                   titulo={`${d.mascota} · ${d.tutor}`}
                   onPress={() => router.push({ pathname: '/dosis/[id]', params: { id: d.id } })}
                   derecha={
-                    <View style={estilos.derecha}>
-                      <Pressable onPress={() => avisar(d)} accessibilityRole="button" accessibilityLabel={`Avisar a ${d.tutor} por WhatsApp`} style={estilos.wa}>
+                    <View className="items-center gap-[4px]">
+                      <Pressable onPress={() => avisar(d)} accessibilityRole="button" accessibilityLabel={`Avisar a ${d.tutor} por WhatsApp`} className="w-[44px] h-[44px] rounded-[22px] bg-[#D1FAE5] items-center justify-center">
                         <Ionicons name="logo-whatsapp" size={22} color={colores.exitoOscuro} />
                       </Pressable>
-                      <Text style={estilos.cuando}>{relativo(d.proxima!, hoy)}</Text>
+                      <Text className="text-[11px] font-bold text-gris max-w-[70px] text-center">{relativo(d.proxima!, hoy)}</Text>
                     </View>
                   }
                 />
                 {d.avisado ? (
-                  <View style={estilos.avisado}>
+                  <View className="ml-[60px] -mt-[6px] mb-[6px]">
                     <Chip tono="exito" icono="checkmark-done" texto={d.avisado === hoy ? 'Avisado hoy' : `Avisado ${relativo(d.avisado, hoy).toLowerCase()}`} />
                   </View>
                 ) : null}
@@ -114,7 +114,7 @@ function Recordatorios() {
     <Pantalla encabezado={<EncabezadoApp titulo="Recordatorios" subtitulo={grupos ? `${total} dosis por avisar` : 'Cargando…'} onAtras={() => volver(router)} />}>
       <Aparece>
         <Hoja style={{ gap: espacios.m }}>
-          <Text style={estilos.etiqueta}>Mostrar próximos</Text>
+          <Text className="text-[13px] font-bold text-tinta ml-[4px]">Mostrar próximos</Text>
           <Chips<Rango>
             etiqueta="Rango de días"
             valor={rango}
@@ -126,16 +126,16 @@ function Recordatorios() {
             ]}
           />
           {permiso === 'no-disponible' ? (
-            <View style={estilos.banda}>
+            <View className="flex-row gap-[8px] bg-cian-suave rounded-icono p-[12px] border border-borde-cian">
               <Ionicons name="phone-portrait-outline" size={18} color={colores.profundo} />
-              <Text style={estilos.textoBanda}>En el teléfono llega un aviso a las 9:00 del día anterior a cada dosis. Aquí tienes la lista para escribir a los tutores.</Text>
+              <Text className="flex-1 text-[13px] text-profundo leading-[18px]">En el teléfono llega un aviso a las 9:00 del día anterior a cada dosis. Aquí tienes la lista para escribir a los tutores.</Text>
             </View>
           ) : permiso && permiso !== 'concedido' ? (
             <BotonDegradado texto="Activar avisos en este teléfono" icono="notifications-outline" onPress={activarAvisos} />
           ) : permiso === 'concedido' ? (
-            <View style={estilos.banda}>
+            <View className="flex-row gap-[8px] bg-cian-suave rounded-icono p-[12px] border border-borde-cian">
               <Ionicons name="notifications" size={18} color={colores.profundo} />
-              <Text style={estilos.textoBanda}>Avisos activos. Aplicar la dosis cancela el aviso.</Text>
+              <Text className="flex-1 text-[13px] text-profundo leading-[18px]">Avisos activos. Aplicar la dosis cancela el aviso.</Text>
             </View>
           ) : null}
         </Hoja>
@@ -159,13 +159,3 @@ function Recordatorios() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  etiqueta: { fontSize: 13, fontWeight: '700', color: colores.tinta, marginLeft: 4 },
-  banda: { flexDirection: 'row', gap: 8, backgroundColor: colores.cianSuave, borderRadius: 14, padding: espacios.m, borderWidth: 1, borderColor: colores.bordeCian },
-  textoBanda: { flex: 1, fontSize: 13, color: colores.profundo, lineHeight: 18 },
-  derecha: { alignItems: 'center', gap: 4 },
-  wa: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#D1FAE5', alignItems: 'center', justifyContent: 'center' },
-  cuando: { fontSize: 11, fontWeight: '700', color: colores.gris, maxWidth: 70, textAlign: 'center' },
-  avisado: { marginLeft: 60, marginTop: -6, marginBottom: 6 },
-});
