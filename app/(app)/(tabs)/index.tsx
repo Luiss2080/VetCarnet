@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useSQLiteContext, type SQLiteDatabase } from 'expo-sqlite';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Image, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 
 import {
   AccesoRapido,
@@ -10,31 +11,39 @@ import {
   Aviso,
   BotonRedondo,
   Cargando,
+  Contador,
   EncabezadoApp,
   Hoja,
   OpcionHoja,
   Pantalla,
+  Rejilla,
   Separador,
   TituloSeccion,
   useDialogos,
 } from '../../../src/components/ui';
 import { ChipReserva, FilaDosis, FilaMascota, Miniatura } from '../../../src/components/vet';
 import { datosClinica } from '../../../src/db/ajustes';
+import { contarNoLeidos, destinatarios, sincronizarAvisos } from '../../../src/db/avisos';
+import { idsFavoritos } from '../../../src/db/favoritos';
 import { dosisPendientes, ultimasAplicaciones } from '../../../src/db/dosis';
 import { listarMascotas } from '../../../src/db/mascotas';
 import { contarPendientes, turnosEntre } from '../../../src/db/reservas';
 import { useDatos } from '../../../src/hooks/useDatos';
+import { useFotoPerfil } from '../../../src/hooks/useFotoPerfil';
+import { preferenciasActuales } from '../../../src/lib/preferencias';
 import { textoFranja } from '../../../src/lib/catalogo';
 import { fechaConDia, fechaCorta, fechaDiaMes, hoyISO, relativo, sumarDias } from '../../../src/lib/fechas';
 import { fechaVigente } from '../../../src/lib/reservas';
 import { saludoPorHora } from '../../../src/lib/format';
 import { etiquetaRol } from '../../../src/lib/roles';
-import { cerrarSesion, filtroTutor, useSesion } from '../../../src/lib/sesion';
+import { cerrarSesion, filtroTutor, useSesion, type Sesion } from '../../../src/lib/sesion';
 import { marca, vacios } from '../../../src/ui/imagenes';
 import { colores, espacios } from '../../../src/ui/tokens';
 
-async function cargarInicio(db: SQLiteDatabase, filtro: number | null, hoy: string) {
-  const [clinica, mascotas, pendientes, ultimas, turnosHoy, porResponder, proximosTurnos] = await Promise.all([
+async function cargarInicio(db: SQLiteDatabase, filtro: number | null, hoy: string, sesion: Sesion | null) {
+  const para = sesion ? destinatarios(sesion) : [];
+  if (preferenciasActuales().avisosApp) await sincronizarAvisos(db, hoy).catch(() => undefined);
+  const [clinica, mascotas, pendientes, ultimas, turnosHoy, porResponder, proximosTurnos, noLeidos, favoritas] = await Promise.all([
     datosClinica(db),
     listarMascotas(db, filtro),
     dosisPendientes(db, { hasta: sumarDias(hoy, 7), duenoId: filtro }),
@@ -42,8 +51,10 @@ async function cargarInicio(db: SQLiteDatabase, filtro: number | null, hoy: stri
     turnosEntre(db, hoy, hoy, filtro),
     contarPendientes(db, filtro),
     turnosEntre(db, hoy, sumarDias(hoy, 30), filtro),
+    para.length ? contarNoLeidos(db, para) : Promise.resolve(0),
+    sesion ? idsFavoritos(db, sesion.cuentaId) : Promise.resolve(new Set<number>()),
   ]);
-  return { clinica, mascotas, pendientes, ultimas, turnosHoy, porResponder, proximosTurnos };
+  return { clinica, mascotas, pendientes, ultimas, turnosHoy, porResponder, proximosTurnos, noLeidos, favoritas: mascotas.filter((m) => favoritas.has(m.id)) };
 }
 
 export default function Inicio() {
@@ -55,7 +66,9 @@ export default function Inicio() {
   const filtro = filtroTutor(sesion);
   const hoy = hoyISO();
 
-  const { datos, error, recargar } = useDatos(() => cargarInicio(db, filtro, hoy), [db, filtro, hoy]);
+  const foto = useFotoPerfil();
+  const [refrescando, setRefrescando] = useState(false);
+  const { datos, error, recargar } = useDatos(() => cargarInicio(db, filtro, hoy, sesion), [db, filtro, hoy, sesion]);
 
   async function salir() {
     const ok = await dialogos.confirmar({ titulo: '¿Cerrar sesión?', mensaje: 'Los datos quedan guardados en este teléfono.', icono: 'log-out-outline' });
@@ -72,20 +85,32 @@ export default function Inicio() {
     <Pantalla
       conBarraInferior
       solape={36}
+      refreshControl={
+        <RefreshControl
+          refreshing={refrescando}
+          tintColor={colores.secundario}
+          colors={[colores.secundario]}
+          onRefresh={async () => {
+            setRefrescando(true);
+            await recargar();
+            setRefrescando(false);
+          }}
+        />
+      }
       encabezado={
         <EncabezadoApp
           solape={36}
-          izquierda={<Avatar nombre={nombre || '?'} tamano={52} claro />}
+          izquierda={
+            <Pressable onPress={() => router.push('/perfil')} accessibilityRole="button" accessibilityLabel="Mi perfil">
+              <Avatar nombre={nombre || '?'} foto={foto} tamano={52} claro />
+            </Pressable>
+          }
           antetitulo={`${saludoPorHora(new Date().getHours())} · @${sesion?.usuario ?? ''}`}
           titulo={nombre.replace(/^(Dra?\.)\s+/, '$1 ')}
           subtitulo={sesion ? (sesion.rol === 'veterinario' ? datos?.clinica.nombre ?? etiquetaRol(sesion.rol) : `${etiquetaRol(sesion.rol)} · ${datos?.clinica.nombre ?? ''}`) : undefined}
           acciones={
             <>
-              {!tutor ? (
-                <BotonRedondo icono="notifications-outline" etiqueta="Recordatorios" contador={vencidas.length + deHoy.length} onPress={() => router.push('/recordatorios')} />
-              ) : (
-                <BotonRedondo icono="chatbubbles-outline" etiqueta="Respuestas de la clínica" contador={datos?.porResponder} onPress={() => router.push('/reservas')} />
-              )}
+              <BotonRedondo icono="notifications-outline" etiqueta="Avisos" contador={datos?.noLeidos} onPress={() => router.push('/notificaciones')} />
               <BotonRedondo icono="log-out-outline" etiqueta="Cerrar sesión" onPress={salir} />
             </>
           }
@@ -112,9 +137,7 @@ export default function Inicio() {
                 </View>
               </View>
               <View style={estilos.filaNumero}>
-                <Text style={estilos.numero} accessibilityLabel={`${deHoy.length + datos.turnosHoy.length} pendientes para hoy`}>
-                  {deHoy.length + datos.turnosHoy.length}
-                </Text>
+                <Contador valor={deHoy.length + datos.turnosHoy.length} style={estilos.numero} accessibilityLabel={`${deHoy.length + datos.turnosHoy.length} pendientes para hoy`} />
                 <Text style={estilos.numeroTexto}>
                   dosis y turnos{'\n'}para hoy
                 </Text>
@@ -137,6 +160,29 @@ export default function Inicio() {
             <AccesoRapido icono="stats-chart" titulo="Panel" subtitulo="de la semana" variante="oscuro" onPress={() => router.push('/panel')} />
             <AccesoRapido icono="people" titulo="Tutores" subtitulo="y contactos" variante="oscuro" onPress={() => router.push('/tutores')} />
           </Aparece>
+          <Aparece indice={2} style={estilos.accesos}>
+            <AccesoRapido icono="bar-chart" titulo="Estadísticas" subtitulo="con gráficos" onPress={() => router.push('/estadisticas')} />
+            <AccesoRapido icono="time" titulo="Historial" subtitulo="clínico" onPress={() => router.push('/historial')} />
+            <AccesoRapido icono="help-buoy" titulo="Ayuda" subtitulo="y reclamos" variante="acento" onPress={() => router.push('/ayuda')} />
+          </Aparece>
+          {datos.favoritas.length ? (
+            <>
+              <Aparece indice={3}>
+                <TituloSeccion titulo="Favoritas" subtitulo="Tus pacientes con estrella" icono="star" accion="Ver todas" onAccion={() => router.push('/favoritos')} />
+              </Aparece>
+              <Aparece indice={3}>
+                <Rejilla maximo={2} separacion={espacios.m}>
+                  {datos.favoritas.slice(0, 4).map((m) => (
+                    <Hoja key={m.id} relleno={espacios.s}>
+                      <View style={{ paddingHorizontal: espacios.s }}>
+                        <FilaMascota m={m} onPress={() => router.push({ pathname: '/mascota/[id]', params: { id: m.id } })} />
+                      </View>
+                    </Hoja>
+                  ))}
+                </Rejilla>
+              </Aparece>
+            </>
+          ) : null}
 
           {sinMascotas ? (
             <Aparece indice={3}>
@@ -281,6 +327,11 @@ function VistaTutor({ datos, hoy }: { datos: Datos; hoy: string }) {
         <AccesoRapido icono="calendar-number" titulo="Pedir turno" subtitulo="a la clínica" variante="acento" onPress={() => router.push('/reserva-nueva')} />
         <AccesoRapido icono="chatbubbles" titulo="Mis turnos" subtitulo={datos.porResponder ? `${datos.porResponder} por responder` : 'y respuestas'} onPress={() => router.push('/reservas')} />
         <AccesoRapido icono="paw" titulo="Mascotas" subtitulo={`${datos.mascotas.length} con carnet`} variante="oscuro" onPress={() => router.push('/mascotas')} />
+      </Aparece>
+      <Aparece indice={1} style={estilos.accesos}>
+        <AccesoRapido icono="time" titulo="Historial" subtitulo="de vacunas" onPress={() => router.push('/historial')} />
+        <AccesoRapido icono="bar-chart" titulo="Resumen" subtitulo="con gráficos" variante="oscuro" onPress={() => router.push('/estadisticas')} />
+        <AccesoRapido icono="help-buoy" titulo="Ayuda" subtitulo="y reclamos" variante="acento" onPress={() => router.push('/ayuda')} />
       </Aparece>
 
       <Aparece indice={2}>
