@@ -16,7 +16,11 @@ export default function Recuperar() {
   const [f, setF] = useState<Form>({ usuario: '', codigo: '', nueva: '', confirmar: '' });
   const [errores, setErrores] = useState<Partial<Form>>({});
   const [guardando, setGuardando] = useState(false);
-  const set = (k: keyof Form) => (v: string) => setF((p) => ({ ...p, [k]: v }));
+  // Al corregir un campo, su error se borra.
+  const set = (k: keyof Form) => (v: string) => {
+    setErrores((e) => ({ ...e, [k]: undefined }));
+    setF((p) => ({ ...p, [k]: v }));
+  };
 
   async function guardar() {
     const e: Partial<Form> = {};

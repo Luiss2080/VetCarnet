@@ -15,7 +15,11 @@ export default function CambiarClave() {
   const [f, setF] = useState<FormCambioClave>({ actual: '', nueva: '', confirmar: '' });
   const [errores, setErrores] = useState<ErroresCambioClave>({});
   const [guardando, setGuardando] = useState(false);
-  const set = (k: keyof FormCambioClave) => (v: string) => setF((p) => ({ ...p, [k]: v }));
+  // Al corregir un campo, su error se borra.
+  const set = (k: keyof FormCambioClave) => (v: string) => {
+    setErrores((e) => ({ ...e, [k]: undefined }));
+    setF((p) => ({ ...p, [k]: v }));
+  };
 
   async function guardar() {
     const e = validarCambioClave(f);

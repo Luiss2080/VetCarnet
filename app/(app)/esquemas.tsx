@@ -68,7 +68,11 @@ function Esquemas() {
     recargar();
   }
 
-  const set = (k: keyof FormEsquema) => (v: string) => setEditor((p) => (p ? { ...p, [k]: v } : p));
+  // Al corregir un campo, su error se borra.
+  const set = (k: keyof FormEsquema) => (v: string) => {
+    setErrores((e) => ({ ...e, [k]: undefined }));
+    setEditor((p) => (p ? { ...p, [k]: v } : p));
+  };
 
   return (
     <Pantalla

@@ -88,7 +88,11 @@ function AplicarDosis() {
 
   const hayCambios = !!inicial && JSON.stringify({ ...f, proxima: '' }) !== JSON.stringify({ ...inicial, proxima: '' });
   const { permitirSalida } = useAvisoCambios(hayCambios && !guardando);
-  const set = (k: keyof FormDosis) => (v: string) => setF((p) => ({ ...p, [k]: v }));
+  // Al corregir un campo, su error se borra.
+  const set = (k: keyof FormDosis) => (v: string) => {
+    setErrores((e) => ({ ...e, [k]: undefined }));
+    setF((p) => ({ ...p, [k]: v }));
+  };
 
   function elegirMascota() {
     dialogos.opciones(

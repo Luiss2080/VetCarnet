@@ -57,7 +57,11 @@ function FormularioVisita() {
 
   const hayCambios = !!inicial && JSON.stringify(f) !== JSON.stringify(inicial);
   const { permitirSalida } = useAvisoCambios(hayCambios && !guardando);
-  const set = (k: keyof FormVisita) => (v: string) => setF((p) => ({ ...p, [k]: v }));
+  // Al corregir un campo, su error se borra.
+  const set = (k: keyof FormVisita) => (v: string) => {
+    setErrores((e) => ({ ...e, [k]: undefined }));
+    setF((p) => ({ ...p, [k]: v }));
+  };
 
   async function guardar() {
     const e = validarVisita(f, hoyISO());

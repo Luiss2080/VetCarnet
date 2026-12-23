@@ -41,7 +41,11 @@ function Clinica() {
   }, [db, sesion?.titular]);
 
   const { permitirSalida } = useAvisoCambios(!!f && JSON.stringify(f) !== inicial && !guardando);
-  const set = (k: keyof FormClinica) => (v: string) => setF((p) => (p ? { ...p, [k]: v } : p));
+  // Al corregir un campo, su error se borra.
+  const set = (k: keyof FormClinica) => (v: string) => {
+    setErrores((e) => ({ ...e, [k]: undefined }));
+    setF((p) => (p ? { ...p, [k]: v } : p));
+  };
 
   async function guardar() {
     if (!f) return;

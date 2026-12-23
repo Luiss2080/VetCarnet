@@ -15,7 +15,11 @@ export default function Registro() {
   const [f, setF] = useState<FormRegistro>({ nombre: '', usuario: '', clave: '', confirmar: '' });
   const [errores, setErrores] = useState<ErroresRegistro>({});
   const [guardando, setGuardando] = useState(false);
-  const set = (k: keyof FormRegistro) => (v: string) => setF((p) => ({ ...p, [k]: v }));
+  // Al corregir un campo, su error se borra.
+  const set = (k: keyof FormRegistro) => (v: string) => {
+    setErrores((e) => ({ ...e, [k]: undefined }));
+    setF((p) => ({ ...p, [k]: v }));
+  };
 
   async function crear() {
     const e = validarRegistro(f);

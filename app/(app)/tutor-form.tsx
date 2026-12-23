@@ -41,7 +41,11 @@ function TutorForm() {
   }, [db, editando]);
 
   const { permitirSalida } = useAvisoCambios(!!inicial && JSON.stringify(f) !== JSON.stringify(inicial) && !guardando);
-  const set = (k: keyof FormTutor) => (v: string) => setF((p) => ({ ...p, [k]: v }));
+  // Al corregir un campo, su error se borra.
+  const set = (k: keyof FormTutor) => (v: string) => {
+    setErrores((e) => ({ ...e, [k]: undefined }));
+    setF((p) => ({ ...p, [k]: v }));
+  };
 
   async function guardar() {
     const e = validarTutor(f);

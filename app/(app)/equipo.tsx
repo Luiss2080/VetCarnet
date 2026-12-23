@@ -63,7 +63,11 @@ function Equipo() {
     return { cuentas, tutores };
   }, [db, sesion?.cuentaId]);
 
-  const set = (k: keyof FormRegistro) => (v: string) => setF((p) => ({ ...p, [k]: v }));
+  // Al corregir un campo, su error se borra.
+  const set = (k: keyof FormRegistro) => (v: string) => {
+    setErrores((e) => ({ ...e, [k]: undefined }));
+    setF((p) => ({ ...p, [k]: v }));
+  };
   const nombreFicha = (id: number | null) => datos?.tutores.find((t) => t.id === id)?.nombre;
 
   function elegirFicha() {
