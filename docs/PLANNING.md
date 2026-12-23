@@ -13,7 +13,7 @@ La base ya está programada: proyecto Expo, SQLite, lista, alta, detalle y formu
 3. **Commits chicos** con prefijo: `feat:`, `fix:`, `test:`, `docs:`, `chore:`.
 4. **Pull request al cerrar la fase** con los criterios de salida marcados.
 5. **Primero la lógica pura y sus pruebas** (en `src/lib/`), después la pantalla.
-6. **Probá en el teléfono** al terminar cada tarea de pantalla.
+6. **Prueba en el teléfono** al terminar cada tarea de pantalla.
 
 ### Definición de «terminado»
 - [ ] `npx tsc --noEmit` y `npm test` sin errores.
@@ -32,7 +32,7 @@ La base ya está programada: proyecto Expo, SQLite, lista, alta, detalle y formu
 | 3 | Diferenciador | 10 | 21 | 12 |
 | 4 | Piloto y lanzamiento | 12 | 33 | 8 |
 
-Total: **33 días**. Si una fase se pasa del doble, recortá alcance dentro de la fase en lugar de saltar a la siguiente.
+Total: **33 días**. Si una fase se pasa del doble, recorta alcance dentro de la fase en lugar de saltar a la siguiente.
 
 ---
 
@@ -240,7 +240,7 @@ Notas técnicas: ...
 
 ## Cronograma día por día (fases 1 a 3)
 
-Jornadas de 6 horas efectivas. Si un día se atrasa, mové la tarea al siguiente, no la saltees.
+Jornadas de 6 horas efectivas. Si un día se atrasa, mueve la tarea al siguiente, no la saltees.
 
 ### Fase 1 — Completar la base
 - **Día 1:** `F1-T1` Instalar dependencias (npm install) y abrir la app en Expo Go (1 h); `F1-T2` Probar alta, lista y detalle en modo avión y anotar fallas (2 h); `F1-T3` Revisar que la base se cree y migre sola en una instalación limpia (3 h).
@@ -275,12 +275,12 @@ Jornadas de 6 horas efectivas. Si un día se atrasa, mové la tarea al siguiente
 - **Últimos días:** corregir, preparar capturas y publicar.
 
 ## Rutina diaria
-1. Releé la tarea del día en [BACKLOG.md](BACKLOG.md) y su historia en [PROPUESTA.md](PROPUESTA.md).
-2. Escribí primero la prueba de la lógica, después el código.
-3. Probá en el teléfono antes del commit.
+1. Relee la tarea del día en [BACKLOG.md](BACKLOG.md) y su historia en [PROPUESTA.md](PROPUESTA.md).
+2. Escribe primero la prueba de la lógica, después el código.
+3. Prueba en el teléfono antes del commit.
 4. Cerrá con un commit, el issue marcado y una línea en el CHANGELOG.
 
-## Qué hacer si te trabás
-- Más de 2 horas sin avanzar: reducí al caso mínimo y anotá lo que quedó fuera como issue `mejora`.
+## Qué hacer si te trabas
+- Más de 2 horas sin avanzar: reduce al caso mínimo y anota lo que quedó fuera como issue `mejora`.
 - Duda de alcance: [PROPUESTA.md](PROPUESTA.md); si no está, no entra en la 1.0.
 - Duda de reglas de la versión base: [SPEC.md](SPEC.md).
