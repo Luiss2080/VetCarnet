@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { StyleSheet, Switch, Text } from 'react-native';
+import { StyleSheet, Switch, Text, View } from 'react-native';
 
 import { Aparece, Chips, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { volver } from '../../src/lib/navegacion';
@@ -18,10 +18,10 @@ export default function Preferencias() {
   return (
     <Pantalla encabezado={<EncabezadoApp titulo="Preferencias" subtitulo="Se guardan en este teléfono" onAtras={() => volver(router)} />}>
       <Aparece>
-        <TituloSeccion titulo="Avisos" icono="notifications" />
-      </Aparece>
-      <Aparece indice={1}>
         <Hoja relleno={espacios.m}>
+          <View style={estilos.titulo}>
+            <TituloSeccion titulo="Avisos" icono="notifications" />
+          </View>
           <OpcionHoja
             icono="notifications"
             texto="Avisos dentro de la app"
@@ -43,11 +43,11 @@ export default function Preferencias() {
         </Hoja>
       </Aparece>
 
-      <Aparece indice={2}>
-        <TituloSeccion titulo="Pantalla" icono="phone-portrait" />
-      </Aparece>
-      <Aparece indice={3}>
+      <Aparece indice={1}>
         <Hoja relleno={espacios.m}>
+          <View style={estilos.titulo}>
+            <TituloSeccion titulo="Pantalla" icono="phone-portrait" />
+          </View>
           <OpcionHoja
             icono="text"
             texto="Texto más grande"
@@ -91,6 +91,7 @@ export default function Preferencias() {
 }
 
 const estilos = StyleSheet.create({
+  titulo: { paddingHorizontal: espacios.xs, paddingTop: espacios.s, paddingBottom: espacios.xs },
   subtitulo: { fontSize: 13, fontWeight: '800', color: colores.gris, marginTop: espacios.m, marginBottom: espacios.s, marginLeft: 4 },
   nota: { textAlign: 'center', fontSize: 12, color: colores.gris },
 });
