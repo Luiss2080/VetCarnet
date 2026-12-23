@@ -11,12 +11,13 @@ type Props = {
   relleno?: number;
   /** Curva de acento en la esquina inferior derecha, como las tarjetas de CrucePass. */
   acento?: boolean;
+  className?: string;
 };
 
 /** Tarjeta blanca con esquinas de 24 y sombra suave (la «hoja» de CrucePass). */
-export function Hoja({ children, style, relleno = espacios.l, acento }: Props) {
+export function Hoja({ children, style, relleno = espacios.l, acento, className }: Props) {
   return (
-    <View style={[estilos.hoja, { padding: relleno }, style]}>
+    <View className={className} style={[estilos.hoja, { padding: relleno }, style]}>
       {acento ? (
         <View style={estilos.recorte} pointerEvents="none">
           <LinearGradient colors={degradados.acento as unknown as [string, string]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={estilos.curva} />
