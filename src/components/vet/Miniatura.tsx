@@ -1,4 +1,4 @@
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, View } from 'react-native';
 
 import { imagenEspecie, imagenTratamiento } from '../../ui/imagenes';
 import { colores } from '../../ui/tokens';
@@ -9,7 +9,7 @@ type Props = { especie?: string; tipo?: string; tamano?: number; fondo?: string;
 export function Miniatura({ especie, tipo, tamano = 52, fondo = colores.cianSuave, foto }: Props) {
   const fuente = tipo ? imagenTratamiento(tipo) : imagenEspecie(especie ?? 'otro');
   return (
-    <View style={[estilos.circulo, { width: tamano, height: tamano, borderRadius: tamano / 2, backgroundColor: fondo }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+    <View className="items-center justify-center overflow-hidden border border-borde-cian" style={{ width: tamano, height: tamano, borderRadius: tamano / 2, backgroundColor: fondo }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       {foto ? (
         <Image source={{ uri: foto }} style={{ width: tamano, height: tamano }} resizeMode="cover" />
       ) : (
@@ -18,7 +18,3 @@ export function Miniatura({ especie, tipo, tamano = 52, fondo = colores.cianSuav
     </View>
   );
 }
-
-const estilos = StyleSheet.create({
-  circulo: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden', borderWidth: 1, borderColor: colores.bordeCian },
-});
