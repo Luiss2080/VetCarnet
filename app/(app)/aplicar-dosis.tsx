@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Aparece, Aviso, BotonDegradado, Campo, Cargando, EncabezadoApp, Hoja, OpcionHoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
@@ -80,17 +80,11 @@ function AplicarDosis() {
 
   const mascota = mascotas?.find((m) => String(m.id) === f.mascotaId);
   const especie = mascota ? claveEspecie(mascota.especie) : '';
-  const sugerencia = useMemo(
-    () => (f.fecha && /^\d{4}-\d{2}-\d{2}$/.test(f.fecha) && f.nombre.trim() ? sugerirProxima(f.fecha, especie, f.nombre, f.tipo, esquemas) : null),
-    [f.fecha, f.nombre, f.tipo, especie, esquemas],
-  );
+  const sugerencia = f.fecha && /^\d{4}-\d{2}-\d{2}$/.test(f.fecha) && f.nombre.trim() ? sugerirProxima(f.fecha, especie, f.nombre, f.tipo, esquemas) : null;
   const opcionesProducto = esquemas.filter((e) => e.especie === especie && e.tipo === f.tipo);
 
   // HU-02: la próxima dosis se calcula sola mientras el veterinario no la cambie (RP-02).
-  useEffect(() => {
-    if (proximaTocada) return;
-    setF((p) => ({ ...p, proxima: sugerencia?.fecha ?? '' }));
-  }, [sugerencia, proximaTocada]);
+  const proxima = proximaTocada ? f.proxima : (sugerencia?.fecha ?? '');
 
   const hayCambios = !!inicial && JSON.stringify({ ...f, proxima: '' }) !== JSON.stringify({ ...inicial, proxima: '' });
   const { permitirSalida } = useAvisoCambios(hayCambios && !guardando);
@@ -110,7 +104,7 @@ function AplicarDosis() {
   }
 
   async function guardar() {
-    const e = validarDosis(f, hoy);
+    const e = validarDosis({ ...f, proxima }, hoy);
     setErrores(e);
     if (Object.keys(e).length) {
       dialogos.avisar({ titulo: 'Revisa el formulario', mensaje: 'Hay datos que faltan o no son válidos; están marcados en rojo.', tipo: 'aviso' });
@@ -125,7 +119,7 @@ function AplicarDosis() {
           nombre: f.nombre,
           tipo: f.tipo,
           fecha: f.fecha,
-          proxima: f.proxima || null,
+          proxima: proxima || null,
           lote: f.lote.trim() || null,
           peso: leerNumero(f.peso),
           nota: f.nota.trim() || null,
@@ -135,7 +129,7 @@ function AplicarDosis() {
       );
       datosClinica(db).then((c) => reprogramarAvisos(db, c.avisos));
       permitirSalida();
-      const partes = [f.proxima ? `Próxima dosis: ${fechaCorta(f.proxima)}.` : 'Sin refuerzo programado.'];
+      const partes = [proxima ? `Próxima dosis: ${fechaCorta(proxima)}.` : 'Sin refuerzo programado.'];
       if (r.cumplidas) partes.push(`Aplicar la dosis cancela el aviso: la aplicación anterior de ${f.nombre.trim()} quedó cumplida.`);
       await dialogos.avisar({ titulo: 'Guardado correctamente.', mensaje: partes.join('\n\n'), tipo: 'exito' });
       if (editando) volver(router);
@@ -156,7 +150,7 @@ function AplicarDosis() {
     );
   }
 
-  const cambiada = !!sugerencia && !!f.proxima && f.proxima !== sugerencia.fecha;
+  const cambiada = !!sugerencia && !!proxima && proxima !== sugerencia.fecha;
 
   return (
     <Pantalla
@@ -241,7 +235,7 @@ function AplicarDosis() {
               )}
               <CampoFecha
                 etiqueta="Fecha de la próxima dosis"
-                valor={f.proxima}
+                valor={proxima}
                 onCambiar={(v) => {
                   setProximaTocada(true);
                   set('proxima')(v);
