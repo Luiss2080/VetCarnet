@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
 
-import { Aparece, BotonContorno, BotonDegradado, Campo, Cargando, EncabezadoApp, Hoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
+import { Aparece, Aviso, BotonContorno, BotonDegradado, Campo, Cargando, EncabezadoApp, Hoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { CampoFecha, Restringido } from '../../src/components/vet';
 import { obtenerMascota } from '../../src/db/mascotas';
 import { borrarVisita, guardarVisita, obtenerVisita } from '../../src/db/visitas';
@@ -11,6 +11,7 @@ import { hoyISO } from '../../src/lib/fechas';
 import { volver } from '../../src/lib/navegacion';
 import { usePermiso } from '../../src/lib/sesion';
 import { leerNumero, validarVisita, type Errores, type FormVisita } from '../../src/lib/validacion';
+import { vacios } from '../../src/ui/imagenes';
 import { espacios } from '../../src/ui/tokens';
 
 export default function PantallaVisita() {
@@ -99,6 +100,14 @@ function FormularioVisita() {
     await borrarVisita(db, editando);
     permitirSalida();
     volver(router);
+  }
+
+  if (!mascotaId) {
+    return (
+      <Pantalla encabezado={<EncabezadoApp titulo="Nueva visita" onAtras={() => volver(router)} />}>
+        <Aviso imagen={vacios.visitas} titulo="Elige primero la mascota" mensaje="Las visitas se registran desde la ficha de cada mascota." accion="Ir a mascotas" onAccion={() => router.replace('/mascotas')} />
+      </Pantalla>
+    );
   }
 
   return (
