@@ -1,6 +1,7 @@
 import { avisosDeDosis, avisosDeReclamos, avisosDeTurnos, paraTutor } from '../avisos';
 import { aplicacionesPorMes, cumplimiento, turnosPorEstado, vacunacionPorEspecie } from '../estadisticas';
 import { agruparPorFecha, filtrarHistorial, type EventoHistorial } from '../historial';
+import { leerPreferencias, PREFERENCIAS_BASE } from '../preferencias';
 import { pasoReclamo, validarReclamo } from '../reclamos';
 
 describe('avisos dentro de la app', () => {
@@ -70,8 +71,6 @@ describe('reclamos', () => {
   });
   it('sigue el paso del estado', () => expect(pasoReclamo('revision')).toBe(1));
 });
-
-import { leerPreferencias, PREFERENCIAS_BASE } from '../preferencias';
 
 describe('preferencias', () => {
   it('descarta valores desconocidos y JSON roto', () => {
