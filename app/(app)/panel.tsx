@@ -17,6 +17,7 @@ import { volver } from '../../src/lib/navegacion';
 import { vacios } from '../../src/ui/imagenes';
 import { colores, espacios } from '../../src/ui/tokens';
 import { Text } from '../../src/components/ui/Texto';
+import { useTema } from '../../src/ui/tema';
 
 export default function PantallaPanel() {
   return (
@@ -27,6 +28,7 @@ export default function PantallaPanel() {
 }
 
 function Panel() {
+  const { c } = useTema();
   const db = useSQLiteContext();
   const router = useRouter();
   const hoy = hoyISO();
@@ -50,14 +52,14 @@ function Panel() {
     <Pantalla encabezado={<EncabezadoApp titulo="Panel semanal" subtitulo={`Del ${fechaDiaMes(lunes)} al ${fechaDiaMes(domingo)}`} onAtras={() => volver(router)} />}>
       <Aparece>
         <Hoja style={estilos.navegacion}>
-          <Pressable onPress={() => setLunes(sumarDias(lunes, -7))} accessibilityRole="button" accessibilityLabel="Semana anterior" className="w-[42px] h-[42px] rounded-[21px] bg-cian-suave items-center justify-center">
-            <Ionicons name="chevron-back" size={20} color={colores.oscuro} />
+          <Pressable onPress={() => setLunes(sumarDias(lunes, -7))} accessibilityRole="button" accessibilityLabel="Semana anterior" className="w-[42px] h-[42px] rounded-[21px] bg-cian-suave dark:bg-noche-suave items-center justify-center">
+            <Ionicons name="chevron-back" size={20} color={c.marca} />
           </Pressable>
           <Pressable onPress={() => setLunes(inicioSemana(hoy))} accessibilityRole="button">
-            <Text className="text-[14.5px] font-extrabold text-oscuro">{lunes === inicioSemana(hoy) ? 'Esta semana' : 'Ir a esta semana'}</Text>
+            <Text className="text-[14.5px] font-extrabold text-oscuro dark:text-noche-marca">{lunes === inicioSemana(hoy) ? 'Esta semana' : 'Ir a esta semana'}</Text>
           </Pressable>
-          <Pressable onPress={() => setLunes(sumarDias(lunes, 7))} accessibilityRole="button" accessibilityLabel="Semana siguiente" className="w-[42px] h-[42px] rounded-[21px] bg-cian-suave items-center justify-center">
-            <Ionicons name="chevron-forward" size={20} color={colores.oscuro} />
+          <Pressable onPress={() => setLunes(sumarDias(lunes, 7))} accessibilityRole="button" accessibilityLabel="Semana siguiente" className="w-[42px] h-[42px] rounded-[21px] bg-cian-suave dark:bg-noche-suave items-center justify-center">
+            <Ionicons name="chevron-forward" size={20} color={c.marca} />
           </Pressable>
         </Hoja>
       </Aparece>
@@ -79,11 +81,11 @@ function Panel() {
                     ['mail-unread', String(datos.porResponder), 'pedidos por responder', 'acento'],
                   ] as const
                 ).map(([icono, valor, etiqueta, variante], i) => (
-                  <View key={etiqueta} style={[estilos.dato, i < 2 && estilos.datoArriba]}>
+                  <View key={etiqueta} style={[estilos.dato, i < 2 && estilos.datoArriba, i < 2 && { borderBottomColor: c.linea }]}>
                     <IconoMarca icono={icono} tamano={44} variante={variante} />
                     <View style={{ flex: 1 }}>
-                      <Text className="text-[22px] font-black text-tinta">{valor}</Text>
-                      <Text className="text-[12.5px] text-gris" numberOfLines={2}>
+                      <Text className="text-[22px] font-black text-tinta dark:text-noche-tinta">{valor}</Text>
+                      <Text className="text-[12.5px] text-gris dark:text-noche-gris" numberOfLines={2}>
                         {etiqueta}
                       </Text>
                     </View>
@@ -103,23 +105,23 @@ function Panel() {
                   const escala = totales.pico ? alto / totales.pico : 0;
                   return (
                     <View key={d.fecha} className="flex-1 items-center gap-[4px]">
-                      <Text className="text-[12px] font-extrabold text-tinta h-[16px]">{d.turnos + d.dosis || ''}</Text>
+                      <Text className="text-[12px] font-extrabold text-tinta dark:text-noche-tinta h-[16px]">{d.turnos + d.dosis || ''}</Text>
                       <View style={{ justifyContent: 'flex-end', height: alto }}>
                         <View className="w-[22px] rounded-[6px] mt-[2px]" style={{ height: d.dosis * escala, backgroundColor: d.vencidas ? colores.peligro : colores.secundario }} />
                         <View className="w-[22px] rounded-[6px] mt-[2px]" style={{ height: d.turnos * escala, backgroundColor: colores.acento }} />
                       </View>
-                      <Text className={`text-[12px] capitalize ${d.fecha === hoy ? 'text-oscuro font-black' : 'font-bold text-gris'}`}>{diaCorto(d.fecha)}</Text>
+                      <Text className={`text-[12px] capitalize ${d.fecha === hoy ? 'text-oscuro dark:text-noche-marca font-black' : 'font-bold text-gris dark:text-noche-gris'}`}>{diaCorto(d.fecha)}</Text>
                     </View>
                   );
                 })}
               </View>
               <View className="flex-row items-center gap-[5px] justify-center flex-wrap">
                 <View className="w-[9px] h-[9px] rounded-[5px]" style={{ backgroundColor: colores.acento }} />
-                <Text className="text-[12.5px] text-gris">Turnos</Text>
+                <Text className="text-[12.5px] text-gris dark:text-noche-gris">Turnos</Text>
                 <View className="w-[9px] h-[9px] rounded-[5px]" style={{ backgroundColor: colores.secundario, marginLeft: 10 }} />
-                <Text className="text-[12.5px] text-gris">Dosis</Text>
+                <Text className="text-[12.5px] text-gris dark:text-noche-gris">Dosis</Text>
                 <View className="w-[9px] h-[9px] rounded-[5px]" style={{ backgroundColor: colores.peligro, marginLeft: 10 }} />
-                <Text className="text-[12.5px] text-gris">Vencidas</Text>
+                <Text className="text-[12.5px] text-gris dark:text-noche-gris">Vencidas</Text>
               </View>
             </Hoja>
           </Aparece>

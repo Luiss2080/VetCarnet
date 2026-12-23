@@ -19,6 +19,7 @@ import { filtroTutor, useSesion } from '../../src/lib/sesion';
 import { vacios } from '../../src/ui/imagenes';
 import { colores, espacios } from '../../src/ui/tokens';
 import { Text } from '../../src/components/ui/Texto';
+import { useTema } from '../../src/ui/tema';
 
 export default function Historial() {
   const db = useSQLiteContext();
@@ -151,6 +152,7 @@ export default function Historial() {
 }
 
 function FilaEvento({ e, conMascota, onPress }: { e: EventoHistorial; conMascota: boolean; onPress: () => void }) {
+  const { c } = useTema();
   return (
     <Pulsa onPress={onPress} accessibilityLabel={`${e.titulo}, ${e.mascota}, ${e.detalle}`} className="py-[8px]">
       <View className="flex-row items-center gap-[12px]">
@@ -162,14 +164,14 @@ function FilaEvento({ e, conMascota, onPress }: { e: EventoHistorial; conMascota
           <Miniatura tipo={e.tipo} tamano={46} />
         )}
         <View style={{ flex: 1, minWidth: 0 }}>
-          <Text className="text-[15px] font-extrabold text-tinta" numberOfLines={1}>
+          <Text className="text-[15px] font-extrabold text-tinta dark:text-noche-tinta" numberOfLines={1}>
             {e.titulo}
           </Text>
-          <Text className="text-[13px] text-gris mt-[2px]" numberOfLines={1}>
+          <Text className="text-[13px] text-gris dark:text-noche-gris mt-[2px]" numberOfLines={1}>
             {[conMascota ? e.mascota : null, e.detalle].filter(Boolean).join(' · ')}
           </Text>
         </View>
-        {e.monto ? <Text className="text-[14px] font-extrabold text-exito-oscuro">{formatearMontoCorto(e.monto)}</Text> : <Ionicons name="chevron-forward" size={18} color={colores.gris} />}
+        {e.monto ? <Text className="text-[14px] font-extrabold text-exito-oscuro dark:text-noche-exito-texto">{formatearMontoCorto(e.monto)}</Text> : <Ionicons name="chevron-forward" size={18} color={c.gris} />}
       </View>
     </Pulsa>
   );

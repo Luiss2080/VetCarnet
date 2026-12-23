@@ -163,7 +163,7 @@ export default function Notificaciones() {
         ))
       )}
       <VerMas quedan={quedan} onPress={verMas} cosa="avisos" />
-      {datos && lista.length > 0 ? <Text className="text-center text-[12px] text-gris">Desliza un aviso a la derecha para marcarlo y a la izquierda para borrarlo.</Text> : null}
+      {datos && lista.length > 0 ? <Text className="text-center text-[12px] text-gris dark:text-noche-gris">Desliza un aviso a la derecha para marcarlo y a la izquierda para borrarlo.</Text> : null}
     </Pantalla>
   );
 }
@@ -174,17 +174,17 @@ function FilaAviso({ a, onPress, onLeido, onBorrar }: { a: AvisoApp; onPress: ()
     <View className="flex-row items-center gap-[12px] pr-[4px]">
       <Pulsa onPress={onPress} accessibilityLabel={`${a.leido ? '' : 'Sin leer. '}${a.titulo}. ${a.mensaje}`} className="flex-1 py-[12px] px-[8px]">
         <View className="flex-row items-center gap-[12px] pr-[4px]">
-        <View className={`w-[42px] h-[42px] rounded-icono items-center justify-center ${!a.leido ? 'bg-secundario' : 'bg-fondo'}`}>
+        <View className={`w-[42px] h-[42px] rounded-icono items-center justify-center ${!a.leido ? 'bg-secundario' : 'bg-fondo dark:bg-noche-fondo'}`}>
           <Ionicons name={ICONOS[a.tipo] ?? 'notifications'} size={20} color={a.leido ? colores.gris : colores.blanco} />
         </View>
         <View style={{ flex: 1, minWidth: 0 }}>
-          <Text className="text-[15px] font-bold text-tinta" style={!a.leido && { fontWeight: '900' }} numberOfLines={2}>
+          <Text className="text-[15px] font-bold text-tinta dark:text-noche-tinta" style={!a.leido && { fontWeight: '900' }} numberOfLines={2}>
             {a.titulo}
           </Text>
-          <Text className="text-[13px] text-gris mt-[2px]" numberOfLines={2}>
+          <Text className="text-[13px] text-gris dark:text-noche-gris mt-[2px]" numberOfLines={2}>
             {a.mensaje}
           </Text>
-          <Text className="text-[11.5px] text-gris-claro mt-[3px]">{`${String(hora.getHours()).padStart(2, '0')}:${String(hora.getMinutes()).padStart(2, '0')}`}</Text>
+          <Text className="text-[11.5px] text-gris dark:text-noche-gris mt-[3px]">{`${String(hora.getHours()).padStart(2, '0')}:${String(hora.getMinutes()).padStart(2, '0')}`}</Text>
         </View>
           {!a.leido ? <View className="w-[10px] h-[10px] rounded-[5px] bg-acento" /> : null}
         </View>

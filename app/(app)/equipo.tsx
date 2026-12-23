@@ -160,10 +160,10 @@ function Equipo() {
             />
             {rol === 'tutor' ? (
               <View style={{ gap: 6 }}>
-                <View className="border-[1.5px] border-linea rounded-boton px-[8px]" style={errores.ficha ? { borderColor: colores.peligro } : null}>
+                <View className="border-[1.5px] border-linea dark:border-noche-linea rounded-boton px-[8px]" style={errores.ficha ? { borderColor: colores.peligro } : null}>
                   <OpcionHoja icono="person" texto={ficha ? ficha.nombre : 'Elegir ficha del tutor'} detalle="Solo verá las mascotas de esta ficha" onPress={elegirFicha} />
                 </View>
-                {errores.ficha ? <Text className="text-peligro text-[12.5px] font-semibold ml-[12px]">{errores.ficha}</Text> : null}
+                {errores.ficha ? <Text className="text-peligro dark:text-noche-peligro text-[12.5px] font-semibold ml-[12px]">{errores.ficha}</Text> : null}
               </View>
             ) : null}
             <Campo etiqueta="Nombre" icono="happy-outline" value={f.nombre} onChangeText={set('nombre')} error={errores.nombre} autoCapitalize="words" />

@@ -51,8 +51,8 @@ export default function Acerca() {
         <Aparece key="a" indice={1}>
           <Hoja relleno={espacios.xl} style={{ alignItems: 'center', gap: espacios.s }}>
             <Image source={marca.icono} style={estilos.logo} accessibilityIgnoresInvertColors />
-            <Text className="text-[22px] font-black text-tinta">VetCarnet</Text>
-            <Text className="text-[14px] text-gris text-center leading-[20px]">Ficha de mascotas y carnet de vacunas digital, con recordatorio de la próxima dosis.</Text>
+            <Text className="text-[22px] font-black text-tinta dark:text-noche-tinta">VetCarnet</Text>
+            <Text className="text-[14px] text-gris dark:text-noche-gris text-center leading-[20px]">Ficha de mascotas y carnet de vacunas digital, con recordatorio de la próxima dosis.</Text>
             <View style={{ alignSelf: 'stretch', marginTop: espacios.m }}>
               <FilaDato etiqueta="Versión" valor={version} />
               <FilaDato etiqueta="Funciona sin internet" valor="Sí" />
@@ -67,8 +67,8 @@ export default function Acerca() {
             <TituloSeccion titulo={pestana === 'terminos' ? 'Términos de uso' : 'Política de privacidad'} icono={pestana === 'terminos' ? 'document-text' : 'lock-closed'} />
             {(pestana === 'terminos' ? TERMINOS : PRIVACIDAD).map(([t, d]) => (
               <View key={t} style={{ gap: 4 }}>
-                <Text className="text-[15px] font-extrabold text-tinta">{t}</Text>
-                <Text className="text-[14px] text-gris leading-[21px]">{d}</Text>
+                <Text className="text-[15px] font-extrabold text-tinta dark:text-noche-tinta">{t}</Text>
+                <Text className="text-[14px] text-gris dark:text-noche-gris leading-[21px]">{d}</Text>
               </View>
             ))}
           </Hoja>

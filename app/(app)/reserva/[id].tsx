@@ -104,8 +104,8 @@ export default function DetalleReserva() {
           <View className="flex-row items-center gap-[16px]">
             <Miniatura especie={r.especie} tamano={72} />
             <View style={{ flex: 1, gap: 6 }}>
-              <Text className="text-[22px] font-black text-tinta">{r.mascota}</Text>
-              <Text className="text-[13.5px] text-gris">
+              <Text className="text-[22px] font-black text-tinta dark:text-noche-tinta">{r.mascota}</Text>
+              <Text className="text-[13.5px] text-gris dark:text-noche-gris">
                 {textoEspecie(r.especie)} · {r.tutor}
               </Text>
               <ChipReserva estado={r.estado} />
@@ -136,7 +136,7 @@ export default function DetalleReserva() {
               {acciones.includes('atender') ? <BotonDegradado texto="Marcar como atendido" icono="medkit-outline" onPress={() => hacer('atender')} cargando={ocupado} /> : null}
               {acciones.includes('proponer') ? (
                 proponiendo ? (
-                  <View className="gap-[12px] bg-fondo rounded-boton p-[12px]">
+                  <View className="gap-[12px] bg-fondo dark:bg-noche-fondo rounded-boton p-[12px]">
                     <CampoFecha etiqueta="Nueva fecha" valor={nuevaFecha} onCambiar={setNuevaFecha} minimo={hoy} maximo={sumarDias(hoy, MAXIMO_DIAS_RESERVA)} error={errorFecha} ayuda="Una fecha pasada no se puede pedir" />
                     <Campo etiqueta="Mensaje para el tutor" icono="chatbox-outline" placeholder="Ese día estamos completos…" value={nota} onChangeText={setNota} />
                     <BotonDegradado texto="Enviar propuesta" icono="swap-horizontal" onPress={() => hacer('proponer')} cargando={ocupado} />

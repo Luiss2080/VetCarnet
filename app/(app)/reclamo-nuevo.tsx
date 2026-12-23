@@ -57,7 +57,7 @@ export default function ReclamoNuevo() {
             }}
             opciones={CATEGORIAS_RECLAMO.map((c) => ({ valor: c.valor, texto: c.texto, icono: c.icono }))}
           />
-          {errores.categoria ? <Text className="text-peligro text-[13px] -mt-[8px]">{errores.categoria}</Text> : null}
+          {errores.categoria ? <Text className="text-peligro dark:text-noche-peligro text-[13px] -mt-[8px]">{errores.categoria}</Text> : null}
           <Campo
             etiqueta="Asunto"
             icono="text-outline"

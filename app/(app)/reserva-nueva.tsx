@@ -104,14 +104,14 @@ export default function NuevaReserva() {
           <Aparece>
             <Hoja relleno={espacios.xl} style={{ gap: espacios.m }}>
               <TituloSeccion titulo="Mascota" />
-              <View className="border-[1.5px] border-linea rounded-boton px-[8px]" style={errores.mascota ? { borderColor: colores.peligro } : null}>
+              <View className="border-[1.5px] border-linea dark:border-noche-linea rounded-boton px-[8px]" style={errores.mascota ? { borderColor: colores.peligro } : null}>
                 {mascota ? (
                   <OpcionHoja icono="paw" texto={mascota.nombre} detalle={`${textoEspecie(mascota.especie)}${tutor ? '' : ` · ${mascota.tutor}`}`} onPress={elegirMascota} derecha={<Miniatura especie={mascota.especie} tamano={44} />} />
                 ) : (
                   <OpcionHoja icono="paw-outline" texto="Elegir mascota" detalle="Toca para elegir" onPress={elegirMascota} />
                 )}
               </View>
-              {errores.mascota ? <Text className="text-peligro text-[12.5px] font-semibold ml-[12px]">{errores.mascota}</Text> : null}
+              {errores.mascota ? <Text className="text-peligro dark:text-noche-peligro text-[12.5px] font-semibold ml-[12px]">{errores.mascota}</Text> : null}
             </Hoja>
           </Aparece>
           <Aparece indice={1}>
@@ -119,7 +119,7 @@ export default function NuevaReserva() {
               <TituloSeccion titulo="Fecha y horario" subtitulo={`Desde hoy y hasta ${MAXIMO_DIAS_RESERVA} días adelante`} />
               <CampoFecha etiqueta="Día que prefieres" valor={fecha} onCambiar={setFecha} minimo={hoy} maximo={sumarDias(hoy, MAXIMO_DIAS_RESERVA)} error={errores.fecha} ayuda="Una fecha pasada no se puede pedir" />
               <View style={{ gap: 6 }}>
-                <Text className="text-[13px] font-bold text-tinta ml-[4px]">Horario</Text>
+                <Text className="text-[13px] font-bold text-tinta dark:text-noche-tinta ml-[4px]">Horario</Text>
                 <Chips<Franja>
                   etiqueta="Horario"
                   valor={franja}

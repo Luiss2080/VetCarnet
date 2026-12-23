@@ -123,7 +123,7 @@ function Respaldo() {
         <Hoja relleno={espacios.xl} style={{ gap: espacios.m }}>
           <TituloSeccion titulo="Recuperar" subtitulo="En un teléfono nuevo, entra con tu cuenta y elige el archivo" />
           <BotonContorno texto={ocupado === 'restaurar' ? 'Restaurando…' : 'Restaurar desde un archivo'} icono="cloud-upload-outline" peligro onPress={restaurar} deshabilitado={!!ocupado} />
-          <Text className="text-[12.5px] text-gris leading-[18px]">Restaurar reemplaza los datos actuales. Antes, exporta una copia por si acaso.</Text>
+          <Text className="text-[12.5px] text-gris dark:text-noche-gris leading-[18px]">Restaurar reemplaza los datos actuales. Antes, exporta una copia por si acaso.</Text>
         </Hoja>
       </Aparece>
     </Pantalla>

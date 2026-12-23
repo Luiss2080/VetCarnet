@@ -91,17 +91,17 @@ function Clinica() {
             <Hoja relleno={espacios.xl} style={{ gap: espacios.l }}>
               <TituloSeccion titulo="Mensaje de recordatorio" subtitulo="Usa {tutor}, {mascota}, {vacuna}, {fecha} y {clinica}" />
               <Campo etiqueta="Plantilla" icono="chatbubble-ellipses-outline" value={f.plantilla} onChangeText={set('plantilla')} error={errores.plantilla} multiline />
-              <View className="bg-[#DCFCE7] rounded-campo p-[12px] gap-[4px]">
-                <Text className="text-[11.5px] font-extrabold text-exito-oscuro uppercase tracking-[0.4px]">Así lo recibe el tutor</Text>
-                <Text className="text-[14px] text-tinta leading-[20px]">{vista}</Text>
+              <View className="bg-[#DCFCE7] dark:bg-noche-exito rounded-campo p-[12px] gap-[4px]">
+                <Text className="text-[11.5px] font-extrabold text-exito-oscuro dark:text-noche-exito-texto uppercase tracking-[0.4px]">Así lo recibe el tutor</Text>
+                <Text className="text-[14px] text-tinta dark:text-noche-tinta leading-[20px]">{vista}</Text>
               </View>
             </Hoja>
           </Aparece>
           <Aparece indice={2}>
             <Hoja relleno={espacios.xl} style={estilos.fila}>
               <View style={{ flex: 1 }}>
-                <Text className="text-[15.5px] font-extrabold text-tinta">Avisos en el teléfono</Text>
-                <Text className="text-[13px] text-gris">Un aviso a las 9:00 del día anterior a cada dosis</Text>
+                <Text className="text-[15.5px] font-extrabold text-tinta dark:text-noche-tinta">Avisos en el teléfono</Text>
+                <Text className="text-[13px] text-gris dark:text-noche-gris">Un aviso a las 9:00 del día anterior a cada dosis</Text>
               </View>
               <Switch
                 value={f.avisos}

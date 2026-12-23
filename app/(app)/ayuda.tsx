@@ -41,8 +41,8 @@ export default function Ayuda() {
       <Aparece>
         <Hoja relleno={espacios.xl} style={{ alignItems: 'center', gap: espacios.s }}>
           <Image source={vacios.ayuda} style={{ width: 150, height: 150 }} resizeMode="contain" accessibilityIgnoresInvertColors />
-          <Text className="text-[20px] font-black text-tinta">¿En qué te ayudamos?</Text>
-          <Text className="text-[14px] text-gris text-center">Busca tu duda o escríbenos.</Text>
+          <Text className="text-[20px] font-black text-tinta dark:text-noche-tinta">¿En qué te ayudamos?</Text>
+          <Text className="text-[14px] text-gris dark:text-noche-gris text-center">Busca tu duda o escríbenos.</Text>
           <View style={{ alignSelf: 'stretch', marginTop: espacios.s }}>
             <Buscador valor={busqueda} onCambiar={setBusqueda} placeholder="Buscar en las preguntas" />
           </View>
@@ -57,7 +57,7 @@ export default function Ayuda() {
           <Aparece indice={2}>
             <Hoja relleno={espacios.l}>
               {preguntas.length === 0 ? (
-                <Text className="text-[14px] text-gris text-center">Ninguna pregunta coincide. Escríbenos desde Reclamos y sugerencias.</Text>
+                <Text className="text-[14px] text-gris dark:text-noche-gris text-center">Ninguna pregunta coincide. Escríbenos desde Reclamos y sugerencias.</Text>
               ) : (
                 preguntas.map((p, i) => (
                   <View key={p.pregunta}>

@@ -16,8 +16,10 @@ import { usePermiso, useSesion } from '../../../src/lib/sesion';
 import { vacios } from '../../../src/ui/imagenes';
 import { colores, espacios } from '../../../src/ui/tokens';
 import { Text } from '../../../src/components/ui/Texto';
+import { useTema } from '../../../src/ui/tema';
 
 export default function DetalleReclamo() {
+  const { c } = useTema();
   const { id } = useLocalSearchParams<{ id: string }>();
   const db = useSQLiteContext();
   const router = useRouter();
@@ -111,17 +113,17 @@ export default function DetalleReclamo() {
           <Aparece>
             <Hoja relleno={espacios.xl} style={{ gap: espacios.l }}>
               <View className="flex-row items-center justify-between">
-                <Text className="text-[12px] text-gris font-extrabold uppercase tracking-[0.5px]">Seguimiento</Text>
+                <Text className="text-[12px] text-gris dark:text-noche-gris font-extrabold uppercase tracking-[0.5px]">Seguimiento</Text>
                 <ChipReclamo estado={r.estado} />
               </View>
               <View className="flex-row" accessibilityLabel={`Estado: paso ${paso + 1} de 3`}>
                 {ESTADOS_RECLAMO.map((e, i) => (
                   <View key={e.valor} className="flex-1 items-center gap-[6px]">
-                    <View className={`w-[30px] h-[30px] rounded-[15px] border-[2px] items-center justify-center z-[1] ${i <= paso ? 'bg-secundario border-secundario' : 'border-linea bg-white'}`}>
+                    <View className={`w-[30px] h-[30px] rounded-[15px] border-[2px] items-center justify-center z-[1] ${i <= paso ? 'bg-secundario border-secundario' : 'border-linea dark:border-noche-linea bg-white dark:bg-noche-superficie'}`}>
                       <Ionicons name={i < paso || r.estado === 'resuelto' ? 'checkmark' : i === paso ? 'ellipse' : 'ellipse-outline'} size={i === paso && r.estado !== 'resuelto' ? 10 : 16} color={i <= paso ? colores.blanco : colores.gris} />
                     </View>
-                    {i < ESTADOS_RECLAMO.length - 1 ? <View className={`absolute top-[14px] left-[60%] right-[-40%] h-[3px] ${i < paso ? 'bg-secundario' : 'bg-linea'}`} /> : null}
-                    <Text className="text-[12.5px] text-gris text-center" style={i <= paso && { color: colores.tinta, fontWeight: '800' }}>{e.texto}</Text>
+                    {i < ESTADOS_RECLAMO.length - 1 ? <View className={`absolute top-[14px] left-[60%] right-[-40%] h-[3px] ${i < paso ? 'bg-secundario' : 'bg-linea dark:bg-noche-linea'}`} /> : null}
+                    <Text className="text-[12.5px] text-gris dark:text-noche-gris text-center" style={i <= paso && { color: c.tinta, fontWeight: '800' }}>{e.texto}</Text>
                   </View>
                 ))}
               </View>
@@ -131,7 +133,7 @@ export default function DetalleReclamo() {
           <Aparece indice={1}>
             <Hoja relleno={espacios.xl} style={{ gap: espacios.s }}>
               <TituloSeccion titulo="Lo que nos contaste" icono="chatbox-ellipses" />
-              <Text className="text-[15px] text-tinta leading-[22px]">{r.detalle}</Text>
+              <Text className="text-[15px] text-tinta dark:text-noche-tinta leading-[22px]">{r.detalle}</Text>
               <FilaDato etiqueta="Escrito por" valor={r.autor} />
               <FilaDato etiqueta="Última actualización" valor={fechaCorta(r.actualizado.slice(0, 10))} />
             </Hoja>
@@ -140,7 +142,7 @@ export default function DetalleReclamo() {
           <Aparece indice={2}>
             <Hoja relleno={espacios.xl} style={{ gap: espacios.s }}>
               <TituloSeccion titulo="Respuesta de la clínica" icono="medkit" />
-              <Text className={`${r.respuesta ? 'text-[15px] text-tinta leading-[22px]' : 'text-[14px] text-gris leading-[20px]'}`}>{r.respuesta ?? 'Todavía no hay respuesta. Te avisamos dentro de la app cuando la haya.'}</Text>
+              <Text className={`${r.respuesta ? 'text-[15px] text-tinta dark:text-noche-tinta leading-[22px]' : 'text-[14px] text-gris dark:text-noche-gris leading-[20px]'}`}>{r.respuesta ?? 'Todavía no hay respuesta. Te avisamos dentro de la app cuando la haya.'}</Text>
             </Hoja>
           </Aparece>
           {!personal ? <BotonContorno texto="Escribir otro reclamo" icono="create-outline" onPress={() => router.push('/reclamo-nuevo')} /> : null}
