@@ -3,7 +3,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Switch, Text, View } from 'react-native';
 
-import { Aparece, BotonDegradado, Campo, Cargando, EncabezadoApp, Hoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
+import { Aparece, BotonDegradado, Campo, Cargando, EncabezadoApp, FilaCampos, Hoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { Restringido } from '../../src/components/vet';
 import { datosClinica, guardarDatosClinica } from '../../src/db/ajustes';
 import { useAvisoCambios } from '../../src/hooks/useAvisoCambios';
@@ -79,8 +79,10 @@ function Clinica() {
           <Aparece>
             <Hoja relleno={espacios.xl} style={{ gap: espacios.l }}>
               <TituloSeccion titulo="Clínica" />
-              <Campo etiqueta="Nombre" icono="business-outline" value={f.nombre} onChangeText={set('nombre')} error={errores.nombre} autoCapitalize="words" />
-              <Campo etiqueta="Teléfono" icono="call-outline" value={f.telefono} onChangeText={set('telefono')} error={errores.telefono} keyboardType="phone-pad" ayuda="Los tutores escriben aquí desde su carnet" />
+              <FilaCampos>
+                <Campo etiqueta="Nombre" icono="business-outline" value={f.nombre} onChangeText={set('nombre')} error={errores.nombre} autoCapitalize="words" />
+                <Campo etiqueta="Teléfono" icono="call-outline" value={f.telefono} onChangeText={set('telefono')} error={errores.telefono} keyboardType="phone-pad" ayuda="Los tutores escriben aquí desde su carnet" />
+              </FilaCampos>
               <Campo etiqueta="Dirección" icono="location-outline" value={f.direccion} onChangeText={set('direccion')} error={errores.direccion} />
             </Hoja>
           </Aparece>
