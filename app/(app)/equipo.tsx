@@ -1,26 +1,9 @@
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
-import {
-  Aparece,
-  Aviso,
-  BotonContorno,
-  BotonDegradado,
-  BotonRedondo,
-  Campo,
-  Cargando,
-  Chip,
-  Chips,
-  EncabezadoApp,
-  Hoja,
-  OpcionHoja,
-  Pantalla,
-  Separador,
-  TituloSeccion,
-  useDialogos,
-} from '../../src/components/ui';
+import { Aparece, Aviso, BotonContorno, BotonDegradado, BotonRedondo, Campo, Cargando, Chip, Chips, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { Restringido } from '../../src/components/vet';
 import { crearCuentaEquipo, eliminarCuentaEquipo, ERROR_USUARIO_TOMADO, listarEquipo, restablecerClaveEquipo, type Cuenta } from '../../src/db/cuentas';
 import { listarTutores } from '../../src/db/mascotas';
@@ -176,10 +159,10 @@ function Equipo() {
             />
             {rol === 'tutor' ? (
               <View style={{ gap: 6 }}>
-                <View style={[estilos.selector, errores.ficha ? { borderColor: colores.peligro } : null]}>
+                <View className="border-[1.5px] border-linea rounded-boton px-[8px]" style={errores.ficha ? { borderColor: colores.peligro } : null}>
                   <OpcionHoja icono="person" texto={ficha ? ficha.nombre : 'Elegir ficha del tutor'} detalle="Solo verá las mascotas de esta ficha" onPress={elegirFicha} />
                 </View>
-                {errores.ficha ? <Text style={estilos.error}>{errores.ficha}</Text> : null}
+                {errores.ficha ? <Text className="text-peligro text-[12.5px] font-semibold ml-[12px]">{errores.ficha}</Text> : null}
               </View>
             ) : null}
             <Campo etiqueta="Nombre" icono="happy-outline" value={f.nombre} onChangeText={set('nombre')} error={errores.nombre} autoCapitalize="words" />
@@ -222,8 +205,3 @@ function Equipo() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  selector: { borderWidth: 1.5, borderColor: colores.linea, borderRadius: 18, paddingHorizontal: espacios.s },
-  error: { color: colores.peligro, fontSize: 12.5, fontWeight: '600', marginLeft: 12 },
-});
