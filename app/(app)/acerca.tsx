@@ -6,7 +6,7 @@ import { Image, StyleSheet, Text, View } from 'react-native';
 import { Aparece, Chips, EncabezadoApp, FilaDato, Hoja, Pantalla, TituloSeccion } from '../../src/components/ui';
 import { volver } from '../../src/lib/navegacion';
 import { marca } from '../../src/ui/imagenes';
-import { colores, espacios } from '../../src/ui/tokens';
+import { espacios } from '../../src/ui/tokens';
 
 type Pestana = 'acerca' | 'terminos' | 'privacidad';
 
@@ -50,8 +50,8 @@ export default function Acerca() {
         <Aparece key="a" indice={1}>
           <Hoja relleno={espacios.xl} style={{ alignItems: 'center', gap: espacios.s }}>
             <Image source={marca.icono} style={estilos.logo} accessibilityIgnoresInvertColors />
-            <Text style={estilos.nombre}>VetCarnet</Text>
-            <Text style={estilos.gris}>Ficha de mascotas y carnet de vacunas digital, con recordatorio de la próxima dosis.</Text>
+            <Text className="text-[22px] font-black text-tinta">VetCarnet</Text>
+            <Text className="text-[14px] text-gris text-center leading-[20px]">Ficha de mascotas y carnet de vacunas digital, con recordatorio de la próxima dosis.</Text>
             <View style={{ alignSelf: 'stretch', marginTop: espacios.m }}>
               <FilaDato etiqueta="Versión" valor={version} />
               <FilaDato etiqueta="Funciona sin internet" valor="Sí" />
@@ -66,8 +66,8 @@ export default function Acerca() {
             <TituloSeccion titulo={pestana === 'terminos' ? 'Términos de uso' : 'Política de privacidad'} icono={pestana === 'terminos' ? 'document-text' : 'lock-closed'} />
             {(pestana === 'terminos' ? TERMINOS : PRIVACIDAD).map(([t, d]) => (
               <View key={t} style={{ gap: 4 }}>
-                <Text style={estilos.subtitulo}>{t}</Text>
-                <Text style={estilos.texto}>{d}</Text>
+                <Text className="text-[15px] font-extrabold text-tinta">{t}</Text>
+                <Text className="text-[14px] text-gris leading-[21px]">{d}</Text>
               </View>
             ))}
           </Hoja>
@@ -79,8 +79,4 @@ export default function Acerca() {
 
 const estilos = StyleSheet.create({
   logo: { width: 84, height: 84, borderRadius: 22 },
-  nombre: { fontSize: 22, fontWeight: '900', color: colores.tinta },
-  gris: { fontSize: 14, color: colores.gris, textAlign: 'center', lineHeight: 20 },
-  subtitulo: { fontSize: 15, fontWeight: '800', color: colores.tinta },
-  texto: { fontSize: 14, color: colores.gris, lineHeight: 21 },
 });
