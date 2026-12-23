@@ -17,7 +17,7 @@ export function GraficoDona({ datos, tamano = 150, grosor = 20, centro, subtitul
   const total = datos.reduce((s, d) => s + d.valor, 0) || 1;
   let acumulado = 0;
   return (
-    <View style={estilos.fila} accessible accessibilityRole="image" accessibilityLabel={`${descripcion}: ${datos.map((d) => `${d.etiqueta} ${d.valor}`).join(', ')}`}>
+    <View className="flex-row items-center gap-[18px] flex-wrap justify-center" accessible accessibilityRole="image" accessibilityLabel={`${descripcion}: ${datos.map((d) => `${d.etiqueta} ${d.valor}`).join(', ')}`}>
       <View style={{ width: tamano, height: tamano }}>
         <Svg width={tamano} height={tamano} style={{ transform: [{ rotate: '-90deg' }] }}>
           <G>
@@ -43,29 +43,19 @@ export function GraficoDona({ datos, tamano = 150, grosor = 20, centro, subtitul
             })}
           </G>
         </Svg>
-        <View style={[StyleSheet.absoluteFill, estilos.centro]}>
-          <Text style={estilos.numero}>{centro}</Text>
-          {subtitulo ? <Text style={estilos.sub}>{subtitulo}</Text> : null}
+        <View className="items-center justify-center" style={StyleSheet.absoluteFill}>
+          <Text className="text-[26px] font-black text-tinta">{centro}</Text>
+          {subtitulo ? <Text className="text-[11.5px] text-gris font-bold">{subtitulo}</Text> : null}
         </View>
       </View>
-      <View style={estilos.leyenda}>
+      <View className="flex-1 min-w-[140px] gap-[8px]">
         {datos.map((d) => (
-          <View key={d.clave} style={estilos.item}>
+          <View key={d.clave} className="flex-row items-center justify-between gap-[8px]">
             <Punto color={d.color} texto={d.etiqueta} />
-            <Text style={estilos.valor}>{d.valor}</Text>
+            <Text className="text-[14px] font-extrabold text-tinta">{d.valor}</Text>
           </View>
         ))}
       </View>
     </View>
   );
 }
-
-const estilos = StyleSheet.create({
-  fila: { flexDirection: 'row', alignItems: 'center', gap: 18, flexWrap: 'wrap', justifyContent: 'center' },
-  centro: { alignItems: 'center', justifyContent: 'center' },
-  numero: { fontSize: 26, fontWeight: '900', color: colores.tinta },
-  sub: { fontSize: 11.5, color: colores.gris, fontWeight: '700' },
-  leyenda: { flex: 1, minWidth: 140, gap: 8 },
-  item: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  valor: { fontSize: 14, fontWeight: '800', color: colores.tinta },
-});
