@@ -18,7 +18,7 @@ export function FilaMascota({ m, onPress, conTutor = true }: { m: MascotaLista; 
   return (
     <Pulsa onPress={onPress} accessibilityLabel={`${m.nombre}, ${textoEspecie(m.especie)}${conTutor ? `, de ${m.tutor}` : ''}`} style={estilos.fila}>
       <View style={estilos.interior}>
-        <Miniatura especie={m.especie} tamano={54} />
+        <Miniatura especie={m.especie} foto={m.foto} tamano={54} />
         <View style={estilos.textos}>
           <Text style={estilos.nombre} numberOfLines={1}>
             {m.nombre}

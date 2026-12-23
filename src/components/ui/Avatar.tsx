@@ -1,13 +1,23 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { iniciales } from '../../lib/format';
 import { colores } from '../../ui/tokens';
 
-type Props = { nombre: string; tamano?: number; claro?: boolean };
+type Props = { nombre: string; tamano?: number; claro?: boolean; /** Foto de perfil (data URI); sin ella van las iniciales. */ foto?: string | null };
 
 /** Círculo con las iniciales (sobre la cabecera va translúcido). */
-export function Avatar({ nombre, tamano = 44, claro }: Props) {
+export function Avatar({ nombre, tamano = 44, claro, foto }: Props) {
   const inicial = iniciales(nombre);
+  if (foto) {
+    return (
+      <Image
+        source={{ uri: foto }}
+        style={[{ width: tamano, height: tamano, borderRadius: tamano / 2 }, claro ? estilos.claro : estilos.oscuro]}
+        accessibilityIgnoresInvertColors
+        accessibilityElementsHidden
+      />
+    );
+  }
   return (
     <View
       style={[
