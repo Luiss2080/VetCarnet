@@ -1,0 +1,169 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import { useSQLiteContext } from 'expo-sqlite';
+import { useEffect, useState } from 'react';
+import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+
+import { Aparece, Aviso, BotonDegradado, Cargando, Chip, Chips, EncabezadoApp, Hoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
+import { FilaDosis, Restringido } from '../../src/components/vet';
+import { datosClinica } from '../../src/db/ajustes';
+import { dosisPendientes, marcarAvisado } from '../../src/db/dosis';
+import type { DosisConMascota } from '../../src/db/tipos';
+import { useDatos } from '../../src/hooks/useDatos';
+import { agruparRecordatorios } from '../../src/lib/carnet';
+import { hoyISO, relativo, sumarDias } from '../../src/lib/fechas';
+import { armarMensaje, enlaceWhatsApp } from '../../src/lib/mensajes';
+import { volver } from '../../src/lib/navegacion';
+import { estadoPermiso, pedirPermiso, reprogramarAvisos, type EstadoPermiso } from '../../src/lib/notificaciones';
+import { vacios } from '../../src/ui/imagenes';
+import { colores, espacios } from '../../src/ui/tokens';
+
+type Rango = '7' | '14' | '30';
+
+export default function PantallaRecordatorios() {
+  return (
+    <Restringido accion="verRecordatorios" titulo="Recordatorios">
+      <Recordatorios />
+    </Restringido>
+  );
+}
+
+function Recordatorios() {
+  const db = useSQLiteContext();
+  const router = useRouter();
+  const dialogos = useDialogos();
+  const [rango, setRango] = useState<Rango>('14');
+  const [permiso, setPermiso] = useState<EstadoPermiso | null>(null);
+  const hoy = hoyISO();
+  const { datos, error, recargar } = useDatos(async () => {
+    const [lista, clinica] = await Promise.all([dosisPendientes(db, { hasta: sumarDias(hoy, 30) }), datosClinica(db)]);
+    return { lista, clinica };
+  }, [db, hoy]);
+
+  useEffect(() => {
+    estadoPermiso().then(setPermiso);
+  }, []);
+
+  async function activarAvisos() {
+    const p = await pedirPermiso();
+    setPermiso(p);
+    if (p === 'concedido' && datos) {
+      const n = await reprogramarAvisos(db, datos.clinica.avisos);
+      dialogos.avisar({ titulo: 'Avisos activados', mensaje: `Programamos ${n} ${n === 1 ? 'aviso' : 'avisos'} para los próximos 60 días (a las 9:00 del día anterior).`, tipo: 'exito' });
+    } else if (p === 'denegado') {
+      dialogos.avisar({ titulo: 'Permiso denegado', mensaje: 'Puedes activarlo en los ajustes del teléfono. Mientras tanto, revisa esta lista cada día.', tipo: 'aviso' });
+    }
+  }
+
+  async function avisar(d: DosisConMascota) {
+    if (!datos) return;
+    const texto = armarMensaje(datos.clinica.plantilla, { tutor: d.tutor, mascota: d.mascota, vacuna: d.nombre, fecha: d.proxima!, clinica: datos.clinica.nombre });
+    const url = enlaceWhatsApp(d.telefono, texto);
+    if (!url) {
+      const ir = await dialogos.confirmar({ titulo: 'Sin teléfono', mensaje: `${d.tutor} no tiene un teléfono válido. ¿Quieres agregarlo?`, tipo: 'aviso', textoAceptar: 'Editar tutor' });
+      if (ir) router.push({ pathname: '/tutor-form', params: { id: d.dueno_id } });
+      return;
+    }
+    await Linking.openURL(url).catch(() => undefined);
+    await marcarAvisado(db, d.id);
+    recargar();
+  }
+
+  const grupos = datos ? agruparRecordatorios(datos.lista, hoy, Number(rango)) : null;
+  const total = grupos ? grupos.vencidas.length + grupos.hoy.length + grupos.proximas.length : 0;
+
+  const seccion = (titulo: string, subtitulo: string, lista: DosisConMascota[], indice: number) =>
+    lista.length === 0 ? null : (
+      <>
+        <Aparece indice={indice}>
+          <TituloSeccion titulo={`${titulo} · ${lista.length}`} subtitulo={subtitulo} />
+        </Aparece>
+        <Aparece indice={indice + 1}>
+          <Hoja relleno={espacios.m}>
+            {lista.map((d, i) => (
+              <View key={d.id}>
+                {i > 0 ? <Separador /> : null}
+                <FilaDosis
+                  d={d}
+                  titulo={`${d.mascota} · ${d.tutor}`}
+                  onPress={() => router.push({ pathname: '/dosis/[id]', params: { id: d.id } })}
+                  derecha={
+                    <View style={estilos.derecha}>
+                      <Pressable onPress={() => avisar(d)} accessibilityRole="button" accessibilityLabel={`Avisar a ${d.tutor} por WhatsApp`} style={estilos.wa}>
+                        <Ionicons name="logo-whatsapp" size={22} color={colores.exitoOscuro} />
+                      </Pressable>
+                      <Text style={estilos.cuando}>{relativo(d.proxima!, hoy)}</Text>
+                    </View>
+                  }
+                />
+                {d.avisado ? (
+                  <View style={estilos.avisado}>
+                    <Chip tono="exito" icono="checkmark-done" texto={d.avisado === hoy ? 'Avisado hoy' : `Avisado ${relativo(d.avisado, hoy).toLowerCase()}`} />
+                  </View>
+                ) : null}
+              </View>
+            ))}
+          </Hoja>
+        </Aparece>
+      </>
+    );
+
+  return (
+    <Pantalla encabezado={<EncabezadoApp titulo="Recordatorios" subtitulo={grupos ? `${total} dosis por avisar` : 'Cargando…'} onAtras={() => volver(router)} />}>
+      <Aparece>
+        <Hoja style={{ gap: espacios.m }}>
+          <Text style={estilos.etiqueta}>Mostrar próximos</Text>
+          <Chips<Rango>
+            etiqueta="Rango de días"
+            valor={rango}
+            onCambiar={setRango}
+            opciones={[
+              { valor: '7', texto: '7 días' },
+              { valor: '14', texto: '14 días' },
+              { valor: '30', texto: '30 días' },
+            ]}
+          />
+          {permiso === 'no-disponible' ? (
+            <View style={estilos.banda}>
+              <Ionicons name="phone-portrait-outline" size={18} color={colores.profundo} />
+              <Text style={estilos.textoBanda}>En el teléfono llega un aviso a las 9:00 del día anterior a cada dosis. Aquí tienes la lista para escribir a los tutores.</Text>
+            </View>
+          ) : permiso && permiso !== 'concedido' ? (
+            <BotonDegradado texto="Activar avisos en este teléfono" icono="notifications-outline" onPress={activarAvisos} />
+          ) : permiso === 'concedido' ? (
+            <View style={estilos.banda}>
+              <Ionicons name="notifications" size={18} color={colores.profundo} />
+              <Text style={estilos.textoBanda}>Avisos activos. Aplicar la dosis cancela el aviso.</Text>
+            </View>
+          ) : null}
+        </Hoja>
+      </Aparece>
+
+      {error ? (
+        <Aviso imagen={vacios.error} titulo="No se pudo cargar" mensaje="Inténtalo de nuevo." accion="Reintentar" onAccion={recargar} />
+      ) : !grupos ? (
+        <Cargando />
+      ) : total === 0 ? (
+        <Aparece indice={1}>
+          <Aviso imagen={vacios.alDia} titulo="¡Todo al día!" mensaje={`No hay dosis vencidas ni por vencer en los próximos ${rango} días.`} />
+        </Aparece>
+      ) : (
+        <>
+          {seccion('Vencidas', 'Ya pasó la fecha: escribe al tutor', grupos.vencidas, 1)}
+          {seccion('Hoy', 'Les toca hoy', grupos.hoy, 3)}
+          {seccion('Próximas', `En los próximos ${rango} días`, grupos.proximas, 5)}
+        </>
+      )}
+    </Pantalla>
+  );
+}
+
+const estilos = StyleSheet.create({
+  etiqueta: { fontSize: 13, fontWeight: '700', color: colores.tinta, marginLeft: 4 },
+  banda: { flexDirection: 'row', gap: 8, backgroundColor: colores.cianSuave, borderRadius: 14, padding: espacios.m, borderWidth: 1, borderColor: colores.bordeCian },
+  textoBanda: { flex: 1, fontSize: 13, color: colores.profundo, lineHeight: 18 },
+  derecha: { alignItems: 'center', gap: 4 },
+  wa: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#D1FAE5', alignItems: 'center', justifyContent: 'center' },
+  cuando: { fontSize: 11, fontWeight: '700', color: colores.gris, maxWidth: 70, textAlign: 'center' },
+  avisado: { marginLeft: 60, marginTop: -6, marginBottom: 6 },
+});
