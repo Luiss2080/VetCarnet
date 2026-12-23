@@ -40,5 +40,5 @@ const estilos = StyleSheet.create({
     paddingHorizontal: espacios.l,
     height: 50,
   },
-  entrada: { flex: 1, marginLeft: espacios.s, fontSize: 15, color: colores.tinta, paddingVertical: 0, minWidth: 0, height: '100%' },
+  entrada: { flex: 1, marginLeft: espacios.s, fontSize: 15, color: colores.tinta, paddingVertical: 0, minWidth: 0, height: '100%', outlineWidth: 0 },
 });

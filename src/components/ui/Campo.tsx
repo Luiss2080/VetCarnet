@@ -95,7 +95,7 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  entrada: { flex: 1, fontSize: 15, color: colores.tinta, marginLeft: 10, paddingVertical: 0, minWidth: 0, height: '100%' },
+  entrada: { flex: 1, fontSize: 15, color: colores.tinta, marginLeft: 10, paddingVertical: 0, minWidth: 0, height: '100%', outlineWidth: 0 },
   entradaVarias: { height: undefined, minHeight: 100, paddingTop: 10, textAlignVertical: 'top' },
   ojo: { padding: 4 },
   filaError: { flexDirection: 'row', alignItems: 'center', gap: 4, marginLeft: 12 },
