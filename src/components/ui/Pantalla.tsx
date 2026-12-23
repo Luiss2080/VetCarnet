@@ -3,7 +3,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View, type Refr
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ANCHO_MAXIMO, useDisposicion } from '../../ui/responsivo';
-import { colores, espacios } from '../../ui/tokens';
+import { espacios } from '../../ui/tokens';
 
 type Props = {
   /** La cabecera (normalmente un EncabezadoApp). */
@@ -24,13 +24,13 @@ export function Pantalla({ encabezado, children, solape = 32, refreshControl, pi
   const { tablet } = useDisposicion();
   const abajo = conBarraInferior ? 110 + bottom : espacios.xxl + (pie ? 0 : bottom);
   return (
-    <KeyboardAvoidingView style={estilos.raiz} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView className="flex-1 bg-fondo" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       {encabezado}
       {/* El margen va en una vista envolvente: en web, el ScrollView aplicaba su marginTop
           también al contenido, que quedaba recortado arriba. */}
-      <View style={[estilos.scroll, { marginTop: -solape }]}>
+      <View className="flex-1 z-[1]" style={{ marginTop: -solape }}>
         <ScrollView
-          style={estilos.scroll}
+          className="flex-1 z-[1]"
           contentContainerStyle={[estilos.contenido, tablet && estilos.contenidoAncho, { paddingBottom: abajo }]}
           refreshControl={refreshControl}
           keyboardShouldPersistTaps="handled"
@@ -40,8 +40,8 @@ export function Pantalla({ encabezado, children, solape = 32, refreshControl, pi
         </ScrollView>
       </View>
       {pie ? (
-        <View style={[estilos.pie, { paddingBottom: bottom + espacios.m }]}>
-          <View style={estilos.pieInterior}>{pie}</View>
+        <View className="px-[20px] pt-[12px] bg-white rounded-tl-[24px] rounded-tr-[24px]" style={[estilos.pie, { paddingBottom: bottom + espacios.m }]}>
+          <View className="w-full self-center" style={estilos.pieInterior}>{pie}</View>
         </View>
       ) : null}
     </KeyboardAvoidingView>
@@ -49,23 +49,8 @@ export function Pantalla({ encabezado, children, solape = 32, refreshControl, pi
 }
 
 const estilos = StyleSheet.create({
-  raiz: { flex: 1, backgroundColor: colores.fondo },
-  // zIndex: en web, las capas absolutas de la cabecera se pintaban encima del contenido que la solapa.
-  scroll: { flex: 1, zIndex: 1 },
   contenido: { paddingHorizontal: espacios.l, gap: espacios.l },
-  // Tableta: contenido centrado con ancho máximo y algo más de aire a los lados.
   contenidoAncho: { width: '100%', maxWidth: ANCHO_MAXIMO, alignSelf: 'center', paddingHorizontal: espacios.xxl },
-  pieInterior: { width: '100%', maxWidth: ANCHO_MAXIMO / 1.5, alignSelf: 'center' },
-  pie: {
-    paddingHorizontal: espacios.xl,
-    paddingTop: espacios.m,
-    backgroundColor: colores.blanco,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    shadowColor: '#0F172A',
-    shadowOpacity: 0.08,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: -4 },
-    elevation: 8,
-  },
+  pieInterior: { maxWidth: ANCHO_MAXIMO / 1.5 },
+  pie: { shadowColor: '#0F172A', shadowOpacity: 0.08, shadowRadius: 16, shadowOffset: { width: 0, height: -4 }, elevation: 8 },
 });
