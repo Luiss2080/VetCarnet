@@ -5,7 +5,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { Dosis } from '../../db/tipos';
 import { estadoDosis } from '../../lib/carnet';
 import { fechaCorta, hoyISO } from '../../lib/fechas';
-import { colores, espacios } from '../../ui/tokens';
+import { colores } from '../../ui/tokens';
 import { Pulsa } from '../ui';
 import { ChipEstado } from './ChipEstado';
 import { Miniatura } from './Miniatura';
@@ -24,22 +24,22 @@ export function FilaDosis({ d, titulo, onPress, derecha }: Props) {
   const contenido = (
     <>
       <Miniatura tipo={d.tipo} tamano={48} />
-      <View style={estilos.textos}>
+      <View className="flex-1 min-w-[0px] gap-[2px]">
         {titulo ? (
-          <Text style={estilos.titulo} numberOfLines={1}>
+          <Text className="text-[12.5px] font-extrabold text-oscuro uppercase tracking-[0.4px]" numberOfLines={1}>
             {titulo}
           </Text>
         ) : null}
         <Text style={[estilos.nombre, d.cumplida ? estilos.apagado : null]} numberOfLines={1}>
           {d.nombre}
         </Text>
-        <Text style={estilos.detalle} numberOfLines={1}>
+        <Text className="text-[13px] text-gris" numberOfLines={1}>
           Aplicada {fechaCorta(d.fecha)}
           {d.lote ? ` · Lote ${d.lote}` : ''}
         </Text>
-        <View style={estilos.filaChip}>
+        <View className="flex-row items-center gap-[6px] flex-wrap mt-[3px]">
           <ChipEstado estado={estado} />
-          {d.proxima && !d.cumplida ? <Text style={estilos.proxima}>Próxima {fechaCorta(d.proxima)}</Text> : null}
+          {d.proxima && !d.cumplida ? <Text className="text-[12.5px] text-tinta font-semibold">Próxima {fechaCorta(d.proxima)}</Text> : null}
         </View>
       </View>
       {!derecha && onPress ? <Ionicons name="chevron-forward" size={20} color={colores.gris} /> : null}
@@ -47,13 +47,13 @@ export function FilaDosis({ d, titulo, onPress, derecha }: Props) {
   );
   // `derecha` (por ejemplo, el botón de WhatsApp) va fuera de la zona tocable: un botón no puede ir dentro de otro.
   return (
-    <View style={[estilos.fila, estilos.interior]}>
+    <View className="py-[12px] flex-row items-center gap-[12px]">
       {onPress ? (
-        <Pulsa onPress={onPress} accessibilityLabel={`${titulo ? `${titulo}, ` : ''}${d.nombre}, aplicada el ${fechaCorta(d.fecha)}`} style={estilos.zona}>
-          <View style={estilos.interior}>{contenido}</View>
+        <Pulsa onPress={onPress} accessibilityLabel={`${titulo ? `${titulo}, ` : ''}${d.nombre}, aplicada el ${fechaCorta(d.fecha)}`} className="flex-1 min-w-[0px]">
+          <View className="flex-row items-center gap-[12px]">{contenido}</View>
         </Pulsa>
       ) : (
-        <View style={[estilos.interior, estilos.zona]}>{contenido}</View>
+        <View className="flex-row items-center gap-[12px] flex-1 min-w-[0px]">{contenido}</View>
       )}
       {derecha}
     </View>
@@ -61,14 +61,6 @@ export function FilaDosis({ d, titulo, onPress, derecha }: Props) {
 }
 
 const estilos = StyleSheet.create({
-  fila: { paddingVertical: espacios.m },
-  interior: { flexDirection: 'row', alignItems: 'center', gap: espacios.m },
-  zona: { flex: 1, minWidth: 0 },
-  textos: { flex: 1, minWidth: 0, gap: 2 },
-  titulo: { fontSize: 12.5, fontWeight: '800', color: colores.oscuro, textTransform: 'uppercase', letterSpacing: 0.4 },
   nombre: { fontSize: 15.5, fontWeight: '800', color: colores.tinta },
   apagado: { color: colores.gris },
-  detalle: { fontSize: 13, color: colores.gris },
-  filaChip: { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginTop: 3 },
-  proxima: { fontSize: 12.5, color: colores.tinta, fontWeight: '600' },
 });
