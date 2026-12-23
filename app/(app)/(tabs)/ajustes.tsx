@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { Aparece, Avatar, BotonContorno, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../../../src/components/ui';
 import { datosClinica } from '../../../src/db/ajustes';
@@ -8,7 +8,7 @@ import { useDatos } from '../../../src/hooks/useDatos';
 import { useFotoPerfil } from '../../../src/hooks/useFotoPerfil';
 import { etiquetaRol } from '../../../src/lib/roles';
 import { cerrarSesion, usePermiso, useSesion } from '../../../src/lib/sesion';
-import { colores, espacios } from '../../../src/ui/tokens';
+import { espacios } from '../../../src/ui/tokens';
 
 export default function Ajustes() {
   const db = useSQLiteContext();
@@ -43,10 +43,10 @@ export default function Ajustes() {
     >
       <Aparece>
         <Hoja acento relleno={espacios.xl} style={{ gap: 4 }}>
-          <Text style={estilos.etiqueta}>Clínica</Text>
-          <Text style={estilos.clinica}>{datos?.nombre ?? '…'}</Text>
-          <Text style={estilos.gris}>{[datos?.telefono && `Tel. ${datos.telefono}`, datos?.direccion].filter(Boolean).join(' · ') || 'Completa los datos para el carnet y los mensajes'}</Text>
-          {sesion && sesion.rol !== 'veterinario' ? <Text style={estilos.gris}>Titular: {sesion.titular}</Text> : null}
+          <Text className="text-[12px] text-gris font-extrabold uppercase tracking-[0.5px]">Clínica</Text>
+          <Text className="text-[22px] font-black text-tinta">{datos?.nombre ?? '…'}</Text>
+          <Text className="text-[13.5px] text-gris">{[datos?.telefono && `Tel. ${datos.telefono}`, datos?.direccion].filter(Boolean).join(' · ') || 'Completa los datos para el carnet y los mensajes'}</Text>
+          {sesion && sesion.rol !== 'veterinario' ? <Text className="text-[13.5px] text-gris">Titular: {sesion.titular}</Text> : null}
         </Hoja>
       </Aparece>
 
@@ -137,16 +137,9 @@ export default function Ajustes() {
       <Aparece indice={9}>
         <View style={{ gap: espacios.s }}>
           <BotonContorno texto="Cerrar sesión" icono="log-out-outline" peligro onPress={salir} />
-          <Text style={estilos.version}>VetCarnet 1.0 · funciona sin internet</Text>
+          <Text className="text-center text-[12px] text-gris">VetCarnet 1.0 · funciona sin internet</Text>
         </View>
       </Aparece>
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  etiqueta: { fontSize: 12, color: colores.gris, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.5 },
-  clinica: { fontSize: 22, fontWeight: '900', color: colores.tinta },
-  gris: { fontSize: 13.5, color: colores.gris },
-  version: { textAlign: 'center', fontSize: 12, color: colores.gris },
-});
