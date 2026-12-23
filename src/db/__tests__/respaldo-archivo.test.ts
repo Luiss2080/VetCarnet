@@ -4,6 +4,7 @@
  * Respaldo con un archivo real y una base SQLite real (node:sqlite): se siembra la clínica demo, se exporta,
  * se escribe el JSON en disco, se lee de nuevo y se restaura en una base limpia. Debe quedar idéntica.
  */
+/// <reference types="node" />
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
