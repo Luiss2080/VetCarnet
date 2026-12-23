@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colores, espacios, radios } from '../../ui/tokens';
+import { espacios, radios } from '../../ui/tokens';
 import { BotonDegradado } from './BotonDegradado';
 import { Hoja } from './Hoja';
 import { IconoMarca, type VarianteIcono } from './IconoMarca';
@@ -36,19 +36,19 @@ export function DialogoApp({
 }: Props) {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancelar ?? onAceptar}>
-      <View style={estilos.velo}>
+      <View className="flex-1 bg-[rgba(15,23,42,0.55)] justify-center p-[24px]">
         <Hoja style={estilos.hoja} relleno={espacios.xxl}>
-          <View style={estilos.centro} accessibilityViewIsModal>
+          <View className="items-center" accessibilityViewIsModal>
             <IconoMarca icono={icono} tamano={60} variante={peligro ? 'peligro' : variante} />
-            <Text accessibilityRole="header" style={estilos.titulo}>
+            <Text accessibilityRole="header" className="mt-[12px] text-[19px] font-extrabold text-tinta text-center">
               {titulo}
             </Text>
-            {mensaje ? <Text style={estilos.mensaje}>{mensaje}</Text> : null}
+            {mensaje ? <Text className="mt-[8px] text-[15px] text-gris text-center leading-[21px]">{mensaje}</Text> : null}
           </View>
-          <BotonDegradado texto={textoAceptar} onPress={onAceptar} style={estilos.aceptar} variante={peligro ? 'peligro' : 'marca'} />
+          <BotonDegradado texto={textoAceptar} onPress={onAceptar} className="mt-[20px]" variante={peligro ? 'peligro' : 'marca'} />
           {textoCancelar && onCancelar ? (
-            <Pressable accessibilityRole="button" onPress={onCancelar} style={estilos.cancelar}>
-              <Text style={estilos.textoCancelar}>{textoCancelar}</Text>
+            <Pressable accessibilityRole="button" onPress={onCancelar} className="mt-[12px] items-center p-[8px]">
+              <Text className="text-secundario font-extrabold text-[15px]">{textoCancelar}</Text>
             </Pressable>
           ) : null}
         </Hoja>
@@ -58,12 +58,5 @@ export function DialogoApp({
 }
 
 const estilos = StyleSheet.create({
-  velo: { flex: 1, backgroundColor: 'rgba(15,23,42,0.55)', justifyContent: 'center', padding: espacios.xxl },
   hoja: { borderRadius: radios.tarjeta, maxWidth: 440, width: '100%', alignSelf: 'center' },
-  centro: { alignItems: 'center' },
-  titulo: { marginTop: espacios.m, fontSize: 19, fontWeight: '800', color: colores.tinta, textAlign: 'center' },
-  mensaje: { marginTop: espacios.s, fontSize: 15, color: colores.gris, textAlign: 'center', lineHeight: 21 },
-  aceptar: { marginTop: espacios.xl },
-  cancelar: { marginTop: espacios.m, alignItems: 'center', padding: espacios.s },
-  textoCancelar: { color: colores.secundario, fontWeight: '800', fontSize: 15 },
 });
