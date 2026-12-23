@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { Linking, StyleSheet, Text, View } from 'react-native';
+import { Linking, Text, View } from 'react-native';
 
 import { Aparece, Aviso, BotonContorno, BotonDegradado, Campo, Cargando, EncabezadoApp, FilaDato, Hoja, Pantalla, TituloSeccion, useDialogos } from '../../../src/components/ui';
 import { CampoFecha, ChipReserva, Miniatura } from '../../../src/components/vet';
@@ -16,7 +16,7 @@ import { accionesPosibles, MAXIMO_DIAS_RESERVA, MENSAJE_ACCION, TEXTO_RESERVA, v
 import { esPersonal } from '../../../src/lib/roles';
 import { useSesion } from '../../../src/lib/sesion';
 import { vacios } from '../../../src/ui/imagenes';
-import { colores, espacios } from '../../../src/ui/tokens';
+import { espacios } from '../../../src/ui/tokens';
 
 export default function DetalleReserva() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -100,11 +100,11 @@ export default function DetalleReserva() {
     <Pantalla encabezado={<EncabezadoApp titulo="Turno" subtitulo={`${r.mascota} · ${TEXTO_RESERVA[r.estado]}`} onAtras={atras} />}>
       <Aparece>
         <Hoja acento relleno={espacios.xl} style={{ gap: espacios.m }}>
-          <View style={estilos.cabeza}>
+          <View className="flex-row items-center gap-[16px]">
             <Miniatura especie={r.especie} tamano={72} />
             <View style={{ flex: 1, gap: 6 }}>
-              <Text style={estilos.nombre}>{r.mascota}</Text>
-              <Text style={estilos.gris}>
+              <Text className="text-[22px] font-black text-tinta">{r.mascota}</Text>
+              <Text className="text-[13.5px] text-gris">
                 {textoEspecie(r.especie)} · {r.tutor}
               </Text>
               <ChipReserva estado={r.estado} />
@@ -135,7 +135,7 @@ export default function DetalleReserva() {
               {acciones.includes('atender') ? <BotonDegradado texto="Marcar como atendido" icono="medkit-outline" onPress={() => hacer('atender')} cargando={ocupado} /> : null}
               {acciones.includes('proponer') ? (
                 proponiendo ? (
-                  <View style={estilos.propuesta}>
+                  <View className="gap-[12px] bg-fondo rounded-boton p-[12px]">
                     <CampoFecha etiqueta="Nueva fecha" valor={nuevaFecha} onCambiar={setNuevaFecha} minimo={hoy} maximo={sumarDias(hoy, MAXIMO_DIAS_RESERVA)} error={errorFecha} ayuda="Una fecha pasada no se puede pedir" />
                     <Campo etiqueta="Mensaje para el tutor" icono="chatbox-outline" placeholder="Ese día estamos completos…" value={nota} onChangeText={setNota} />
                     <BotonDegradado texto="Enviar propuesta" icono="swap-horizontal" onPress={() => hacer('proponer')} cargando={ocupado} />
@@ -158,10 +158,3 @@ export default function DetalleReserva() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  cabeza: { flexDirection: 'row', alignItems: 'center', gap: espacios.l },
-  nombre: { fontSize: 22, fontWeight: '900', color: colores.tinta },
-  gris: { fontSize: 13.5, color: colores.gris },
-  propuesta: { gap: espacios.m, backgroundColor: colores.fondo, borderRadius: 18, padding: espacios.m },
-});
