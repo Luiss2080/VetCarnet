@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { Aparece, BotonContorno, BotonDegradado, EncabezadoApp, FilaDato, Hoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { Restringido } from '../../src/components/vet';
@@ -15,7 +15,7 @@ import { hoyISO } from '../../src/lib/fechas';
 import { volver } from '../../src/lib/navegacion';
 import { reprogramarAvisos } from '../../src/lib/notificaciones';
 import { leerRespaldo, nombreArchivoRespaldo, resumenRespaldo } from '../../src/lib/respaldo';
-import { colores, espacios } from '../../src/ui/tokens';
+import { espacios } from '../../src/ui/tokens';
 
 export default function PantallaRespaldo() {
   return (
@@ -122,13 +122,9 @@ function Respaldo() {
         <Hoja relleno={espacios.xl} style={{ gap: espacios.m }}>
           <TituloSeccion titulo="Recuperar" subtitulo="En un teléfono nuevo, entra con tu cuenta y elige el archivo" />
           <BotonContorno texto={ocupado === 'restaurar' ? 'Restaurando…' : 'Restaurar desde un archivo'} icono="cloud-upload-outline" peligro onPress={restaurar} deshabilitado={!!ocupado} />
-          <Text style={estilos.nota}>Restaurar reemplaza los datos actuales. Antes, exporta una copia por si acaso.</Text>
+          <Text className="text-[12.5px] text-gris leading-[18px]">Restaurar reemplaza los datos actuales. Antes, exporta una copia por si acaso.</Text>
         </Hoja>
       </Aparece>
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  nota: { fontSize: 12.5, color: colores.gris, lineHeight: 18 },
-});
