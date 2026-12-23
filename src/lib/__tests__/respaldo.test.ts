@@ -13,5 +13,10 @@ describe('respaldo', () => {
     expect(leerRespaldo('{"app":"Otra"}')).toEqual({ error: 'El archivo no es un respaldo de VetCarnet.' });
     expect(leerRespaldo(JSON.stringify({ app: 'VetCarnet', version: 1, tablas: {} }))).toEqual({ error: expect.stringContaining('duenos') });
   });
+  it('un respaldo de la versión 1 (sin avisos, favoritas ni reclamos) se sigue leyendo', () => {
+    const viejo = { app: 'VetCarnet', version: 1, creado: '2026-01-01T00:00:00Z', tablas: vacio };
+    const leido = leerRespaldo(JSON.stringify(viejo));
+    expect('respaldo' in leido && leido.respaldo.tablas.reclamos).toEqual([]);
+  });
   it('nombra el archivo con la fecha', () => expect(nombreArchivoRespaldo(new Date(2026, 0, 5))).toBe('vetcarnet-respaldo-2026-01-05.json'));
 });

@@ -2,7 +2,10 @@ import { cantidad } from './format';
 
 /** Formato del respaldo: un JSON con todas las tablas de la clínica (F4-T2). */
 export const TABLAS_RESPALDO = ['duenos', 'mascotas', 'vacunas', 'consultas', 'esquemas', 'reservas', 'ajustes'] as const;
-export type TablaRespaldo = (typeof TABLAS_RESPALDO)[number];
+/** Tablas nuevas (versión 2): si un respaldo viejo no las trae, se restauran vacías. */
+export const TABLAS_OPCIONALES = ['avisos', 'favoritos', 'reclamos'] as const;
+export type TablaRespaldo = (typeof TABLAS_RESPALDO)[number] | (typeof TABLAS_OPCIONALES)[number];
+export const TODAS_LAS_TABLAS: readonly TablaRespaldo[] = [...TABLAS_RESPALDO, ...TABLAS_OPCIONALES];
 export type Fila = Record<string, string | number | null>;
 
 export interface Respaldo {
@@ -12,7 +15,7 @@ export interface Respaldo {
   tablas: Record<TablaRespaldo, Fila[]>;
 }
 
-export const VERSION_RESPALDO = 1;
+export const VERSION_RESPALDO = 2;
 
 export function armarRespaldo(tablas: Record<TablaRespaldo, Fila[]>, ahora = new Date()): Respaldo {
   return { app: 'VetCarnet', version: VERSION_RESPALDO, creado: ahora.toISOString(), tablas };
@@ -34,7 +37,13 @@ export function leerRespaldo(texto: string): { respaldo: Respaldo } | { error: s
     if (!Array.isArray(filas)) return { error: `Al respaldo le falta la tabla «${t}».` };
     if (filas.some((f) => typeof f !== 'object' || f === null || Array.isArray(f))) return { error: `La tabla «${t}» tiene filas dañadas.` };
   }
-  return { respaldo: r as Respaldo };
+  const tablas = { ...(r.tablas as Record<string, unknown>) };
+  for (const t of TABLAS_OPCIONALES) {
+    const filas = tablas[t];
+    if (filas === undefined) tablas[t] = [];
+    else if (!Array.isArray(filas) || filas.some((f) => typeof f !== 'object' || f === null || Array.isArray(f))) return { error: `La tabla «${t}» tiene filas dañadas.` };
+  }
+  return { respaldo: { ...(r as Respaldo), tablas: tablas as Respaldo['tablas'] } };
 }
 
 export function nombreArchivoRespaldo(ahora = new Date()): string {
