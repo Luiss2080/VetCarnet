@@ -124,6 +124,12 @@ export async function crearCuentaEquipo(
   return (await obtenerCuenta(id))!;
 }
 
+/** Quita las cuentas de tutor que entraban con esta ficha (al borrar al tutor de la clínica). Devuelve cuántas. */
+export async function quitarAccesosDeFicha(base: string, duenoId: number): Promise<number> {
+  const db = await baseCuentas();
+  return (await db.runAsync("DELETE FROM cuentas WHERE rol = 'tutor' AND base = ? AND dueno_id = ?", base, duenoId)).changes;
+}
+
 export async function obtenerCuenta(id: number): Promise<Cuenta | null> {
   const db = await baseCuentas();
   return db.getFirstAsync<Cuenta>(`SELECT ${COLUMNAS} FROM cuentas WHERE id = ?`, id);

@@ -1,5 +1,6 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
+import { paraTutor } from '../lib/avisos';
 import type { Mascota, MascotaLista, Tutor } from './tipos';
 
 // ---------- Tutores (tabla `duenos`) ----------
@@ -31,9 +32,17 @@ export async function guardarTutor(db: SQLiteDatabase, d: DatosTutor, id?: numbe
   return (await db.runAsync('INSERT INTO duenos (nombre, telefono, direccion) VALUES (?, ?, ?)', ...valores)).lastInsertRowId;
 }
 
-/** Borra al tutor con sus mascotas, dosis, visitas y turnos (en cascada). */
+/**
+ * Borra al tutor con sus mascotas, dosis, visitas y turnos (en cascada), y además sus reclamos y
+ * los avisos que eran para él: sus datos personales no quedan en el teléfono.
+ * La cuenta de acceso vive en otra base: la quita `quitarAccesosDeFicha` (src/db/cuentas.ts).
+ */
 export async function borrarTutor(db: SQLiteDatabase, id: number): Promise<void> {
-  await db.runAsync('DELETE FROM duenos WHERE id = ?', id);
+  await db.withTransactionAsync(async () => {
+    await db.runAsync('DELETE FROM reclamos WHERE dueno_id = ?', id);
+    await db.runAsync('DELETE FROM avisos WHERE para = ?', paraTutor(id));
+    await db.runAsync('DELETE FROM duenos WHERE id = ?', id);
+  });
 }
 
 // ---------- Mascotas ----------

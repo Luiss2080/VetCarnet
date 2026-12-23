@@ -5,11 +5,12 @@ import { Linking, Pressable, Text, View } from 'react-native';
 
 import { Aparece, Avatar, Aviso, BotonContorno, BotonRedondo, Cargando, EncabezadoApp, FilaDato, Hoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../../../src/components/ui';
 import { FilaMascota, Restringido } from '../../../src/components/vet';
+import { quitarAccesosDeFicha } from '../../../src/db/cuentas';
 import { borrarTutor, listarMascotas, obtenerTutor } from '../../../src/db/mascotas';
 import { useDatos } from '../../../src/hooks/useDatos';
 import { enlaceWhatsApp } from '../../../src/lib/mensajes';
 import { volver } from '../../../src/lib/navegacion';
-import { usePermiso } from '../../../src/lib/sesion';
+import { usePermiso, useSesion } from '../../../src/lib/sesion';
 import { vacios } from '../../../src/ui/imagenes';
 import { colores, espacios } from '../../../src/ui/tokens';
 
@@ -28,6 +29,7 @@ function Tutor() {
   const router = useRouter();
   const dialogos = useDialogos();
   const borra = usePermiso('borrar');
+  const sesion = useSesion();
   const { datos, error, recargar } = useDatos(async () => {
     const t = await obtenerTutor(db, tutorId);
     if (!t) return false as const;
@@ -54,15 +56,22 @@ function Tutor() {
     const ok = await dialogos.confirmar({
       titulo: `¿Borrar a ${t.nombre}?`,
       mensaje: mascotas.length
-        ? `También se borran sus ${mascotas.length} mascotas con sus carnets, visitas y turnos. Esta acción no se puede deshacer.`
-        : 'Esta acción no se puede deshacer.',
+        ? `También se borran sus ${mascotas.length} mascotas con sus carnets, visitas y turnos, sus reclamos y su acceso a la app. Esta acción no se puede deshacer.`
+        : 'También se borran sus reclamos y su acceso a la app. Esta acción no se puede deshacer.',
       tipo: 'aviso',
       peligro: true,
       textoAceptar: 'Borrar tutor',
     });
     if (!ok) return;
-    await borrarTutor(db, t.id);
-    router.replace('/tutores');
+    try {
+      await borrarTutor(db, t.id);
+      const quitadas = sesion ? await quitarAccesosDeFicha(sesion.base, t.id) : 0;
+      dialogos.toast(quitadas ? 'Tutor borrado, también su acceso a la app' : 'Tutor borrado', { tipo: 'info' });
+      router.replace('/tutores');
+    } catch (e) {
+      console.error(e);
+      dialogos.avisar({ titulo: 'No se pudo borrar', mensaje: 'Intenta de nuevo.', tipo: 'error' });
+    }
   }
 
   const wa = enlaceWhatsApp(t.telefono, `Hola ${t.nombre.split(' ')[0]}, `);
