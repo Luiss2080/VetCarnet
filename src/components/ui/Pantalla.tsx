@@ -2,6 +2,7 @@ import type { ReactElement, ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View, type RefreshControlProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ANCHO_MAXIMO, useDisposicion } from '../../ui/responsivo';
 import { colores, espacios } from '../../ui/tokens';
 
 type Props = {
@@ -20,6 +21,7 @@ type Props = {
 /** Marco común: fondo claro, cabecera de marca y contenido que se monta encima con scroll. */
 export function Pantalla({ encabezado, children, solape = 32, refreshControl, pie, conBarraInferior }: Props) {
   const { bottom } = useSafeAreaInsets();
+  const { tablet } = useDisposicion();
   const abajo = conBarraInferior ? 110 + bottom : espacios.xxl + (pie ? 0 : bottom);
   return (
     <KeyboardAvoidingView style={estilos.raiz} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
@@ -29,7 +31,7 @@ export function Pantalla({ encabezado, children, solape = 32, refreshControl, pi
       <View style={[estilos.scroll, { marginTop: -solape }]}>
         <ScrollView
           style={estilos.scroll}
-          contentContainerStyle={[estilos.contenido, { paddingBottom: abajo }]}
+          contentContainerStyle={[estilos.contenido, tablet && estilos.contenidoAncho, { paddingBottom: abajo }]}
           refreshControl={refreshControl}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
@@ -37,7 +39,11 @@ export function Pantalla({ encabezado, children, solape = 32, refreshControl, pi
           {children}
         </ScrollView>
       </View>
-      {pie ? <View style={[estilos.pie, { paddingBottom: bottom + espacios.m }]}>{pie}</View> : null}
+      {pie ? (
+        <View style={[estilos.pie, { paddingBottom: bottom + espacios.m }]}>
+          <View style={estilos.pieInterior}>{pie}</View>
+        </View>
+      ) : null}
     </KeyboardAvoidingView>
   );
 }
@@ -47,6 +53,9 @@ const estilos = StyleSheet.create({
   // zIndex: en web, las capas absolutas de la cabecera se pintaban encima del contenido que la solapa.
   scroll: { flex: 1, zIndex: 1 },
   contenido: { paddingHorizontal: espacios.l, gap: espacios.l },
+  // Tableta: contenido centrado con ancho máximo y algo más de aire a los lados.
+  contenidoAncho: { width: '100%', maxWidth: ANCHO_MAXIMO, alignSelf: 'center', paddingHorizontal: espacios.xxl },
+  pieInterior: { width: '100%', maxWidth: ANCHO_MAXIMO / 1.5, alignSelf: 'center' },
   pie: {
     paddingHorizontal: espacios.xl,
     paddingTop: espacios.m,
