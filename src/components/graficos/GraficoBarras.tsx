@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
+import { Text, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Defs, G, LinearGradient, Line, Rect, Stop, Text as SvgText } from 'react-native-svg';
 
 import { colores } from '../../ui/tokens';
@@ -56,7 +56,7 @@ export function GraficoBarras({ datos, alto = 180, color = [colores.primario, co
         <View style={{ height: alto }} />
       )}
       {conParte ? (
-        <View style={estilos.leyenda}>
+        <View className="flex-row gap-[16px] mt-[6px] justify-center">
           <Punto color={colorParte} texto="Al día" />
           <Punto color={colores.cianClaro} texto="Total" />
         </View>
@@ -67,16 +67,9 @@ export function GraficoBarras({ datos, alto = 180, color = [colores.primario, co
 
 export function Punto({ color, texto }: { color: string; texto: string }) {
   return (
-    <View style={estilos.punto}>
-      <View style={[estilos.circulo, { backgroundColor: color }]} />
-      <Text style={estilos.texto}>{texto}</Text>
+    <View className="flex-row items-center gap-[6px]">
+      <View className="w-[10px] h-[10px] rounded-[5px]" style={{ backgroundColor: color }} />
+      <Text className="text-[12.5px] text-gris font-semibold">{texto}</Text>
     </View>
   );
 }
-
-const estilos = StyleSheet.create({
-  leyenda: { flexDirection: 'row', gap: 16, marginTop: 6, justifyContent: 'center' },
-  punto: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  circulo: { width: 10, height: 10, borderRadius: 5 },
-  texto: { fontSize: 12.5, color: colores.gris, fontWeight: '600' },
-});
