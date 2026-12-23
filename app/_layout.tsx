@@ -15,6 +15,7 @@ export default function RootLayout() {
           <Stack.Screen name="login" options={{ gestureEnabled: false }} />
           <Stack.Screen name="registro" />
           <Stack.Screen name="recuperar" />
+          <Stack.Screen name="bienvenida" options={{ animation: 'fade' }} />
         </Stack>
       </DialogosProvider>
     </SafeAreaProvider>

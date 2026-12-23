@@ -9,6 +9,7 @@ import { Aparece, BotonDegradado, Campo, CuentasDemo, Hoja, ImagenAncha, useDial
 import { REDES } from '../src/config/redes';
 import { DEMO, sembrarCuentasDemo, sesionDe, verificar } from '../src/db/cuentas';
 import { validarCredenciales, type ErroresCuenta } from '../src/lib/cuenta';
+import { cargarPreferencias } from '../src/lib/preferencias';
 import { abrirSesion, recordarCuenta } from '../src/lib/sesion';
 import { cabeceras, marca } from '../src/ui/imagenes';
 import { colores, espacios } from '../src/ui/tokens';
@@ -36,6 +37,15 @@ export default function Login() {
   const [recordar, setRecordar] = useState(true);
   const [errores, setErrores] = useState<ErroresCuenta>({});
   const [entrando, setEntrando] = useState(false);
+
+  // La primera vez que se abre la app se muestra la bienvenida guiada.
+  useEffect(() => {
+    cargarPreferencias()
+      .then((p) => {
+        if (!p.bienvenidaVista) router.replace('/bienvenida');
+      })
+      .catch(() => undefined);
+  }, [router]);
 
   useEffect(() => {
     if (__DEV__) sembrarCuentasDemo().catch((e) => console.warn('No se sembraron las cuentas de prueba', e));
