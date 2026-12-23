@@ -36,8 +36,8 @@ type Props = BottomTabBarProps & {
 export function BarraInferior({ state, navigateToTab, pestanas, central, onCentral }: Props) {
   const { bottom } = useSafeAreaInsets();
   return (
-    <View style={[estilos.envoltura, { paddingBottom: Math.max(bottom, 10) }]} pointerEvents="box-none">
-      <LinearGradient colors={degradados.barra as unknown as [string, string]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={estilos.barra}>
+    <View className="absolute left-0 right-0 bottom-0 px-[12px]" style={{ paddingBottom: Math.max(bottom, 10) }} pointerEvents="box-none">
+      <LinearGradient colors={degradados.barra as unknown as [string, string]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} className="w-full max-w-[640px] self-center flex-row items-end h-[70px] rounded-[30px] pb-[10px]" style={estilos.barra}>
         {state.routes.map((ruta, i) => {
           const p = pestanas[ruta.name];
           if (!p) return null;
@@ -49,14 +49,14 @@ export function BarraInferior({ state, navigateToTab, pestanas, central, onCentr
                 onPress={onCentral}
                 accessibilityRole="button"
                 accessibilityLabel={p.titulo}
-                style={estilos.item}
+                className="flex-1 items-center justify-end gap-[2px]"
               >
-                <View style={estilos.anillo}>
-                  <LinearGradient colors={degradados.acento as unknown as [string, string]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={estilos.central}>
+                <View className="w-[68px] h-[68px] rounded-[34px] bg-white items-center justify-center -mt-[34px]">
+                  <LinearGradient colors={degradados.acento as unknown as [string, string]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} className="w-[58px] h-[58px] rounded-[29px] items-center justify-center">
                     <Ionicons name={p.icono} size={30} color={colores.blanco} />
                   </LinearGradient>
                 </View>
-                <Text style={[estilos.texto, { marginTop: 2 }]}>{p.titulo}</Text>
+                <Text className="text-white text-[11.5px] font-bold" style={{ marginTop: 2 }}>{p.titulo}</Text>
               </Pressable>
             );
           }
@@ -69,10 +69,10 @@ export function BarraInferior({ state, navigateToTab, pestanas, central, onCentr
               accessibilityRole="tab"
               accessibilityState={{ selected: activa }}
               accessibilityLabel={p.titulo}
-              style={estilos.item}
+              className="flex-1 items-center justify-end gap-[2px]"
             >
               <IconoPestana nombre={activa ? p.iconoActivo : p.icono} activa={activa} />
-              <Text style={[estilos.texto, activa && estilos.textoActivo]} numberOfLines={1}>
+              <Text className={`text-[11.5px] font-bold ${activa ? 'text-[#67E8F9]' : 'text-white'}`} numberOfLines={1}>
                 {p.titulo}
               </Text>
             </Pressable>
@@ -84,25 +84,5 @@ export function BarraInferior({ state, navigateToTab, pestanas, central, onCentr
 }
 
 const estilos = StyleSheet.create({
-  envoltura: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 12 },
-  barra: {
-    width: '100%',
-    maxWidth: 640,
-    alignSelf: 'center',
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    height: 70,
-    borderRadius: 30,
-    paddingBottom: 10,
-    shadowColor: '#0F172A',
-    shadowOpacity: 0.25,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 12,
-  },
-  item: { flex: 1, alignItems: 'center', justifyContent: 'flex-end', gap: 2 },
-  texto: { color: colores.blanco, fontSize: 11.5, fontWeight: '700' },
-  textoActivo: { color: '#67E8F9' },
-  anillo: { width: 68, height: 68, borderRadius: 34, backgroundColor: colores.blanco, alignItems: 'center', justifyContent: 'center', marginTop: -34 },
-  central: { width: 58, height: 58, borderRadius: 29, alignItems: 'center', justifyContent: 'center' },
+  barra: { shadowColor: '#0F172A', shadowOpacity: 0.25, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 12 },
 });
