@@ -12,6 +12,7 @@ import { bienvenida, proporcionBienvenida } from '../src/ui/imagenes';
 import { useDisposicion } from '../src/ui/responsivo';
 import { colores, espacios } from '../src/ui/tokens';
 import { Text } from '../src/components/ui/Texto';
+import { useTema } from '../src/ui/tema';
 
 const PASOS = [
   { titulo: 'El carnet siempre a mano', texto: 'Fichas de cada mascota con sus vacunas, lotes y visitas. Compártelo en PDF cuando lo pidan.' },
@@ -21,6 +22,7 @@ const PASOS = [
 
 /** Bienvenida guiada de tres pasos que se ve la primera vez; «Saltar» la cierra. */
 export default function Bienvenida() {
+  const { c } = useTema();
   const router = useRouter();
   const sesion = useSesion();
   const { top, bottom } = useSafeAreaInsets();
@@ -48,8 +50,8 @@ export default function Bienvenida() {
 
   const anchoImagen = Math.min(ancho - espacios.xxl * 2, tablet ? 560 : 420);
   return (
-    <View className="flex-1 bg-fondo">
-      <LinearGradient colors={[colores.profundo, colores.oscuro, colores.fondo]} locations={[0, 0.42, 0.75]} style={StyleSheet.absoluteFill} />
+    <View className="flex-1 bg-fondo dark:bg-noche-fondo">
+      <LinearGradient colors={[colores.profundo, colores.oscuro, c.fondo]} locations={[0, 0.42, 0.75]} style={StyleSheet.absoluteFill} />
       <View className="flex-row items-center justify-between px-[20px]" style={{ paddingTop: top + espacios.m }}>
         <Text className="text-white text-[20px] font-black">VetCarnet</Text>
         <Pressable onPress={terminar} accessibilityRole="button" hitSlop={10} className="py-[8px] px-[16px] rounded-pildora bg-[rgba(255,255,255,0.18)]">
@@ -73,11 +75,11 @@ export default function Bienvenida() {
               <Animated.View style={{ transform: [{ scale: escala }], opacity: opacidad }}>
                 <Image source={bienvenida[i]} style={{ width: anchoImagen, height: anchoImagen / proporcionBienvenida }} resizeMode="contain" accessibilityIgnoresInvertColors />
               </Animated.View>
-              <View className="items-center gap-[8px] bg-white rounded-tarjeta p-[20px] self-stretch" style={[estilos.textos, { maxWidth: 520 }]}>
-                <Text className="text-[23px] font-black text-tinta text-center" accessibilityRole="header">
+              <View className="items-center gap-[8px] bg-white dark:bg-noche-superficie rounded-tarjeta p-[20px] self-stretch" style={[estilos.textos, { maxWidth: 520 }]}>
+                <Text className="text-[23px] font-black text-tinta dark:text-noche-tinta text-center" accessibilityRole="header">
                   {p.titulo}
                 </Text>
-                <Text className="text-[15px] text-gris text-center leading-[22px]">{p.texto}</Text>
+                <Text className="text-[15px] text-gris dark:text-noche-gris text-center leading-[22px]">{p.texto}</Text>
               </View>
             </View>
           );
@@ -89,7 +91,7 @@ export default function Bienvenida() {
             const ancho1 = reducir || Platform.OS === 'web' ? (i === paso ? 28 : 10) : x.interpolate({ inputRange: [(i - 1) * ancho, i * ancho, (i + 1) * ancho], outputRange: [10, 28, 10], extrapolate: 'clamp' });
             return (
               <Pressable key={p.titulo} onPress={() => ir(i)} accessibilityRole="button" accessibilityLabel={`Ir al paso ${i + 1}`} hitSlop={6}>
-                <Animated.View className={`h-[10px] rounded-[5px] ${i === paso ? 'bg-acento' : 'bg-borde-cian'}`} style={{ width: ancho1 }} />
+                <Animated.View className={`h-[10px] rounded-[5px] ${i === paso ? 'bg-acento' : 'bg-borde-cian dark:bg-noche-borde'}`} style={{ width: ancho1 }} />
               </Pressable>
             );
           })}

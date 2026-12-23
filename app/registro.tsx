@@ -9,8 +9,10 @@ import { abrirSesion, recordarCuenta } from '../src/lib/sesion';
 import { volver } from '../src/lib/navegacion';
 import { colores, espacios } from '../src/ui/tokens';
 import { Text } from '../src/components/ui/Texto';
+import { useTema } from '../src/ui/tema';
 
 export default function Registro() {
+  const { c } = useTema();
   const router = useRouter();
   const dialogos = useDialogos();
   const [f, setF] = useState<FormRegistro>({ nombre: '', usuario: '', clave: '', confirmar: '' });
@@ -67,9 +69,9 @@ export default function Registro() {
         </Hoja>
       </Aparece>
       <Aparece indice={1}>
-        <Hoja relleno={espacios.xl} style={estilos.nota}>
-          <Text className="text-[15px] font-extrabold text-oscuro">Sin servidor ni suscripciones</Text>
-          <Text className="text-[13.5px] text-profundo leading-[19px]">
+        <Hoja relleno={espacios.xl} style={[estilos.nota, { backgroundColor: c.suave }]}>
+          <Text className="text-[15px] font-extrabold text-oscuro dark:text-noche-marca">Sin servidor ni suscripciones</Text>
+          <Text className="text-[13.5px] text-profundo dark:text-noche-marca leading-[19px]">
             Las fichas, los carnets y los turnos viven en este teléfono. Después puedes poner el nombre de la clínica en Ajustes › Clínica y dar acceso a recepción y a los tutores desde Ajustes › Equipo.
           </Text>
         </Hoja>

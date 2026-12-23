@@ -15,6 +15,7 @@ import { abrirSesion, recordarCuenta } from '../src/lib/sesion';
 import { cabeceras, marca } from '../src/ui/imagenes';
 import { colores, espacios } from '../src/ui/tokens';
 import { Text } from '../src/components/ui/Texto';
+import { useTema } from '../src/ui/tema';
 
 /** Cuentas sembradas en la base local para probar cada rol (docs/CREDENCIALES.md). */
 const CUENTAS_DEMO: CuentaDemo[] = [
@@ -31,6 +32,7 @@ const VENTAJAS: { icono: keyof typeof Ionicons.glyphMap; texto: string }[] = [
 ];
 
 export default function Login() {
+  const { c } = useTema();
   const router = useRouter();
   const dialogos = useDialogos();
   const { top, bottom } = useSafeAreaInsets();
@@ -101,7 +103,7 @@ export default function Login() {
   }
 
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-white dark:bg-noche-superficie">
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
           <View>
@@ -114,11 +116,11 @@ export default function Login() {
             >
               <View className="flex-row items-center gap-[10px]">
                 <Image source={marca.icono} style={estilos.logo} />
-                <Text className="text-[25px] font-black text-profundo -tracking-[0.5px]">
+                <Text className="text-[25px] font-black text-profundo dark:text-noche-marca -tracking-[0.5px]">
                   Vet<Text style={{ color: colores.primario }}>Carnet</Text>
                 </Text>
               </View>
-              <Text className="mt-[6px] text-[14px] font-bold text-tinta leading-[19px]">El carnet de vacunas de tus pacientes, siempre al día</Text>
+              <Text className="mt-[6px] text-[14px] font-bold text-tinta dark:text-noche-tinta leading-[19px]">El carnet de vacunas de tus pacientes, siempre al día</Text>
             </View>
           </View>
 
@@ -127,11 +129,11 @@ export default function Login() {
               <View>
                 <View className="flex-row items-center">
                   <View className="w-[4px] h-[24px] rounded-[2px] bg-acento mr-[10px]" />
-                  <Text className="text-[24px] font-black text-tinta" accessibilityRole="header">
+                  <Text className="text-[24px] font-black text-tinta dark:text-noche-tinta" accessibilityRole="header">
                     Iniciar sesión
                   </Text>
                 </View>
-                <Text className="mt-[4px] text-[14px] text-gris">Entra a tu clínica o al carnet de tus mascotas</Text>
+                <Text className="mt-[4px] text-[14px] text-gris dark:text-noche-gris">Entra a tu clínica o al carnet de tus mascotas</Text>
               </View>
 
               <Campo
@@ -168,10 +170,10 @@ export default function Login() {
                   hitSlop={6}
                 >
                   <Ionicons name={recordar ? 'checkbox' : 'square-outline'} size={22} color={colores.secundario} />
-                  <Text className="text-[14px] text-tinta">Recordarme</Text>
+                  <Text className="text-[14px] text-tinta dark:text-noche-tinta">Recordarme</Text>
                 </Pressable>
                 <Pressable accessibilityRole="link" onPress={() => router.push('/recuperar')} hitSlop={6}>
-                  <Text className="text-[14px] font-extrabold text-oscuro">¿Olvidaste tu contraseña?</Text>
+                  <Text className="text-[14px] font-extrabold text-oscuro dark:text-noche-marca">¿Olvidaste tu contraseña?</Text>
                 </Pressable>
               </View>
 
@@ -189,9 +191,9 @@ export default function Login() {
 
               <View className="flex-row flex-wrap justify-center gap-[8px]">
                 {VENTAJAS.map((v) => (
-                  <View key={v.texto} className="flex-row items-center gap-[5px] px-[10px] py-[6px] rounded-pildora bg-cian-suave border border-borde-cian">
-                    <Ionicons name={v.icono} size={15} color={colores.oscuro} />
-                    <Text className="text-[12px] font-bold text-profundo">{v.texto}</Text>
+                  <View key={v.texto} className="flex-row items-center gap-[5px] px-[10px] py-[6px] rounded-pildora bg-cian-suave dark:bg-noche-suave border border-borde-cian dark:border-noche-borde">
+                    <Ionicons name={v.icono} size={15} color={c.marca} />
+                    <Text className="text-[12px] font-bold text-profundo dark:text-noche-marca">{v.texto}</Text>
                   </View>
                 ))}
               </View>
@@ -199,9 +201,9 @@ export default function Login() {
           </Aparece>
 
           <View className="flex-row justify-center items-center mt-[20px] gap-[6px] flex-wrap">
-            <Text className="text-[14px] text-gris">¿Tienes una veterinaria?</Text>
+            <Text className="text-[14px] text-gris dark:text-noche-gris">¿Tienes una veterinaria?</Text>
             <Pressable accessibilityRole="button" onPress={() => router.push('/registro')} hitSlop={6}>
-              <Text className="text-[14px] font-extrabold text-oscuro">Crea tu clínica gratis</Text>
+              <Text className="text-[14px] font-extrabold text-oscuro dark:text-noche-marca">Crea tu clínica gratis</Text>
             </Pressable>
           </View>
           <View style={{ flex: 1 }} />
@@ -214,8 +216,8 @@ export default function Login() {
               <Text className="text-[rgba(255,255,255,0.85)] text-[12.5px]">Síguenos en redes</Text>
               <View className="flex-row gap-[10px]">
                 {REDES.map((r) => (
-                  <Pressable key={r.id} onPress={() => abrirRed(r)} accessibilityRole="link" accessibilityLabel={r.etiqueta} className="w-[38px] h-[38px] rounded-[19px] bg-white items-center justify-center">
-                    <FontAwesome6 name={r.icono} size={16} color={colores.oscuro} />
+                  <Pressable key={r.id} onPress={() => abrirRed(r)} accessibilityRole="link" accessibilityLabel={r.etiqueta} className="w-[38px] h-[38px] rounded-[19px] bg-white dark:bg-noche-superficie items-center justify-center">
+                    <FontAwesome6 name={r.icono} size={16} color={c.marca} />
                   </Pressable>
                 ))}
               </View>

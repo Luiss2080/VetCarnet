@@ -9,10 +9,12 @@ import { normalizarCodigo } from '../src/lib/cuenta';
 import { volver } from '../src/lib/navegacion';
 import { colores, espacios } from '../src/ui/tokens';
 import { Text } from '../src/components/ui/Texto';
+import { useTema } from '../src/ui/tema';
 
 type Form = { usuario: string; codigo: string; nueva: string; confirmar: string };
 
 export default function Recuperar() {
+  const { c } = useTema();
   const router = useRouter();
   const dialogos = useDialogos();
   const [f, setF] = useState<Form>({ usuario: '', codigo: '', nueva: '', confirmar: '' });
@@ -77,8 +79,8 @@ export default function Recuperar() {
         </Hoja>
       </Aparece>
       <Aparece indice={1}>
-        <Hoja relleno={espacios.xl} style={estilos.nota}>
-          <Text className="text-[13.5px] text-profundo leading-[19px]">¿Trabajas en recepción o eres tutor de una mascota? Pide al veterinario titular que te ponga una contraseña nueva desde Ajustes › Equipo.</Text>
+        <Hoja relleno={espacios.xl} style={[estilos.nota, { backgroundColor: c.suave }]}>
+          <Text className="text-[13.5px] text-profundo dark:text-noche-marca leading-[19px]">¿Trabajas en recepción o eres tutor de una mascota? Pide al veterinario titular que te ponga una contraseña nueva desde Ajustes › Equipo.</Text>
         </Hoja>
       </Aparece>
     </Pantalla>
