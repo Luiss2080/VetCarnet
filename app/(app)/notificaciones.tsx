@@ -33,7 +33,6 @@ export default function Notificaciones() {
   const { datos, error, recargar } = useDatos(async () => {
     if (avisosApp) await sincronizarAvisos(db, hoy);
     return listarAvisos(db, para);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [db, para.join(), avisosApp, hoy]);
 
   const lista = (datos ?? []).filter((a) => (filtro === 'todos' ? true : filtro === 'no-leidos' ? a.leido === 0 : a.tipo === filtro));
