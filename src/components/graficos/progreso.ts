@@ -5,13 +5,9 @@ import { useReducirMovimiento } from '../ui/movimiento';
 /** Va de 0 a 1 en `duracion` ms al montar (o cuando cambia `clave`). Con «reducir movimiento» queda en 1. */
 export function useProgreso(duracion = 900, clave: unknown = 0, retraso = 0): number {
   const reducir = useReducirMovimiento();
-  const [p, setP] = useState(reducir ? 1 : 0);
+  const [p, setP] = useState(0);
   useEffect(() => {
-    if (reducir) {
-      setP(1);
-      return;
-    }
-    setP(0);
+    if (reducir) return;
     let marco = 0;
     const inicio = Date.now() + retraso;
     const paso = () => {
@@ -22,5 +18,5 @@ export function useProgreso(duracion = 900, clave: unknown = 0, retraso = 0): nu
     marco = requestAnimationFrame(paso);
     return () => cancelAnimationFrame(marco);
   }, [reducir, duracion, clave, retraso]);
-  return p;
+  return reducir ? 1 : p;
 }
