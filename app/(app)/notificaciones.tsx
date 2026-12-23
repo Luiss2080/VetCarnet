@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter, type Href } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { RefreshControl, StyleSheet, Text, View } from 'react-native';
+import { RefreshControl, Text, View } from 'react-native';
 
 import { AccionesFila, Aparece, Aviso, BotonRedondo, Chips, Deslizable, EncabezadoApp, EsqueletoLista, Hoja, Pantalla, Pulsa, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { destinatarios, listarAvisos, marcarLeido, marcarTodosLeidos, ocultarAviso, restaurarAviso, sincronizarAvisos, type Aviso as AvisoApp } from '../../src/db/avisos';
@@ -160,7 +160,7 @@ export default function Notificaciones() {
           </View>
         ))
       )}
-      {datos && lista.length > 0 ? <Text style={estilos.ayuda}>Desliza un aviso a la derecha para marcarlo y a la izquierda para borrarlo.</Text> : null}
+      {datos && lista.length > 0 ? <Text className="text-center text-[12px] text-gris">Desliza un aviso a la derecha para marcarlo y a la izquierda para borrarlo.</Text> : null}
     </Pantalla>
   );
 }
@@ -168,22 +168,22 @@ export default function Notificaciones() {
 function FilaAviso({ a, onPress, onLeido, onBorrar }: { a: AvisoApp; onPress: () => void; onLeido: () => void; onBorrar: () => void }) {
   const hora = new Date(a.creado);
   return (
-    <View style={estilos.interior}>
-      <Pulsa onPress={onPress} accessibilityLabel={`${a.leido ? '' : 'Sin leer. '}${a.titulo}. ${a.mensaje}`} style={estilos.fila}>
-        <View style={estilos.interior}>
-        <View style={[estilos.icono, !a.leido && estilos.iconoNuevo]}>
+    <View className="flex-row items-center gap-[12px] pr-[4px]">
+      <Pulsa onPress={onPress} accessibilityLabel={`${a.leido ? '' : 'Sin leer. '}${a.titulo}. ${a.mensaje}`} className="flex-1 py-[12px] px-[8px]">
+        <View className="flex-row items-center gap-[12px] pr-[4px]">
+        <View className={`w-[42px] h-[42px] rounded-icono items-center justify-center ${!a.leido ? 'bg-secundario' : 'bg-fondo'}`}>
           <Ionicons name={ICONOS[a.tipo] ?? 'notifications'} size={20} color={a.leido ? colores.gris : colores.blanco} />
         </View>
         <View style={{ flex: 1, minWidth: 0 }}>
-          <Text style={[estilos.titulo, !a.leido && { fontWeight: '900' }]} numberOfLines={2}>
+          <Text className="text-[15px] font-bold text-tinta" style={!a.leido && { fontWeight: '900' }} numberOfLines={2}>
             {a.titulo}
           </Text>
-          <Text style={estilos.mensaje} numberOfLines={2}>
+          <Text className="text-[13px] text-gris mt-[2px]" numberOfLines={2}>
             {a.mensaje}
           </Text>
-          <Text style={estilos.hora}>{`${String(hora.getHours()).padStart(2, '0')}:${String(hora.getMinutes()).padStart(2, '0')}`}</Text>
+          <Text className="text-[11.5px] text-gris-claro mt-[3px]">{`${String(hora.getHours()).padStart(2, '0')}:${String(hora.getMinutes()).padStart(2, '0')}`}</Text>
         </View>
-          {!a.leido ? <View style={estilos.punto} /> : null}
+          {!a.leido ? <View className="w-[10px] h-[10px] rounded-[5px] bg-acento" /> : null}
         </View>
       </Pulsa>
       <AccionesFila
@@ -195,15 +195,3 @@ function FilaAviso({ a, onPress, onLeido, onBorrar }: { a: AvisoApp; onPress: ()
     </View>
   );
 }
-
-const estilos = StyleSheet.create({
-  fila: { flex: 1, paddingVertical: espacios.m, paddingHorizontal: espacios.s },
-  interior: { flexDirection: 'row', alignItems: 'center', gap: espacios.m, paddingRight: espacios.xs },
-  icono: { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: colores.fondo },
-  iconoNuevo: { backgroundColor: colores.secundario },
-  titulo: { fontSize: 15, fontWeight: '700', color: colores.tinta },
-  mensaje: { fontSize: 13, color: colores.gris, marginTop: 2 },
-  hora: { fontSize: 11.5, color: '#94A3B8', marginTop: 3 },
-  punto: { width: 10, height: 10, borderRadius: 5, backgroundColor: colores.acento },
-  ayuda: { textAlign: 'center', fontSize: 12, color: colores.gris },
-});
