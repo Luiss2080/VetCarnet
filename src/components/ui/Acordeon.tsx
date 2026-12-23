@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
-import { Animated, LayoutAnimation, Platform, StyleSheet, Text, UIManager, View } from 'react-native';
+import { Animated, LayoutAnimation, Platform, Text, UIManager, View } from 'react-native';
 
-import { colores, espacios } from '../../ui/tokens';
+import { colores } from '../../ui/tokens';
 import { useReducirMovimiento } from './movimiento';
 import { Pulsa } from './Pulsa';
 
@@ -29,10 +29,10 @@ export function Acordeon({ pregunta, respuesta, abierto: controlado, onAlternar 
   }
 
   return (
-    <View style={estilos.bloque}>
-      <Pulsa onPress={alternar} accessibilityState={{ expanded: abierto }} accessibilityLabel={pregunta} style={estilos.cabeza}>
-        <View style={estilos.fila}>
-          <Text style={estilos.pregunta}>{pregunta}</Text>
+    <View className="py-[4px]">
+      <Pulsa onPress={alternar} accessibilityState={{ expanded: abierto }} accessibilityLabel={pregunta} className="py-[12px]">
+        <View className="flex-row items-center gap-[12px]">
+          <Text className="flex-1 text-[15px] font-extrabold text-tinta">{pregunta}</Text>
           <Animated.View style={{ transform: [{ rotate: giro.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '180deg'] }) }] }}>
             <Ionicons name="chevron-down" size={20} color={colores.secundario} />
           </Animated.View>
@@ -40,17 +40,9 @@ export function Acordeon({ pregunta, respuesta, abierto: controlado, onAlternar 
       </Pulsa>
       {abierto ? (
         <Animated.View style={{ opacity: giro }}>
-          <Text style={estilos.respuesta}>{respuesta}</Text>
+          <Text className="text-[14px] text-gris leading-[21px] pb-[12px]">{respuesta}</Text>
         </Animated.View>
       ) : null}
     </View>
   );
 }
-
-const estilos = StyleSheet.create({
-  bloque: { paddingVertical: espacios.xs },
-  cabeza: { paddingVertical: espacios.m },
-  fila: { flexDirection: 'row', alignItems: 'center', gap: espacios.m },
-  pregunta: { flex: 1, fontSize: 15, fontWeight: '800', color: colores.tinta },
-  respuesta: { fontSize: 14, color: colores.gris, lineHeight: 21, paddingBottom: espacios.m },
-});
