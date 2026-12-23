@@ -14,10 +14,12 @@ type Props = {
   style?: StyleProp<ViewStyle>;
   /** «acento» (coral) para la acción destacada, «exito» (verde) para confirmar; «peligro» (rojo) para acciones destructivas. */
   variante?: 'marca' | 'acento' | 'exito' | 'peligro';
+  /** Clases de Tailwind extra (por ejemplo márgenes). */
+  className?: string;
 };
 
 /** Botón principal en píldora con el degradado de marca. */
-export function BotonDegradado({ texto, onPress, icono, cargando, deshabilitado, style, variante = 'marca' }: Props) {
+export function BotonDegradado({ texto, onPress, icono, cargando, deshabilitado, style, variante = 'marca', className }: Props) {
   const inactivo = deshabilitado || cargando;
   const fondo = variante === 'acento' ? degradados.acento : variante === 'exito' ? degradados.exito : variante === 'peligro' ? degradados.peligro : degradados.boton;
   return (
@@ -26,16 +28,16 @@ export function BotonDegradado({ texto, onPress, icono, cargando, deshabilitado,
       disabled={inactivo}
       accessibilityLabel={texto}
       accessibilityState={{ disabled: !!inactivo, busy: !!cargando }}
-      style={[estilos.boton, inactivo && estilos.inactivo, style]}
+      className={`h-[54px] rounded-pildora overflow-hidden justify-center ${inactivo ? 'opacity-[0.55]' : ''} ${className ?? ''}`} style={style}
     >
       <FondoDegradado colores={fondo} radio={radios.pildora} horizontal />
-      <View style={estilos.fila}>
+      <View className="flex-row items-center justify-center px-[16px]">
         {cargando ? (
           <ActivityIndicator color={colores.blanco} />
         ) : (
           <>
             {icono ? <Ionicons name={icono} size={21} color={colores.blanco} style={estilos.icono} /> : null}
-            <Text style={estilos.texto}>{texto}</Text>
+            <Text className="text-white text-[16px] font-extrabold">{texto}</Text>
           </>
         )}
       </View>
@@ -51,10 +53,11 @@ type PropsContorno = {
   style?: StyleProp<ViewStyle>;
   /** «peligro» pinta el borde y el texto en rojo. */
   peligro?: boolean;
+  className?: string;
 };
 
 /** Botón secundario en píldora con borde. */
-export function BotonContorno({ texto, onPress, icono, deshabilitado, style, peligro }: PropsContorno) {
+export function BotonContorno({ texto, onPress, icono, deshabilitado, style, peligro, className }: PropsContorno) {
   const color = peligro ? colores.peligro : colores.secundario;
   return (
     <Pulsa
@@ -62,21 +65,16 @@ export function BotonContorno({ texto, onPress, icono, deshabilitado, style, pel
       disabled={deshabilitado}
       accessibilityLabel={texto}
       accessibilityState={{ disabled: !!deshabilitado }}
-      style={[estilos.contorno, { borderColor: peligro ? '#FECACA' : colores.bordeCian, backgroundColor: peligro ? '#FEF2F2' : colores.blanco }, deshabilitado && estilos.inactivo, style]}
+      className={`h-[54px] rounded-pildora border-[1.5px] justify-center ${deshabilitado ? 'opacity-[0.55]' : ''} ${className ?? ''}`} style={[{ borderColor: peligro ? '#FECACA' : colores.bordeCian, backgroundColor: peligro ? '#FEF2F2' : colores.blanco }, style]}
     >
-      <View style={estilos.fila}>
+      <View className="flex-row items-center justify-center px-[16px]">
         {icono ? <Ionicons name={icono} size={20} color={color} style={estilos.icono} /> : null}
-        <Text style={[estilos.texto, { color }]}>{texto}</Text>
+        <Text className="text-white text-[16px] font-extrabold" style={{ color }}>{texto}</Text>
       </View>
     </Pulsa>
   );
 }
 
 const estilos = StyleSheet.create({
-  boton: { height: 54, borderRadius: radios.pildora, overflow: 'hidden', justifyContent: 'center' },
-  contorno: { height: 54, borderRadius: radios.pildora, borderWidth: 1.5, justifyContent: 'center' },
-  inactivo: { opacity: 0.55 },
-  fila: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
   icono: { marginRight: 8 },
-  texto: { color: colores.blanco, fontSize: 16, fontWeight: '800' },
 });
