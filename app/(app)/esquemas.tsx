@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { Aparece, Aviso, BotonContorno, BotonDegradado, BotonRedondo, Campo, Cargando, Chips, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { Restringido, SelectorImagen } from '../../src/components/vet';
@@ -11,7 +11,7 @@ import { ESPECIES, textoEspecie, textoTipo, TIPOS, type Especie, type TipoTratam
 import { volver } from '../../src/lib/navegacion';
 import { leerNumero, validarEsquema, type Errores, type FormEsquema } from '../../src/lib/validacion';
 import { especies as imagenes, tratamientos, vacios } from '../../src/ui/imagenes';
-import { colores, espacios, radios } from '../../src/ui/tokens';
+import { colores, espacios } from '../../src/ui/tokens';
 
 const RAPIDOS = [21, 30, 90, 180, 365];
 
@@ -107,10 +107,10 @@ function Esquemas() {
             />
             <Campo etiqueta="Vacuna o producto" icono="flask-outline" placeholder="Antirrábica" value={editor.vacuna} onChangeText={set('vacuna')} error={errores.vacuna} autoCapitalize="sentences" />
             <Campo etiqueta="Repetir cada (días)" icono="repeat-outline" placeholder="365" value={editor.intervalo} onChangeText={set('intervalo')} error={errores.intervalo} keyboardType="number-pad" />
-            <View style={estilos.rapidos}>
+            <View className="flex-row flex-wrap gap-[8px] -mt-[6px]">
               {RAPIDOS.map((d) => (
-                <Pressable key={d} onPress={() => set('intervalo')(String(d))} accessibilityRole="button" style={[estilos.rapido, editor.intervalo === String(d) && estilos.rapidoActivo]}>
-                  <Text style={[estilos.textoRapido, editor.intervalo === String(d) && { color: colores.blanco }]}>{d === 365 ? '1 año' : d === 180 ? '6 meses' : `${d} días`}</Text>
+                <Pressable key={d} onPress={() => set('intervalo')(String(d))} accessibilityRole="button" className={`px-[12px] py-[7px] rounded-pildora border ${editor.intervalo === String(d) ? 'bg-secundario border-secundario' : 'bg-cian-suave border-borde-cian'}`}>
+                  <Text className="text-[13px] font-bold text-profundo" style={editor.intervalo === String(d) && { color: colores.blanco }}>{d === 365 ? '1 año' : d === 180 ? '6 meses' : `${d} días`}</Text>
                 </Pressable>
               ))}
             </View>
@@ -159,10 +159,3 @@ function Esquemas() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  rapidos: { flexDirection: 'row', flexWrap: 'wrap', gap: espacios.s, marginTop: -6 },
-  rapido: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: radios.pildora, backgroundColor: colores.cianSuave, borderWidth: 1, borderColor: colores.bordeCian },
-  rapidoActivo: { backgroundColor: colores.secundario, borderColor: colores.secundario },
-  textoRapido: { fontSize: 13, fontWeight: '700', color: colores.profundo },
-});
