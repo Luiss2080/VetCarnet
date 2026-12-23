@@ -11,6 +11,8 @@ export const BASE_DEMO_VACIA = 'vetcarnet-demo-nueva.db';
 export const DUENO_DEMO_TUTOR = 1;
 
 const MARCA = 'demo_sembrado';
+/** Los reclamos se siembran aparte: así llegan también a una base demo sembrada antes de que existieran. */
+const MARCA_RECLAMOS = 'demo_reclamos';
 
 type TutorDemo = { nombre: string; telefono: string; direccion: string };
 type MascotaDemo = { tutor: number; nombre: string; especie: string; raza: string; sexo: string; nacio: number; peso: number; color: string; notas?: string };
@@ -99,6 +101,15 @@ export const RESERVAS_DEMO: ReservaDemo[] = [
   { mascota: 6, fecha: -10, franja: 'tarde', motivo: 'Control', estado: 'cancelada', por: 'Sofía Vargas' },
 ];
 
+/** Reclamos en los tres estados: `autor` 'tutor' es Carlos Ríos (cuenta tutor) y 'recepcion' es Lucía Paz. */
+type ReclamoDemo = { autor: 'tutor' | 'recepcion'; categoria: string; asunto: string; detalle: string; estado: 'abierto' | 'revision' | 'resuelto'; respuesta?: string; dias: number };
+export const RECLAMOS_DEMO: ReclamoDemo[] = [
+  { autor: 'tutor', categoria: 'turnos', asunto: 'Esperé 40 minutos con turno', detalle: 'Tenía turno confirmado a la mañana para Toby y me atendieron casi una hora después.', estado: 'abierto', dias: -1 },
+  { autor: 'tutor', categoria: 'carnet', asunto: 'No me llegó el aviso de Michi', detalle: 'La desparasitación de Michi venció y no recibí ningún recordatorio en el teléfono.', estado: 'revision', respuesta: 'Lo estamos revisando. Mientras tanto te escribimos por WhatsApp un día antes de cada dosis.', dias: -4 },
+  { autor: 'tutor', categoria: 'atencion', asunto: 'Cambio de horario del sábado', detalle: 'Quisiera saber si el sábado atienden hasta el mediodía o toda la tarde.', estado: 'resuelto', respuesta: 'Los sábados atendemos de 9:00 a 13:00. Ya lo agregamos en los datos de la clínica.', dias: -12 },
+  { autor: 'recepcion', categoria: 'app', asunto: 'Imprimir la agenda del día', detalle: 'Sería útil poder compartir la lista de turnos del día para tenerla en el mostrador.', estado: 'abierto', dias: -2 },
+];
+
 /** Lote inventado y estable para cada dosis. */
 const lote = (i: number) => `L${(((i + 3) * 7919) % 9000) + 1000}-${'ABCDEFGH'[i % 8]}`;
 
@@ -152,5 +163,29 @@ export async function sembrarDatosDemo(db: SQLiteDatabase): Promise<void> {
       [MARCA, hoy],
     ];
     for (const [c, v] of ajustes) await db.runAsync('INSERT OR REPLACE INTO ajustes (clave, valor) VALUES (?, ?)', c, v);
+  });
+}
+
+/**
+ * Siembra los reclamos de demostración (una sola vez). Necesita los id de las cuentas «tutor» y «recepcion»,
+ * que viven en la base de cuentas; sin ellos no hace nada.
+ */
+export async function sembrarReclamosDemo(db: SQLiteDatabase, cuentas: { tutor: number | null; recepcion: number | null }): Promise<void> {
+  if (cuentas.tutor === null || cuentas.recepcion === null) return;
+  const ya = await db.getFirstAsync<{ valor: string }>('SELECT valor FROM ajustes WHERE clave = ?', MARCA_RECLAMOS);
+  if (ya) return;
+  const ahora = Date.now();
+  await db.withTransactionAsync(async () => {
+    for (const r of RECLAMOS_DEMO) {
+      const creado = new Date(ahora + r.dias * 86_400_000).toISOString();
+      const actualizado = r.estado === 'abierto' ? creado : new Date(ahora + (r.dias + 1) * 86_400_000).toISOString();
+      const tutor = r.autor === 'tutor';
+      await db.runAsync(
+        'INSERT INTO reclamos (cuenta_id, autor, dueno_id, categoria, asunto, detalle, estado, respuesta, creado, actualizado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        tutor ? cuentas.tutor! : cuentas.recepcion!, tutor ? TUTORES_DEMO[0].nombre : 'Lucía Paz', tutor ? DUENO_DEMO_TUTOR : null,
+        r.categoria, r.asunto, r.detalle, r.estado, r.respuesta ?? null, creado, actualizado,
+      );
+    }
+    await db.runAsync('INSERT OR REPLACE INTO ajustes (clave, valor) VALUES (?, ?)', MARCA_RECLAMOS, hoyISO());
   });
 }

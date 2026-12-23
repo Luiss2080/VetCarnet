@@ -209,6 +209,13 @@ export const DEMO = {
   nueva: { usuario: 'nueva', nombre: 'Dr. Pablo Rivero', clave: 'nueva123', codigo: 'PABL-2026', base: BASE_DEMO_VACIA },
 } as const;
 
+/** Id de las cuentas demo de la clínica con datos (para sembrar sus reclamos). */
+export async function idsCuentasDemo(): Promise<{ tutor: number | null; recepcion: number | null }> {
+  const db = await baseCuentas();
+  const id = async (u: string) => (await db.getFirstAsync<{ id: number }>('SELECT id FROM cuentas WHERE usuario = ? AND base = ?', u, DEMO.veterinaria.base))?.id ?? null;
+  return { tutor: await id(DEMO.tutor.usuario), recepcion: await id(DEMO.recepcion.usuario) };
+}
+
 /** Siembra las cuentas de demostración si faltan (no toca las que ya existen). */
 export async function sembrarCuentasDemo(): Promise<void> {
   const db = await baseCuentas();
