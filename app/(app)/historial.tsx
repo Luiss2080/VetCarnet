@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useMemo, useState } from 'react';
-import { RefreshControl, StyleSheet, Text, View } from 'react-native';
+import { RefreshControl, Text, View } from 'react-native';
 
 import { Aparece, Aviso, BotonRedondo, Buscador, Chips, EncabezadoApp, EsqueletoLista, Hoja, Pantalla, Pulsa, Rejilla, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { Miniatura } from '../../src/components/vet';
@@ -148,34 +148,25 @@ export default function Historial() {
 
 function FilaEvento({ e, conMascota, onPress }: { e: EventoHistorial; conMascota: boolean; onPress: () => void }) {
   return (
-    <Pulsa onPress={onPress} accessibilityLabel={`${e.titulo}, ${e.mascota}, ${e.detalle}`} style={estilos.fila}>
-      <View style={estilos.interior}>
+    <Pulsa onPress={onPress} accessibilityLabel={`${e.titulo}, ${e.mascota}, ${e.detalle}`} className="py-[8px]">
+      <View className="flex-row items-center gap-[12px]">
         {e.tipo === 'visita' ? (
-          <View style={estilos.visita}>
+          <View className="w-[46px] h-[46px] rounded-[23px] bg-secundario items-center justify-center">
             <Ionicons name="medkit" size={22} color={colores.blanco} />
           </View>
         ) : (
           <Miniatura tipo={e.tipo} tamano={46} />
         )}
         <View style={{ flex: 1, minWidth: 0 }}>
-          <Text style={estilos.titulo} numberOfLines={1}>
+          <Text className="text-[15px] font-extrabold text-tinta" numberOfLines={1}>
             {e.titulo}
           </Text>
-          <Text style={estilos.detalle} numberOfLines={1}>
+          <Text className="text-[13px] text-gris mt-[2px]" numberOfLines={1}>
             {[conMascota ? e.mascota : null, e.detalle].filter(Boolean).join(' · ')}
           </Text>
         </View>
-        {e.monto ? <Text style={estilos.monto}>{formatearMontoCorto(e.monto)}</Text> : <Ionicons name="chevron-forward" size={18} color={colores.gris} />}
+        {e.monto ? <Text className="text-[14px] font-extrabold text-exito-oscuro">{formatearMontoCorto(e.monto)}</Text> : <Ionicons name="chevron-forward" size={18} color={colores.gris} />}
       </View>
     </Pulsa>
   );
 }
-
-const estilos = StyleSheet.create({
-  fila: { paddingVertical: espacios.s },
-  interior: { flexDirection: 'row', alignItems: 'center', gap: espacios.m },
-  visita: { width: 46, height: 46, borderRadius: 23, backgroundColor: colores.secundario, alignItems: 'center', justifyContent: 'center' },
-  titulo: { fontSize: 15, fontWeight: '800', color: colores.tinta },
-  detalle: { fontSize: 13, color: colores.gris, marginTop: 2 },
-  monto: { fontSize: 14, fontWeight: '800', color: colores.exitoOscuro },
-});
