@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Animated, PanResponder, Platform, Pressable, Text, View } from 'react-native';
 
 import { colores } from '../../ui/tokens';
@@ -20,14 +20,18 @@ const UMBRAL = 80;
 export function Deslizable({ children, derecha, izquierda }: Props) {
   const [x] = useState(() => new Animated.Value(0));
   const [lado, setLado] = useState<'izq' | 'der' | null>(null);
+  // Los manejadores del gesto (creados una sola vez) leen siempre las acciones más recientes.
   const acciones = useRef({ derecha, izquierda });
-  acciones.current = { derecha, izquierda };
-  const nativo = Platform.OS !== 'web';
+  useEffect(() => {
+    acciones.current = { derecha, izquierda };
+  });
 
-  const volver = () => Animated.spring(x, { toValue: 0, useNativeDriver: nativo, bounciness: 6 }).start(() => setLado(null));
-
-  const pan = useRef(
-    PanResponder.create({
+  // PanResponder guarda los manejadores y solo los llama durante el gesto, nunca al dibujar.
+  // eslint-disable-next-line react-hooks/refs
+  const [pan] = useState(() => {
+    const nativo = Platform.OS !== 'web';
+    const volver = () => Animated.spring(x, { toValue: 0, useNativeDriver: nativo, bounciness: 6 }).start(() => setLado(null));
+    return PanResponder.create({
       onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > 12 && Math.abs(g.dx) > Math.abs(g.dy) * 1.5,
       onPanResponderMove: (_, g) => {
         const { derecha: d, izquierda: i } = acciones.current;
@@ -42,8 +46,8 @@ export function Deslizable({ children, derecha, izquierda }: Props) {
         volver();
       },
       onPanResponderTerminate: volver,
-    }),
-  ).current;
+    });
+  });
 
   const accion = lado === 'der' ? derecha : lado === 'izq' ? izquierda : undefined;
   return (
