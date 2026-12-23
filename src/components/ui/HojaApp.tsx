@@ -92,17 +92,17 @@ export function HojaBase({ visible, titulo, onCerrar, children, textoCerrar = 'C
   const [montada, setMontada] = useState(visible);
   const [y] = useState(() => new Animated.Value(1));
   const nativo = Platform.OS !== 'web';
+  // Se monta al abrirse; con «reducir movimiento» se desmonta en el acto al cerrarse (sin animación de salida).
+  if (visible && !montada) setMontada(true);
+  if (!visible && montada && reducir) setMontada(false);
 
   useEffect(() => {
     if (visible) {
-      setMontada(true);
       if (reducir) y.setValue(0);
       else Animated.spring(y, { toValue: 0, useNativeDriver: nativo, damping: 18, stiffness: 180, mass: 0.9 }).start();
     } else if (montada) {
-      if (reducir) {
-        y.setValue(1);
-        setMontada(false);
-      } else Animated.timing(y, { toValue: 1, duration: 200, useNativeDriver: nativo }).start(() => setMontada(false));
+      if (reducir) y.setValue(1);
+      else Animated.timing(y, { toValue: 1, duration: 200, useNativeDriver: nativo }).start(() => setMontada(false));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible, reducir]);
