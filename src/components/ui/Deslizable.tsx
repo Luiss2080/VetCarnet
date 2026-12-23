@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRef, useState, type ReactNode } from 'react';
-import { Animated, PanResponder, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, PanResponder, Platform, Pressable, Text, View } from 'react-native';
 
-import { colores, espacios, radios } from '../../ui/tokens';
+import { colores } from '../../ui/tokens';
 
 type AccionDeslizar = { icono: keyof typeof Ionicons.glyphMap; texto: string; color: string; onPress: () => void };
 
@@ -47,14 +47,14 @@ export function Deslizable({ children, derecha, izquierda }: Props) {
 
   const accion = lado === 'der' ? derecha : lado === 'izq' ? izquierda : undefined;
   return (
-    <View style={estilos.envoltura}>
+    <View className="rounded-campo overflow-hidden">
       {accion ? (
-        <View style={[estilos.fondo, { backgroundColor: accion.color, justifyContent: lado === 'der' ? 'flex-end' : 'flex-start' }]}>
+        <View className="absolute top-0 left-0 right-0 bottom-0 flex-row items-center gap-[8px] px-[20px]" style={{ backgroundColor: accion.color, justifyContent: lado === 'der' ? 'flex-end' : 'flex-start' }}>
           <Ionicons name={accion.icono} size={22} color={colores.blanco} />
-          <Text style={estilos.texto}>{accion.texto}</Text>
+          <Text className="text-white font-extrabold text-[14px]">{accion.texto}</Text>
         </View>
       ) : null}
-      <Animated.View style={[estilos.frente, { transform: [{ translateX: x }] }]} {...pan.panHandlers}>
+      <Animated.View className="bg-white" style={{ transform: [{ translateX: x }] }} {...pan.panHandlers}>
         {children}
       </Animated.View>
     </View>
@@ -64,21 +64,12 @@ export function Deslizable({ children, derecha, izquierda }: Props) {
 /** Botones visibles con las mismas acciones, para quien no puede deslizar (accesibilidad y mouse). */
 export function AccionesFila({ acciones }: { acciones: AccionDeslizar[] }) {
   return (
-    <View style={estilos.acciones}>
+    <View className="flex-row gap-[4px]">
       {acciones.map((a) => (
-        <Pressable key={a.texto} onPress={a.onPress} accessibilityRole="button" accessibilityLabel={a.texto} hitSlop={6} style={estilos.mini}>
+        <Pressable key={a.texto} onPress={a.onPress} accessibilityRole="button" accessibilityLabel={a.texto} hitSlop={6} className="w-[34px] h-[34px] rounded-[17px] items-center justify-center bg-fondo">
           <Ionicons name={a.icono} size={18} color={a.color} />
         </Pressable>
       ))}
     </View>
   );
 }
-
-const estilos = StyleSheet.create({
-  envoltura: { borderRadius: radios.campo, overflow: 'hidden' },
-  fondo: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, flexDirection: 'row', alignItems: 'center', gap: espacios.s, paddingHorizontal: espacios.xl },
-  texto: { color: colores.blanco, fontWeight: '800', fontSize: 14 },
-  frente: { backgroundColor: colores.blanco },
-  acciones: { flexDirection: 'row', gap: 4 },
-  mini: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: colores.fondo },
-});
