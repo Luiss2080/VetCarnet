@@ -1,10 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
-import type { ReactNode } from 'react';
-import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, View, type ImageSourcePropType } from 'react-native';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Animated, Image, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View, type ImageSourcePropType } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ANCHO_HOJA } from '../../ui/responsivo';
 import { colores, espacios, radios } from '../../ui/tokens';
 import { IconoMarca, type VarianteIcono } from './IconoMarca';
+import { useReducirMovimiento } from './movimiento';
 import { Pulsa } from './Pulsa';
 
 export type OpcionHojaDatos = {
@@ -73,6 +75,64 @@ export function Separador() {
   return <View style={estilos.separador} />;
 }
 
+type PropsBase = {
+  visible: boolean;
+  titulo: string;
+  onCerrar: () => void;
+  children: ReactNode;
+  /** Texto del botón de abajo; por defecto «Cancelar». Pasa null para ocultarlo. */
+  textoCerrar?: string | null;
+};
+
+/** Hoja inferior que sube con resorte y baja al cerrarse; en tableta queda centrada con ancho máximo. */
+export function HojaBase({ visible, titulo, onCerrar, children, textoCerrar = 'Cancelar' }: PropsBase) {
+  const { bottom } = useSafeAreaInsets();
+  const reducir = useReducirMovimiento();
+  const [montada, setMontada] = useState(visible);
+  const [y] = useState(() => new Animated.Value(1));
+  const nativo = Platform.OS !== 'web';
+
+  useEffect(() => {
+    if (visible) {
+      setMontada(true);
+      if (reducir) y.setValue(0);
+      else Animated.spring(y, { toValue: 0, useNativeDriver: nativo, damping: 18, stiffness: 180, mass: 0.9 }).start();
+    } else if (montada) {
+      if (reducir) {
+        y.setValue(1);
+        setMontada(false);
+      } else Animated.timing(y, { toValue: 1, duration: 200, useNativeDriver: nativo }).start(() => setMontada(false));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible, reducir]);
+
+  if (!montada) return null;
+  return (
+    <Modal visible transparent animationType="none" onRequestClose={onCerrar}>
+      <View style={estilos.contenedor}>
+        <Animated.View style={[estilos.velo, { opacity: y.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }) }]}>
+          <Pressable style={StyleSheet.absoluteFill} onPress={onCerrar} accessibilityLabel="Cerrar" accessibilityRole="button" />
+        </Animated.View>
+        <Animated.View
+          accessibilityViewIsModal
+          style={[estilos.hoja, { paddingBottom: bottom + espacios.l, transform: [{ translateY: y.interpolate({ inputRange: [0, 1], outputRange: [0, 600] }) }] }]}
+        >
+          <View style={estilos.asa} />
+          <Text accessibilityRole="header" style={estilos.titulo}>
+            {titulo}
+          </Text>
+          {children}
+          {textoCerrar ? (
+            <Pressable accessibilityRole="button" onPress={onCerrar} style={estilos.cancelar}>
+              <Text style={estilos.textoCancelar}>{textoCerrar}</Text>
+            </Pressable>
+          ) : null}
+        </Animated.View>
+      </View>
+    </Modal>
+  );
+}
+
 type Props = {
   visible: boolean;
   titulo: string;
@@ -82,34 +142,21 @@ type Props = {
 
 /** Hoja inferior con opciones. Tocar fuera o «Cancelar» la cierra. */
 export function HojaApp({ visible, titulo, opciones, onCerrar }: Props) {
-  const { bottom } = useSafeAreaInsets();
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onCerrar}>
-      <View style={estilos.contenedor}>
-        <Pressable style={estilos.velo} onPress={onCerrar} accessibilityLabel="Cerrar" accessibilityRole="button" />
-        <View style={[estilos.hoja, { paddingBottom: bottom + espacios.l }]}>
-          <View style={estilos.asa} />
-          <Text accessibilityRole="header" style={estilos.titulo}>
-            {titulo}
-          </Text>
-          <ScrollView style={{ maxHeight: 460 }}>
-            {opciones.map((o, i) => (
-              <OpcionHoja
-                key={o.texto + i}
-                {...o}
-                onPress={() => {
-                  onCerrar();
-                  o.onPress?.();
-                }}
-              />
-            ))}
-          </ScrollView>
-          <Pressable accessibilityRole="button" onPress={onCerrar} style={estilos.cancelar}>
-            <Text style={estilos.textoCancelar}>Cancelar</Text>
-          </Pressable>
-        </View>
-      </View>
-    </Modal>
+    <HojaBase visible={visible} titulo={titulo} onCerrar={onCerrar}>
+      <ScrollView style={{ maxHeight: 460 }}>
+        {opciones.map((o, i) => (
+          <OpcionHoja
+            key={o.texto + i}
+            {...o}
+            onPress={() => {
+              onCerrar();
+              o.onPress?.();
+            }}
+          />
+        ))}
+      </ScrollView>
+    </HojaBase>
   );
 }
 
@@ -117,6 +164,10 @@ const estilos = StyleSheet.create({
   contenedor: { flex: 1, justifyContent: 'flex-end' },
   velo: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(15,23,42,0.45)' },
   hoja: {
+    width: '100%',
+    maxWidth: ANCHO_HOJA,
+    alignSelf: 'center',
+    maxHeight: '92%',
     backgroundColor: colores.blanco,
     borderTopLeftRadius: radios.tarjeta,
     borderTopRightRadius: radios.tarjeta,
