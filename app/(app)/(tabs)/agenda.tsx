@@ -18,8 +18,10 @@ import { filtroTutor, usePermiso, useSesion } from '../../../src/lib/sesion';
 import { vacios } from '../../../src/ui/imagenes';
 import { colores, espacios } from '../../../src/ui/tokens';
 import { Text } from '../../../src/components/ui/Texto';
+import { useTema } from '../../../src/ui/tema';
 
 export default function Agenda() {
+  const { c } = useTema();
   const db = useSQLiteContext();
   const router = useRouter();
   const sesion = useSesion();
@@ -68,14 +70,14 @@ export default function Agenda() {
       <Aparece>
         <Hoja style={{ gap: espacios.m }}>
           <View className="flex-row items-center justify-between">
-            <Pressable onPress={() => moverSemana(-1)} accessibilityRole="button" accessibilityLabel="Semana anterior" className="w-[42px] h-[42px] rounded-[21px] bg-cian-suave items-center justify-center">
-              <Ionicons name="chevron-back" size={20} color={colores.oscuro} />
+            <Pressable onPress={() => moverSemana(-1)} accessibilityRole="button" accessibilityLabel="Semana anterior" className="w-[42px] h-[42px] rounded-[21px] bg-cian-suave dark:bg-noche-suave items-center justify-center">
+              <Ionicons name="chevron-back" size={20} color={c.marca} />
             </Pressable>
-            <Pressable onPress={() => moverSemana(0)} accessibilityRole="button" accessibilityLabel="Volver a esta semana" className="px-[16px] h-[38px] rounded-pildora border-[1.5px] border-borde-cian justify-center">
-              <Text className="text-[13.5px] font-extrabold text-oscuro">{lunes === inicioSemana(hoy) ? 'Esta semana' : 'Ir a hoy'}</Text>
+            <Pressable onPress={() => moverSemana(0)} accessibilityRole="button" accessibilityLabel="Volver a esta semana" className="px-[16px] h-[38px] rounded-pildora border-[1.5px] border-borde-cian dark:border-noche-borde justify-center">
+              <Text className="text-[13.5px] font-extrabold text-oscuro dark:text-noche-marca">{lunes === inicioSemana(hoy) ? 'Esta semana' : 'Ir a hoy'}</Text>
             </Pressable>
-            <Pressable onPress={() => moverSemana(1)} accessibilityRole="button" accessibilityLabel="Semana siguiente" className="w-[42px] h-[42px] rounded-[21px] bg-cian-suave items-center justify-center">
-              <Ionicons name="chevron-forward" size={20} color={colores.oscuro} />
+            <Pressable onPress={() => moverSemana(1)} accessibilityRole="button" accessibilityLabel="Semana siguiente" className="w-[42px] h-[42px] rounded-[21px] bg-cian-suave dark:bg-noche-suave items-center justify-center">
+              <Ionicons name="chevron-forward" size={20} color={c.marca} />
             </Pressable>
           </View>
           <View className="flex-row gap-[4px]">
@@ -90,10 +92,10 @@ export default function Agenda() {
                   accessibilityRole="button"
                   accessibilityState={{ selected: activo }}
                   accessibilityLabel={`${fechaConDia(f)}: ${d?.turnos ?? 0} turnos y ${d?.dosis ?? 0} dosis`}
-                  className={`flex-1 items-center py-[8px] rounded-campo gap-[2px] ${activo ? 'bg-secundario' : 'bg-fondo'} ${f === hoy && !activo ? 'border-[1.5px] border-primario' : ''}`}
+                  className={`flex-1 items-center py-[8px] rounded-campo gap-[2px] ${activo ? 'bg-secundario' : 'bg-fondo dark:bg-noche-fondo'} ${f === hoy && !activo ? 'border-[1.5px] border-primario' : ''}`}
                 >
-                  <Text className={`text-[11.5px] font-bold capitalize ${activo ? 'text-white' : 'text-gris'}`}>{diaCorto(f)}</Text>
-                  <Text className={`text-[18px] font-black ${activo ? 'text-white' : 'text-tinta'}`}>{Number(f.slice(8))}</Text>
+                  <Text className={`text-[11.5px] font-bold capitalize ${activo ? 'text-white' : 'text-gris dark:text-noche-gris'}`}>{diaCorto(f)}</Text>
+                  <Text className={`text-[18px] font-black ${activo ? 'text-white' : 'text-tinta dark:text-noche-tinta'}`}>{Number(f.slice(8))}</Text>
                   <View className="flex-row gap-[3px] h-[7px]">
                     {d?.turnos ? <View className="w-[7px] h-[7px] rounded-[4px]" style={{ backgroundColor: activo ? colores.blanco : colores.acento }} /> : null}
                     {d?.dosis ? <View className="w-[7px] h-[7px] rounded-[4px]" style={{ backgroundColor: activo ? colores.cianClaro : colores.secundario }} /> : null}
@@ -105,9 +107,9 @@ export default function Agenda() {
           </View>
           <View className="flex-row items-center gap-[5px] justify-center">
             <View className="w-[7px] h-[7px] rounded-[4px]" style={{ backgroundColor: colores.acento }} />
-            <Text className="text-[12px] text-gris">Turnos</Text>
+            <Text className="text-[12px] text-gris dark:text-noche-gris">Turnos</Text>
             <View className="w-[7px] h-[7px] rounded-[4px]" style={{ backgroundColor: colores.secundario, marginLeft: 10 }} />
-            <Text className="text-[12px] text-gris">Dosis que vencen</Text>
+            <Text className="text-[12px] text-gris dark:text-noche-gris">Dosis que vencen</Text>
           </View>
         </Hoja>
       </Aparece>

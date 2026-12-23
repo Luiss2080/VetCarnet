@@ -24,6 +24,7 @@ import { cerrarSesion, filtroTutor, useSesion, type Sesion } from '../../../src/
 import { marca, vacios } from '../../../src/ui/imagenes';
 import { colores, espacios } from '../../../src/ui/tokens';
 import { Text } from '../../../src/components/ui/Texto';
+import { useTema } from '../../../src/ui/tema';
 
 async function cargarInicio(db: SQLiteDatabase, filtro: number | null, hoy: string, sesion: Sesion | null) {
   const para = sesion ? destinatarios(sesion) : [];
@@ -115,15 +116,15 @@ export default function Inicio() {
               <View className="flex-row items-center gap-[12px]">
                 <Image source={marca.icono} style={estilos.logo} accessibilityIgnoresInvertColors />
                 <View style={{ flex: 1 }}>
-                  <Text className="text-[20px] font-black text-tinta" numberOfLines={1}>
+                  <Text className="text-[20px] font-black text-tinta dark:text-noche-tinta" numberOfLines={1}>
                     {datos.clinica.nombre}
                   </Text>
-                  <Text className="text-[13.5px] text-gris">{fechaConDia(hoy).replace(/^./, (c) => c.toUpperCase())}</Text>
+                  <Text className="text-[13.5px] text-gris dark:text-noche-gris">{fechaConDia(hoy).replace(/^./, (c) => c.toUpperCase())}</Text>
                 </View>
               </View>
               <View className="flex-row items-center gap-[12px]">
                 <Contador valor={deHoy.length + datos.turnosHoy.length} style={estilos.numero} accessibilityLabel={`${deHoy.length + datos.turnosHoy.length} pendientes para hoy`} />
-                <Text className="text-[15px] font-bold text-gris leading-[20px]">
+                <Text className="text-[15px] font-bold text-gris dark:text-noche-gris leading-[20px]">
                   dosis y turnos{'\n'}para hoy
                 </Text>
               </View>
@@ -250,12 +251,13 @@ export default function Inicio() {
 }
 
 function Pastilla({ icono, color, etiqueta, valor, onPress }: { icono: keyof typeof Ionicons.glyphMap; color: string; etiqueta: string; valor: number; onPress: () => void }) {
+  const { c } = useTema();
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${etiqueta}: ${valor}`} style={({ pressed }) => [estilos.pildora, pressed && { opacity: 0.8 }]}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${etiqueta}: ${valor}`} style={({ pressed }) => [estilos.pildora, { backgroundColor: c.fondo }, pressed && { opacity: 0.8 }]}>
       <Ionicons name={icono} size={20} color={color} />
       <View>
-        <Text className="text-[12px] text-gris">{etiqueta}</Text>
-        <Text className="text-[15px] font-extrabold text-tinta">{valor}</Text>
+        <Text className="text-[12px] text-gris dark:text-noche-gris">{etiqueta}</Text>
+        <Text className="text-[15px] font-extrabold text-tinta dark:text-noche-tinta">{valor}</Text>
       </View>
     </Pressable>
   );
@@ -265,6 +267,7 @@ type Datos = Awaited<ReturnType<typeof cargarInicio>>;
 
 /** Inicio del tutor: sus mascotas, la próxima dosis y sus turnos. */
 function VistaTutor({ datos, hoy }: { datos: Datos; hoy: string }) {
+  const { c } = useTema();
   const router = useRouter();
   const proxima = datos.pendientes[0];
   if (datos.mascotas.length === 0) {
@@ -285,25 +288,25 @@ function VistaTutor({ datos, hoy }: { datos: Datos; hoy: string }) {
           <View className="flex-row items-center gap-[12px]">
             <Image source={marca.icono} style={estilos.logo} accessibilityIgnoresInvertColors />
             <View style={{ flex: 1 }}>
-              <Text className="text-[20px] font-black text-tinta">Carnet de tus mascotas</Text>
-              <Text className="text-[13.5px] text-gris">Atendidas en {datos.clinica.nombre}</Text>
+              <Text className="text-[20px] font-black text-tinta dark:text-noche-tinta">Carnet de tus mascotas</Text>
+              <Text className="text-[13.5px] text-gris dark:text-noche-gris">Atendidas en {datos.clinica.nombre}</Text>
             </View>
           </View>
           {proxima ? (
-            <View className="flex-row items-center gap-[12px] bg-cian-suave rounded-boton p-[12px] border border-borde-cian">
-              <Miniatura tipo={proxima.tipo} tamano={56} fondo={colores.blanco} />
+            <View className="flex-row items-center gap-[12px] bg-cian-suave dark:bg-noche-suave rounded-boton p-[12px] border border-borde-cian dark:border-noche-borde">
+              <Miniatura tipo={proxima.tipo} tamano={56} fondo={c.superficie} />
               <View style={{ flex: 1 }}>
-                <Text className="text-[12px] font-extrabold text-oscuro uppercase tracking-[0.4px]">{proxima.proxima! < hoy ? 'Dosis vencida' : 'Próxima dosis'}</Text>
-                <Text className="text-[16px] font-extrabold text-tinta" numberOfLines={1}>
+                <Text className="text-[12px] font-extrabold text-oscuro dark:text-noche-marca uppercase tracking-[0.4px]">{proxima.proxima! < hoy ? 'Dosis vencida' : 'Próxima dosis'}</Text>
+                <Text className="text-[16px] font-extrabold text-tinta dark:text-noche-tinta" numberOfLines={1}>
                   {proxima.mascota}: {proxima.nombre}
                 </Text>
-                <Text className="text-[13.5px] text-gris">
+                <Text className="text-[13.5px] text-gris dark:text-noche-gris">
                   {relativo(proxima.proxima!, hoy)} · {fechaCorta(proxima.proxima)}
                 </Text>
               </View>
             </View>
           ) : (
-            <Text className="text-[13.5px] text-gris">Todas las vacunas están al día en los próximos 7 días.</Text>
+            <Text className="text-[13.5px] text-gris dark:text-noche-gris">Todas las vacunas están al día en los próximos 7 días.</Text>
           )}
         </Hoja>
       </Aparece>
@@ -362,6 +365,6 @@ function VistaTutor({ datos, hoy }: { datos: Datos; hoy: string }) {
 
 const estilos = StyleSheet.create({
   logo: { width: 56, height: 56, borderRadius: 16 },
-  numero: { fontSize: 52, fontWeight: '900', color: colores.tinta, letterSpacing: -1 },
-  pildora: { flexGrow: 1, flexBasis: 90, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colores.fondo, borderRadius: 999, paddingVertical: 9, paddingHorizontal: 12 },
+  numero: { fontSize: 52, fontWeight: '900', letterSpacing: -1 },
+  pildora: { flexGrow: 1, flexBasis: 90, flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 999, paddingVertical: 9, paddingHorizontal: 12 },
 });

@@ -9,6 +9,7 @@ import { alternarFavorito, idsFavoritos } from '../../../src/db/favoritos';
 import { listarMascotas } from '../../../src/db/mascotas';
 import { useDatos } from '../../../src/hooks/useDatos';
 import { useTanda } from '../../../src/hooks/useTanda';
+import { useTema } from '../../../src/ui/tema';
 import { estadoDosis } from '../../../src/lib/carnet';
 import { claveEspecie, ESPECIES, type Especie } from '../../../src/lib/catalogo';
 import { hoyISO } from '../../../src/lib/fechas';
@@ -23,6 +24,7 @@ type Estado = 'todas' | 'vencidas' | 'pronto' | 'favoritas';
 type Orden = 'nombre' | 'proxima' | 'tutor';
 
 export default function Mascotas() {
+  const { c } = useTema();
   const db = useSQLiteContext();
   const router = useRouter();
   const sesion = useSesion();
@@ -132,9 +134,9 @@ export default function Mascotas() {
                 accessibilityRole="radio"
                 accessibilityState={{ selected: estado === v }}
                 onPress={() => setEstado(v)}
-                style={[estilos.filtro, estado === v && (v === 'vencidas' ? estilos.filtroPeligro : estilos.filtroActivo)]}
+                style={[estilos.filtro, { backgroundColor: c.superficie, borderColor: c.linea }, estado === v && (v === 'vencidas' ? estilos.filtroPeligro : estilos.filtroActivo)]}
               >
-                <Text className={`text-[13px] font-bold ${estado === v ? 'text-white' : 'text-tinta'}`}>{t}</Text>
+                <Text className={`text-[13px] font-bold ${estado === v ? 'text-white' : 'text-tinta dark:text-noche-tinta'}`}>{t}</Text>
               </Pulsa>
             ))}
           </View>
@@ -149,11 +151,11 @@ export default function Mascotas() {
                     accessibilityState={{ selected: activa }}
                     accessibilityLabel={e.plural}
                     onPress={() => setEspecie(activa ? null : e.valor)}
-                    className={`rounded-pildora border-[1.5px] py-[4px] pl-[4px] pr-[12px] ${activa ? 'border-secundario bg-cian-suave' : 'border-linea bg-white'}`}
+                    className={`rounded-pildora border-[1.5px] py-[4px] pl-[4px] pr-[12px] ${activa ? 'border-secundario bg-cian-suave dark:bg-noche-suave' : 'border-linea dark:border-noche-linea bg-white dark:bg-noche-superficie'}`}
                   >
                     <View className="flex-row items-center gap-[6px]">
                       <Image source={imagenes[e.valor]} style={estilos.imagenEspecie} resizeMode="contain" />
-                      <Text className="text-[13px] font-bold text-tinta" style={activa && { color: colores.oscuro }}>{e.plural}</Text>
+                      <Text className="text-[13px] font-bold text-tinta dark:text-noche-tinta" style={activa && { color: c.marca }}>{e.plural}</Text>
                     </View>
                   </Pulsa>
                 );
