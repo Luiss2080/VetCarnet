@@ -168,8 +168,9 @@ export default function Notificaciones() {
 function FilaAviso({ a, onPress, onLeido, onBorrar }: { a: AvisoApp; onPress: () => void; onLeido: () => void; onBorrar: () => void }) {
   const hora = new Date(a.creado);
   return (
-    <Pulsa onPress={onPress} accessibilityLabel={`${a.leido ? '' : 'Sin leer. '}${a.titulo}. ${a.mensaje}`} style={estilos.fila}>
-      <View style={estilos.interior}>
+    <View style={estilos.interior}>
+      <Pulsa onPress={onPress} accessibilityLabel={`${a.leido ? '' : 'Sin leer. '}${a.titulo}. ${a.mensaje}`} style={estilos.fila}>
+        <View style={estilos.interior}>
         <View style={[estilos.icono, !a.leido && estilos.iconoNuevo]}>
           <Ionicons name={ICONOS[a.tipo] ?? 'notifications'} size={20} color={a.leido ? colores.gris : colores.blanco} />
         </View>
@@ -182,21 +183,22 @@ function FilaAviso({ a, onPress, onLeido, onBorrar }: { a: AvisoApp; onPress: ()
           </Text>
           <Text style={estilos.hora}>{`${String(hora.getHours()).padStart(2, '0')}:${String(hora.getMinutes()).padStart(2, '0')}`}</Text>
         </View>
-        {!a.leido ? <View style={estilos.punto} /> : null}
-        <AccionesFila
+          {!a.leido ? <View style={estilos.punto} /> : null}
+        </View>
+      </Pulsa>
+      <AccionesFila
           acciones={[
             { icono: a.leido ? 'mail-unread-outline' : 'mail-open-outline', texto: a.leido ? 'Marcar como no leído' : 'Marcar como leído', color: colores.secundario, onPress: onLeido },
             { icono: 'trash-outline', texto: 'Borrar aviso', color: colores.peligro, onPress: onBorrar },
           ]}
-        />
-      </View>
-    </Pulsa>
+      />
+    </View>
   );
 }
 
 const estilos = StyleSheet.create({
-  fila: { paddingVertical: espacios.m, paddingHorizontal: espacios.s },
-  interior: { flexDirection: 'row', alignItems: 'center', gap: espacios.m },
+  fila: { flex: 1, paddingVertical: espacios.m, paddingHorizontal: espacios.s },
+  interior: { flexDirection: 'row', alignItems: 'center', gap: espacios.m, paddingRight: espacios.xs },
   icono: { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: colores.fondo },
   iconoNuevo: { backgroundColor: colores.secundario },
   titulo: { fontSize: 15, fontWeight: '700', color: colores.tinta },
