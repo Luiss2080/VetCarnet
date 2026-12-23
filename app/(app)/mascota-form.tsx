@@ -4,7 +4,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { Aparece, BotonDegradado, Campo, Cargando, Chips, EncabezadoApp, Hoja, OpcionHoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
+import { Aparece, BotonDegradado, Campo, Cargando, Chips, EncabezadoApp, FilaCampos, Hoja, OpcionHoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { CampoFecha, Restringido, SelectorImagen } from '../../src/components/vet';
 import { crearMascotaConTutor, guardarMascota, homonimas, listarTutores, obtenerMascota } from '../../src/db/mascotas';
 import type { Tutor } from '../../src/db/tipos';
@@ -172,8 +172,10 @@ function FormularioMascota() {
               <TituloSeccion titulo="Tutor/a" subtitulo="Quién trae a la mascota" />
               {nuevoTutor ? (
                 <>
-                  <Campo etiqueta="Nombre del tutor" icono="person-outline" placeholder="Nombre y apellido" value={f.tutorNombre} onChangeText={set('tutorNombre')} error={errores.tutorNombre} autoCapitalize="words" />
-                  <Campo etiqueta="Teléfono (WhatsApp)" icono="call-outline" placeholder="70012345" value={f.tutorTelefono} onChangeText={set('tutorTelefono')} error={errores.tutorTelefono} keyboardType="phone-pad" ayuda="Para enviarle los recordatorios" />
+                  <FilaCampos>
+                    <Campo etiqueta="Nombre del tutor" icono="person-outline" placeholder="Nombre y apellido" value={f.tutorNombre} onChangeText={set('tutorNombre')} error={errores.tutorNombre} autoCapitalize="words" />
+                    <Campo etiqueta="Teléfono (WhatsApp)" icono="call-outline" placeholder="70012345" value={f.tutorTelefono} onChangeText={set('tutorTelefono')} error={errores.tutorTelefono} keyboardType="phone-pad" ayuda="Para enviarle los recordatorios" />
+                  </FilaCampos>
                   {tutores.length > 0 ? (
                     <OpcionHoja icono="people-outline" texto="Elegir un tutor que ya existe" detalle={`${tutores.length} en la clínica`} onPress={elegirTutor} variante="oscuro" />
                   ) : null}
@@ -197,7 +199,10 @@ function FormularioMascota() {
           <Aparece indice={1}>
             <Hoja relleno={espacios.xl} style={{ gap: espacios.l }}>
               <TituloSeccion titulo="Mascota" subtitulo="Los datos que aparecen en el carnet" />
-              <Campo etiqueta="Nombre" icono="paw-outline" placeholder="Toby" value={f.nombre} onChangeText={set('nombre')} error={errores.nombre} autoCapitalize="words" />
+              <FilaCampos>
+                <Campo etiqueta="Nombre" icono="paw-outline" placeholder="Toby" value={f.nombre} onChangeText={set('nombre')} error={errores.nombre} autoCapitalize="words" />
+                <Campo etiqueta="Raza" icono="ribbon-outline" placeholder="Mestizo, caniche, siamés…" value={f.raza} onChangeText={set('raza')} error={errores.raza} autoCapitalize="sentences" />
+              </FilaCampos>
               {iguales.length > 0 ? (
                 <View style={estilos.aviso} accessibilityLiveRegion="polite">
                   <Ionicons name="information-circle" size={18} color={colores.oscuro} />
@@ -215,7 +220,7 @@ function FormularioMascota() {
                 tamano={74}
                 opciones={ESPECIES.map((e) => ({ valor: e.valor, texto: e.texto, imagen: imagenes[e.valor] }))}
               />
-              <Campo etiqueta="Raza" icono="ribbon-outline" placeholder="Mestizo, caniche, siamés…" value={f.raza} onChangeText={set('raza')} error={errores.raza} autoCapitalize="sentences" />
+              <FilaCampos>
               <View style={{ gap: 6 }}>
                 <Text style={estilos.etiqueta}>Sexo</Text>
                 <Chips<Sexo>
@@ -226,6 +231,7 @@ function FormularioMascota() {
                 />
               </View>
               <CampoFecha etiqueta="Fecha de nacimiento" valor={f.nacimiento} onCambiar={set('nacimiento')} maximo={hoyISO()} opcional error={errores.nacimiento} ayuda="Aproximada si no se sabe; sirve para calcular la edad" icono="gift-outline" />
+              </FilaCampos>
               <View style={estilos.fila}>
                 <View style={{ flex: 1 }}>
                   <Campo etiqueta="Peso (kg)" icono="scale-outline" placeholder="12,5" value={f.peso} onChangeText={set('peso')} error={errores.peso} keyboardType="decimal-pad" />
