@@ -82,37 +82,37 @@ export default function Login() {
   }
 
   return (
-    <View style={estilos.raiz}>
+    <View className="flex-1 bg-white">
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
           <View>
             <ImagenAncha source={cabeceras.login} proporcion={cabeceras.proporcionLogin} accessibilityIgnoresInvertColors />
             <View
-              style={[estilos.marca, { top: top + espacios.xl }]}
+              className="absolute left-[20px] max-w-[50%]" style={{ top: top + espacios.xl }}
               accessible
               accessibilityRole="header"
               accessibilityLabel="VetCarnet. El carnet de vacunas de tus pacientes, siempre al día"
             >
-              <View style={estilos.filaMarca}>
+              <View className="flex-row items-center gap-[10px]">
                 <Image source={marca.icono} style={estilos.logo} />
-                <Text style={estilos.nombre}>
+                <Text className="text-[25px] font-black text-profundo -tracking-[0.5px]">
                   Vet<Text style={{ color: colores.primario }}>Carnet</Text>
                 </Text>
               </View>
-              <Text style={estilos.eslogan}>El carnet de vacunas de tus pacientes, siempre al día</Text>
+              <Text className="mt-[6px] text-[14px] font-bold text-tinta leading-[19px]">El carnet de vacunas de tus pacientes, siempre al día</Text>
             </View>
           </View>
 
-          <Aparece indice={1} style={estilos.tarjeta}>
+          <Aparece indice={1} className="-mt-[72px] mx-[16px]">
             <Hoja relleno={espacios.xxl} style={{ gap: espacios.l }}>
               <View>
-                <View style={estilos.filaTitulo}>
-                  <View style={estilos.barra} />
-                  <Text style={estilos.titulo} accessibilityRole="header">
+                <View className="flex-row items-center">
+                  <View className="w-[4px] h-[24px] rounded-[2px] bg-acento mr-[10px]" />
+                  <Text className="text-[24px] font-black text-tinta" accessibilityRole="header">
                     Iniciar sesión
                   </Text>
                 </View>
-                <Text style={estilos.subtitulo}>Entra a tu clínica o al carnet de tus mascotas</Text>
+                <Text className="mt-[4px] text-[14px] text-gris">Entra a tu clínica o al carnet de tus mascotas</Text>
               </View>
 
               <Campo
@@ -140,19 +140,19 @@ export default function Login() {
                 error={errores.clave}
               />
 
-              <View style={estilos.opciones}>
+              <View className="flex-row items-center justify-between flex-wrap gap-[8px]">
                 <Pressable
                   accessibilityRole="checkbox"
                   accessibilityState={{ checked: recordar }}
                   onPress={() => setRecordar((v) => !v)}
-                  style={estilos.recordar}
+                  className="flex-row items-center gap-[6px]"
                   hitSlop={6}
                 >
                   <Ionicons name={recordar ? 'checkbox' : 'square-outline'} size={22} color={colores.secundario} />
-                  <Text style={estilos.textoOpcion}>Recordarme</Text>
+                  <Text className="text-[14px] text-tinta">Recordarme</Text>
                 </Pressable>
                 <Pressable accessibilityRole="link" onPress={() => router.push('/recuperar')} hitSlop={6}>
-                  <Text style={estilos.enlace}>¿Olvidaste tu contraseña?</Text>
+                  <Text className="text-[14px] font-extrabold text-oscuro">¿Olvidaste tu contraseña?</Text>
                 </Pressable>
               </View>
 
@@ -168,34 +168,34 @@ export default function Login() {
 
               <BotonDegradado texto="Iniciar sesión" icono="log-in-outline" onPress={entrar} cargando={entrando} />
 
-              <View style={estilos.ventajas}>
+              <View className="flex-row flex-wrap justify-center gap-[8px]">
                 {VENTAJAS.map((v) => (
-                  <View key={v.texto} style={estilos.ventaja}>
+                  <View key={v.texto} className="flex-row items-center gap-[5px] px-[10px] py-[6px] rounded-pildora bg-cian-suave border border-borde-cian">
                     <Ionicons name={v.icono} size={15} color={colores.oscuro} />
-                    <Text style={estilos.textoVentaja}>{v.texto}</Text>
+                    <Text className="text-[12px] font-bold text-profundo">{v.texto}</Text>
                   </View>
                 ))}
               </View>
             </Hoja>
           </Aparece>
 
-          <View style={estilos.pie}>
-            <Text style={estilos.textoPie}>¿Tienes una veterinaria?</Text>
+          <View className="flex-row justify-center items-center mt-[20px] gap-[6px] flex-wrap">
+            <Text className="text-[14px] text-gris">¿Tienes una veterinaria?</Text>
             <Pressable accessibilityRole="button" onPress={() => router.push('/registro')} hitSlop={6}>
-              <Text style={estilos.enlace}>Crea tu clínica gratis</Text>
+              <Text className="text-[14px] font-extrabold text-oscuro">Crea tu clínica gratis</Text>
             </Pressable>
           </View>
           <View style={{ flex: 1 }} />
-          <View style={estilos.zonaPie}>
+          <View className="mt-[16px]">
             <ImagenAncha source={cabeceras.pieLogin} proporcion={cabeceras.proporcionPie} accessibilityIgnoresInvertColors />
             {/* Continúa el degradado del pie para que el lema y las redes queden sobre el fondo oscuro. */}
             <LinearGradient colors={['#014158', '#0196B5']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ height: 64 + bottom }} />
-            <View style={[estilos.sobrePie, { paddingBottom: bottom }]}>
-              <Text style={estilos.lemaPie}>Ninguna dosis se pasa de fecha</Text>
-              <Text style={estilos.notaPie}>Síguenos en redes</Text>
-              <View style={estilos.redes}>
+            <View className="absolute left-0 right-0 bottom-0 top-[64px] items-center justify-center gap-[6px]" style={{ paddingBottom: bottom }}>
+              <Text className="text-white text-[15px] font-extrabold tracking-[0.2px]">Ninguna dosis se pasa de fecha</Text>
+              <Text className="text-[rgba(255,255,255,0.85)] text-[12.5px]">Síguenos en redes</Text>
+              <View className="flex-row gap-[10px]">
                 {REDES.map((r) => (
-                  <Pressable key={r.id} onPress={() => abrirRed(r)} accessibilityRole="link" accessibilityLabel={r.etiqueta} style={estilos.red}>
+                  <Pressable key={r.id} onPress={() => abrirRed(r)} accessibilityRole="link" accessibilityLabel={r.etiqueta} className="w-[38px] h-[38px] rounded-[19px] bg-white items-center justify-center">
                     <FontAwesome6 name={r.icono} size={16} color={colores.oscuro} />
                   </Pressable>
                 ))}
@@ -209,40 +209,5 @@ export default function Login() {
 }
 
 const estilos = StyleSheet.create({
-  raiz: { flex: 1, backgroundColor: colores.blanco },
-  marca: { position: 'absolute', left: espacios.xl, maxWidth: '50%' },
-  filaMarca: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   logo: { width: 46, height: 46, borderRadius: 13 },
-  nombre: { fontSize: 25, fontWeight: '900', color: colores.profundo, letterSpacing: -0.5 },
-  eslogan: { marginTop: 6, fontSize: 14, fontWeight: '700', color: colores.tinta, lineHeight: 19 },
-  tarjeta: { marginTop: -72, marginHorizontal: espacios.l },
-  filaTitulo: { flexDirection: 'row', alignItems: 'center' },
-  barra: { width: 4, height: 24, borderRadius: 2, backgroundColor: colores.acento, marginRight: 10 },
-  titulo: { fontSize: 24, fontWeight: '900', color: colores.tinta },
-  subtitulo: { marginTop: 4, fontSize: 14, color: colores.gris },
-  opciones: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 },
-  recordar: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  textoOpcion: { fontSize: 14, color: colores.tinta },
-  enlace: { fontSize: 14, fontWeight: '800', color: colores.oscuro },
-  ventajas: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 },
-  ventaja: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 999,
-    backgroundColor: colores.cianSuave,
-    borderWidth: 1,
-    borderColor: colores.bordeCian,
-  },
-  textoVentaja: { fontSize: 12, fontWeight: '700', color: colores.profundo },
-  pie: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', marginTop: espacios.xl, gap: 6, flexWrap: 'wrap' },
-  textoPie: { fontSize: 14, color: colores.gris },
-  zonaPie: { marginTop: espacios.l },
-  sobrePie: { position: 'absolute', left: 0, right: 0, bottom: 0, top: 64, alignItems: 'center', justifyContent: 'center', gap: 6 },
-  lemaPie: { color: colores.blanco, fontSize: 15, fontWeight: '800', letterSpacing: 0.2 },
-  notaPie: { color: 'rgba(255,255,255,0.85)', fontSize: 12.5 },
-  redes: { flexDirection: 'row', gap: 10 },
-  red: { width: 38, height: 38, borderRadius: 19, backgroundColor: colores.blanco, alignItems: 'center', justifyContent: 'center' },
 });
