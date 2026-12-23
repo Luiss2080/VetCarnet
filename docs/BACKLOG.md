@@ -28,6 +28,10 @@ Total: **42 tareas**, ~197.5 horas.
 
 ## 3. Issues
 
+> **Estado:** fases 1 a 3 hechas, salvo las tareas de servidor (`F3-T4`, `F3-T10`) y las verificaciones en un
+> teléfono real (`F2-T5`, `F2-T10`, `F2-T15`, `F3-T6`, `F3-T12`). De la fase 4 están hechas `F4-T1` (datos de
+> ejemplo) y `F4-T2` (respaldo y restauración); el resto sigue pendiente.
+
 ### Fase 1 — Completar la base
 
 | ID | Título | Historia | Etiqueta | Prioridad | Horas |
