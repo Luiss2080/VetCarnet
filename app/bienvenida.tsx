@@ -47,12 +47,12 @@ export default function Bienvenida() {
 
   const anchoImagen = Math.min(ancho - espacios.xxl * 2, tablet ? 560 : 420);
   return (
-    <View style={estilos.raiz}>
+    <View className="flex-1 bg-fondo">
       <LinearGradient colors={[colores.profundo, colores.oscuro, colores.fondo]} locations={[0, 0.42, 0.75]} style={StyleSheet.absoluteFill} />
-      <View style={[estilos.arriba, { paddingTop: top + espacios.m }]}>
-        <Text style={estilos.marca}>VetCarnet</Text>
-        <Pressable onPress={terminar} accessibilityRole="button" hitSlop={10} style={estilos.saltar}>
-          <Text style={estilos.textoSaltar}>Saltar</Text>
+      <View className="flex-row items-center justify-between px-[20px]" style={{ paddingTop: top + espacios.m }}>
+        <Text className="text-white text-[20px] font-black">VetCarnet</Text>
+        <Pressable onPress={terminar} accessibilityRole="button" hitSlop={10} className="py-[8px] px-[16px] rounded-pildora bg-[rgba(255,255,255,0.18)]">
+          <Text className="text-white font-extrabold text-[14px]">Saltar</Text>
         </Pressable>
       </View>
       <Animated.ScrollView
@@ -68,27 +68,27 @@ export default function Bienvenida() {
           const escala = reducir ? 1 : x.interpolate({ inputRange: rango, outputRange: [0.85, 1, 0.85], extrapolate: 'clamp' });
           const opacidad = reducir ? 1 : x.interpolate({ inputRange: rango, outputRange: [0.2, 1, 0.2], extrapolate: 'clamp' });
           return (
-            <View key={p.titulo} style={[estilos.pagina, { width: ancho }]}>
+            <View key={p.titulo} className="items-center justify-center px-[24px] gap-[24px]" style={{ width: ancho }}>
               <Animated.View style={{ transform: [{ scale: escala }], opacity: opacidad }}>
                 <Image source={bienvenida[i]} style={{ width: anchoImagen, height: anchoImagen / proporcionBienvenida }} resizeMode="contain" accessibilityIgnoresInvertColors />
               </Animated.View>
-              <View style={[estilos.textos, { maxWidth: 520 }]}>
-                <Text style={estilos.titulo} accessibilityRole="header">
+              <View className="items-center gap-[8px] bg-white rounded-tarjeta p-[20px] self-stretch" style={[estilos.textos, { maxWidth: 520 }]}>
+                <Text className="text-[23px] font-black text-tinta text-center" accessibilityRole="header">
                   {p.titulo}
                 </Text>
-                <Text style={estilos.texto}>{p.texto}</Text>
+                <Text className="text-[15px] text-gris text-center leading-[22px]">{p.texto}</Text>
               </View>
             </View>
           );
         })}
       </Animated.ScrollView>
-      <View style={[estilos.abajo, { paddingBottom: bottom + espacios.xl }]}>
-        <View style={estilos.puntos} accessibilityLabel={`Paso ${paso + 1} de ${PASOS.length}`}>
+      <View className="px-[24px] gap-[16px] items-center" style={{ paddingBottom: bottom + espacios.xl }}>
+        <View className="flex-row gap-[8px] items-center" accessibilityLabel={`Paso ${paso + 1} de ${PASOS.length}`}>
           {PASOS.map((p, i) => {
             const ancho1 = reducir || Platform.OS === 'web' ? (i === paso ? 28 : 10) : x.interpolate({ inputRange: [(i - 1) * ancho, i * ancho, (i + 1) * ancho], outputRange: [10, 28, 10], extrapolate: 'clamp' });
             return (
               <Pressable key={p.titulo} onPress={() => ir(i)} accessibilityRole="button" accessibilityLabel={`Ir al paso ${i + 1}`} hitSlop={6}>
-                <Animated.View style={[estilos.punto, { width: ancho1 }, i === paso && estilos.puntoActivo]} />
+                <Animated.View className={`h-[10px] rounded-[5px] ${i === paso ? 'bg-acento' : 'bg-borde-cian'}`} style={{ width: ancho1 }} />
               </Pressable>
             );
           })}
@@ -98,7 +98,7 @@ export default function Bienvenida() {
           icono={paso === PASOS.length - 1 ? 'checkmark-circle-outline' : 'arrow-forward'}
           variante={paso === PASOS.length - 1 ? 'acento' : 'marca'}
           onPress={() => (paso === PASOS.length - 1 ? terminar() : ir(paso + 1))}
-          style={estilos.boton}
+          className="self-stretch max-w-[520px] w-full" style={estilos.boton}
         />
       </View>
     </View>
@@ -106,18 +106,6 @@ export default function Bienvenida() {
 }
 
 const estilos = StyleSheet.create({
-  raiz: { flex: 1, backgroundColor: colores.fondo },
-  arriba: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: espacios.xl },
-  marca: { color: colores.blanco, fontSize: 20, fontWeight: '900' },
-  saltar: { paddingVertical: 8, paddingHorizontal: 16, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.18)' },
-  textoSaltar: { color: colores.blanco, fontWeight: '800', fontSize: 14 },
-  pagina: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: espacios.xxl, gap: espacios.xxl },
-  textos: { alignItems: 'center', gap: espacios.s, backgroundColor: colores.blanco, borderRadius: 24, padding: espacios.xl, alignSelf: 'stretch', marginHorizontal: 'auto' as never },
-  titulo: { fontSize: 23, fontWeight: '900', color: colores.tinta, textAlign: 'center' },
-  texto: { fontSize: 15, color: colores.gris, textAlign: 'center', lineHeight: 22 },
-  abajo: { paddingHorizontal: espacios.xxl, gap: espacios.l, alignItems: 'center' },
-  puntos: { flexDirection: 'row', gap: 8, alignItems: 'center' },
-  punto: { height: 10, borderRadius: 5, backgroundColor: colores.bordeCian },
-  puntoActivo: { backgroundColor: colores.acento },
-  boton: { alignSelf: 'stretch', maxWidth: 520, width: '100%', marginHorizontal: 'auto' as never },
+  textos: { marginHorizontal: 'auto' as never },
+  boton: { marginHorizontal: 'auto' as never },
 });
