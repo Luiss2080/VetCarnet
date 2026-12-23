@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
 
-import { Aparece, Aviso, BotonContorno, BotonDegradado, Campo, Cargando, EncabezadoApp, Hoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
+import { Aparece, Aviso, BotonContorno, BotonDegradado, Campo, Cargando, EncabezadoApp, FilaCampos, Hoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { CampoFecha, Restringido } from '../../src/components/vet';
 import { obtenerMascota } from '../../src/db/mascotas';
 import { borrarVisita, guardarVisita, obtenerVisita } from '../../src/db/visitas';
@@ -122,17 +122,23 @@ function FormularioVisita() {
           <Aparece>
             <Hoja relleno={espacios.xl} style={{ gap: espacios.l }}>
               <TituloSeccion titulo="Consulta" subtitulo="Motivo, diagnóstico y tratamiento" />
-              <CampoFecha etiqueta="Fecha" valor={f.fecha} onCambiar={set('fecha')} maximo={hoyISO()} error={errores.fecha} />
-              <Campo etiqueta="Motivo" icono="help-buoy-outline" placeholder="Control anual, vómitos, cojera…" value={f.motivo} onChangeText={set('motivo')} error={errores.motivo} autoCapitalize="sentences" />
-              <Campo etiqueta="Diagnóstico" icono="pulse-outline" placeholder="Opcional" value={f.diagnostico} onChangeText={set('diagnostico')} error={errores.diagnostico} autoCapitalize="sentences" />
-              <Campo etiqueta="Tratamiento" icono="medical-outline" placeholder="Medicación, dosis y días" value={f.tratamiento} onChangeText={set('tratamiento')} error={errores.tratamiento} multiline />
+              <FilaCampos>
+                <CampoFecha etiqueta="Fecha" valor={f.fecha} onCambiar={set('fecha')} maximo={hoyISO()} error={errores.fecha} />
+                <Campo etiqueta="Motivo" icono="help-buoy-outline" placeholder="Control anual, vómitos, cojera…" value={f.motivo} onChangeText={set('motivo')} error={errores.motivo} autoCapitalize="sentences" />
+              </FilaCampos>
+              <FilaCampos>
+                <Campo etiqueta="Diagnóstico" icono="pulse-outline" placeholder="Opcional" value={f.diagnostico} onChangeText={set('diagnostico')} error={errores.diagnostico} autoCapitalize="sentences" />
+                <Campo etiqueta="Tratamiento" icono="medical-outline" placeholder="Medicación, dosis y días" value={f.tratamiento} onChangeText={set('tratamiento')} error={errores.tratamiento} multiline />
+              </FilaCampos>
             </Hoja>
           </Aparece>
           <Aparece indice={1}>
             <Hoja relleno={espacios.xl} style={{ gap: espacios.l }}>
               <TituloSeccion titulo="Cobro y control" />
-              <Campo etiqueta="Costo (Bs)" icono="cash-outline" placeholder="150" value={f.costo} onChangeText={set('costo')} error={errores.costo} keyboardType="decimal-pad" ayuda="Escribe 0 si no se cobró" />
-              <Campo etiqueta="Peso (kg)" icono="scale-outline" placeholder="Opcional" value={f.peso} onChangeText={set('peso')} error={errores.peso} keyboardType="decimal-pad" ayuda="Actualiza el peso de la ficha" />
+              <FilaCampos>
+                <Campo etiqueta="Costo (Bs)" icono="cash-outline" placeholder="150" value={f.costo} onChangeText={set('costo')} error={errores.costo} keyboardType="decimal-pad" ayuda="Escribe 0 si no se cobró" />
+                <Campo etiqueta="Peso (kg)" icono="scale-outline" placeholder="Opcional" value={f.peso} onChangeText={set('peso')} error={errores.peso} keyboardType="decimal-pad" ayuda="Actualiza el peso de la ficha" />
+              </FilaCampos>
             </Hoja>
           </Aparece>
           {editando && borra ? (
