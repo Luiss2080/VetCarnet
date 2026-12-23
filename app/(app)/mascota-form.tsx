@@ -91,7 +91,11 @@ function FormularioMascota() {
 
   const hayCambios = !!inicial && JSON.stringify(f) !== JSON.stringify(inicial);
   const { permitirSalida } = useAvisoCambios(hayCambios && !guardando);
-  const set = (k: keyof FormMascota) => (v: string) => setF((p) => ({ ...p, [k]: v }));
+  // Al corregir un campo, su error se borra.
+  const set = (k: keyof FormMascota) => (v: string) => {
+    setErrores((e) => ({ ...e, [k]: undefined }));
+    setF((p) => ({ ...p, [k]: v }));
+  };
   const tutor = useMemo(() => tutores.find((t) => String(t.id) === f.tutorId), [tutores, f.tutorId]);
 
   function elegirTutor() {
@@ -208,7 +212,7 @@ function FormularioMascota() {
                 valor={f.especie as Especie | ''}
                 onCambiar={set('especie')}
                 error={errores.especie}
-                tamano={84}
+                tamano={74}
                 opciones={ESPECIES.map((e) => ({ valor: e.valor, texto: e.texto, imagen: imagenes[e.valor] }))}
               />
               <Campo etiqueta="Raza" icono="ribbon-outline" placeholder="Mestizo, caniche, siamés…" value={f.raza} onChangeText={set('raza')} error={errores.raza} autoCapitalize="sentences" />
