@@ -90,17 +90,17 @@ function Clinica() {
             <Hoja relleno={espacios.xl} style={{ gap: espacios.l }}>
               <TituloSeccion titulo="Mensaje de recordatorio" subtitulo="Usa {tutor}, {mascota}, {vacuna}, {fecha} y {clinica}" />
               <Campo etiqueta="Plantilla" icono="chatbubble-ellipses-outline" value={f.plantilla} onChangeText={set('plantilla')} error={errores.plantilla} multiline />
-              <View style={estilos.vista}>
-                <Text style={estilos.etiqueta}>Así lo recibe el tutor</Text>
-                <Text style={estilos.mensaje}>{vista}</Text>
+              <View className="bg-[#DCFCE7] rounded-campo p-[12px] gap-[4px]">
+                <Text className="text-[11.5px] font-extrabold text-exito-oscuro uppercase tracking-[0.4px]">Así lo recibe el tutor</Text>
+                <Text className="text-[14px] text-tinta leading-[20px]">{vista}</Text>
               </View>
             </Hoja>
           </Aparece>
           <Aparece indice={2}>
             <Hoja relleno={espacios.xl} style={estilos.fila}>
               <View style={{ flex: 1 }}>
-                <Text style={estilos.titulo}>Avisos en el teléfono</Text>
-                <Text style={estilos.gris}>Un aviso a las 9:00 del día anterior a cada dosis</Text>
+                <Text className="text-[15.5px] font-extrabold text-tinta">Avisos en el teléfono</Text>
+                <Text className="text-[13px] text-gris">Un aviso a las 9:00 del día anterior a cada dosis</Text>
               </View>
               <Switch
                 value={f.avisos}
@@ -118,10 +118,5 @@ function Clinica() {
 }
 
 const estilos = StyleSheet.create({
-  vista: { backgroundColor: '#DCFCE7', borderRadius: 16, padding: espacios.m, gap: 4 },
-  etiqueta: { fontSize: 11.5, fontWeight: '800', color: colores.exitoOscuro, textTransform: 'uppercase', letterSpacing: 0.4 },
-  mensaje: { fontSize: 14, color: colores.tinta, lineHeight: 20 },
   fila: { flexDirection: 'row', alignItems: 'center', gap: espacios.m },
-  titulo: { fontSize: 15.5, fontWeight: '800', color: colores.tinta },
-  gris: { fontSize: 13, color: colores.gris },
 });
