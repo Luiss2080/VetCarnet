@@ -4,8 +4,7 @@ import { Animated, Image, Modal, Platform, Pressable, ScrollView, StyleSheet, Te
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useEscalaTexto } from '../../lib/preferencias';
-import { ANCHO_HOJA } from '../../ui/responsivo';
-import { colores, espacios, radios } from '../../ui/tokens';
+import { colores, espacios } from '../../ui/tokens';
 import { IconoMarca, type VarianteIcono } from './IconoMarca';
 import { useReducirMovimiento } from './movimiento';
 import { Pulsa } from './Pulsa';
@@ -32,22 +31,22 @@ export function OpcionHoja({ icono, texto, detalle, onPress, peligro, imagen, va
   const cuerpo = (
     <>
       {peligro ? (
-        <View style={estilos.iconoPeligro}>
+        <View className="w-[44px] h-[44px] rounded-icono bg-peligro-claro items-center justify-center">
           <Ionicons name={icono} size={22} color={colores.peligro} />
         </View>
       ) : imagen ? (
-        <View style={estilos.cajaImagen}>
+        <View className="w-[52px] h-[52px] rounded-icono bg-cian-suave items-center justify-center">
           <Image source={imagen} style={estilos.imagen} resizeMode="contain" accessibilityIgnoresInvertColors />
         </View>
       ) : (
         <IconoMarca icono={icono} tamano={44} variante={variante} />
       )}
-      <View style={estilos.textos}>
-        <Text style={[estilos.texto, { fontSize: 15.5 * escala }, peligro && { color: colores.peligro }]} numberOfLines={1}>
+      <View className="flex-1 ml-[12px] mr-[8px]">
+        <Text className="text-[15.5px] font-extrabold text-tinta" style={[{ fontSize: 15.5 * escala }, peligro && { color: colores.peligro }]} numberOfLines={1}>
           {texto}
         </Text>
         {detalle ? (
-          <Text style={[estilos.detalle, { fontSize: 13 * escala }]} numberOfLines={2}>
+          <Text className="text-[13px] text-gris mt-[2px]" style={{ fontSize: 13 * escala }} numberOfLines={2}>
             {detalle}
           </Text>
         ) : null}
@@ -59,13 +58,13 @@ export function OpcionHoja({ icono, texto, detalle, onPress, peligro, imagen, va
       ) : null)}
     </>
   );
-  if (!onPress) return <View style={estilos.opcion}>{cuerpo}</View>;
+  if (!onPress) return <View className="flex-row items-center min-h-[60px] py-[8px]">{cuerpo}</View>;
   return (
     <Pulsa
       onPress={onPress}
       accessibilityLabel={detalle ? `${texto}. ${detalle}` : texto}
       accessibilityState={marcada !== undefined ? { selected: marcada } : undefined}
-      style={estilos.opcion}
+      className="flex-row items-center min-h-[60px] py-[8px]"
     >
       {cuerpo}
     </Pulsa>
@@ -74,7 +73,7 @@ export function OpcionHoja({ icono, texto, detalle, onPress, peligro, imagen, va
 
 /** Separador fino entre opciones dentro de una hoja. */
 export function Separador() {
-  return <View style={estilos.separador} />;
+  return <View className="h-[1px] bg-linea ml-[56px]" />;
 }
 
 type PropsBase = {
@@ -111,22 +110,22 @@ export function HojaBase({ visible, titulo, onCerrar, children, textoCerrar = 'C
   if (!montada) return null;
   return (
     <Modal visible transparent animationType="none" onRequestClose={onCerrar}>
-      <View style={estilos.contenedor}>
-        <Animated.View style={[estilos.velo, { opacity: y.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }) }]}>
+      <View className="flex-1 justify-end">
+        <Animated.View className="absolute top-0 left-0 right-0 bottom-0 bg-[rgba(15,23,42,0.45)]" style={{ opacity: y.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }) }}>
           <Pressable style={StyleSheet.absoluteFill} onPress={onCerrar} accessibilityLabel="Cerrar" accessibilityRole="button" />
         </Animated.View>
         <Animated.View
           accessibilityViewIsModal
-          style={[estilos.hoja, { paddingBottom: bottom + espacios.l, transform: [{ translateY: y.interpolate({ inputRange: [0, 1], outputRange: [0, 600] }) }] }]}
+          className="w-full max-w-[560px] self-center max-h-[92%] bg-white rounded-tl-[24px] rounded-tr-[24px] px-[20px] pt-[12px]" style={{ paddingBottom: bottom + espacios.l, transform: [{ translateY: y.interpolate({ inputRange: [0, 1], outputRange: [0, 600] }) }] }}
         >
-          <View style={estilos.asa} />
-          <Text accessibilityRole="header" style={estilos.titulo}>
+          <View className="self-center w-[44px] h-[5px] rounded-[3px] bg-linea" />
+          <Text accessibilityRole="header" className="text-[18px] font-extrabold text-tinta my-[16px]">
             {titulo}
           </Text>
           {children}
           {textoCerrar ? (
-            <Pressable accessibilityRole="button" onPress={onCerrar} style={estilos.cancelar}>
-              <Text style={estilos.textoCancelar}>{textoCerrar}</Text>
+            <Pressable accessibilityRole="button" onPress={onCerrar} className="mt-[12px] items-center py-[14px]">
+              <Text className="text-[15px] font-extrabold text-secundario">{textoCerrar}</Text>
             </Pressable>
           ) : null}
         </Animated.View>
@@ -163,29 +162,5 @@ export function HojaApp({ visible, titulo, opciones, onCerrar }: Props) {
 }
 
 const estilos = StyleSheet.create({
-  contenedor: { flex: 1, justifyContent: 'flex-end' },
-  velo: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(15,23,42,0.45)' },
-  hoja: {
-    width: '100%',
-    maxWidth: ANCHO_HOJA,
-    alignSelf: 'center',
-    maxHeight: '92%',
-    backgroundColor: colores.blanco,
-    borderTopLeftRadius: radios.tarjeta,
-    borderTopRightRadius: radios.tarjeta,
-    paddingHorizontal: espacios.xl,
-    paddingTop: espacios.m,
-  },
-  asa: { alignSelf: 'center', width: 44, height: 5, borderRadius: 3, backgroundColor: colores.linea },
-  titulo: { fontSize: 18, fontWeight: '800', color: colores.tinta, marginVertical: espacios.l },
-  opcion: { flexDirection: 'row', alignItems: 'center', minHeight: 60, paddingVertical: espacios.s },
-  iconoPeligro: { width: 44, height: 44, borderRadius: 14, backgroundColor: '#FEE2E2', alignItems: 'center', justifyContent: 'center' },
-  cajaImagen: { width: 52, height: 52, borderRadius: radios.icono, backgroundColor: colores.cianSuave, alignItems: 'center', justifyContent: 'center' },
   imagen: { width: 46, height: 46 },
-  textos: { flex: 1, marginLeft: espacios.m, marginRight: espacios.s },
-  texto: { fontSize: 15.5, fontWeight: '800', color: colores.tinta },
-  detalle: { fontSize: 13, color: colores.gris, marginTop: 2 },
-  separador: { height: 1, backgroundColor: colores.linea, marginLeft: 56 },
-  cancelar: { marginTop: espacios.m, alignItems: 'center', paddingVertical: 14 },
-  textoCancelar: { fontSize: 15, fontWeight: '800', color: colores.secundario },
 });
