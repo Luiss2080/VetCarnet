@@ -82,11 +82,10 @@ function FormularioMascota() {
   // RP-01: dos mascotas pueden llamarse igual; se avisa sin impedirlo.
   useEffect(() => {
     const nombre = f.nombre.trim();
-    if (nombre.length < 2) {
-      setIguales([]);
-      return;
-    }
-    const t = setTimeout(() => homonimas(db, nombre, editando ?? undefined).then(setIguales).catch(() => undefined), 250);
+    const t = setTimeout(() => {
+      if (nombre.length < 2) setIguales([]);
+      else homonimas(db, nombre, editando ?? undefined).then(setIguales).catch(() => undefined);
+    }, 250);
     return () => clearTimeout(t);
   }, [db, f.nombre, editando]);
 
