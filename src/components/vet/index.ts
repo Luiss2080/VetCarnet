@@ -6,3 +6,4 @@ export { Miniatura } from './Miniatura';
 export { SelectorImagen } from './SelectorImagen';
 export type { OpcionImagen } from './SelectorImagen';
 export { Restringido } from './Restringido';
+export { ChipReclamo } from './ChipReclamo';
