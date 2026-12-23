@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { Image, Linking, StyleSheet, Text, View } from 'react-native';
+import { Image, Linking, Text, View } from 'react-native';
 
 import { Acordeon, Aparece, Buscador, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Rejilla, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { datosClinica } from '../../src/db/ajustes';
@@ -12,7 +12,7 @@ import { volver } from '../../src/lib/navegacion';
 import { useSesion } from '../../src/lib/sesion';
 import { coincide } from '../../src/lib/texto';
 import { vacios } from '../../src/ui/imagenes';
-import { colores, espacios } from '../../src/ui/tokens';
+import { espacios } from '../../src/ui/tokens';
 
 export default function Ayuda() {
   const db = useSQLiteContext();
@@ -40,8 +40,8 @@ export default function Ayuda() {
       <Aparece>
         <Hoja relleno={espacios.xl} style={{ alignItems: 'center', gap: espacios.s }}>
           <Image source={vacios.ayuda} style={{ width: 150, height: 150 }} resizeMode="contain" accessibilityIgnoresInvertColors />
-          <Text style={estilos.titulo}>¿En qué te ayudamos?</Text>
-          <Text style={estilos.gris}>Busca tu duda o escríbenos.</Text>
+          <Text className="text-[20px] font-black text-tinta">¿En qué te ayudamos?</Text>
+          <Text className="text-[14px] text-gris text-center">Busca tu duda o escríbenos.</Text>
           <View style={{ alignSelf: 'stretch', marginTop: espacios.s }}>
             <Buscador valor={busqueda} onCambiar={setBusqueda} placeholder="Buscar en las preguntas" />
           </View>
@@ -56,7 +56,7 @@ export default function Ayuda() {
           <Aparece indice={2}>
             <Hoja relleno={espacios.l}>
               {preguntas.length === 0 ? (
-                <Text style={estilos.gris}>Ninguna pregunta coincide. Escríbenos desde Reclamos y sugerencias.</Text>
+                <Text className="text-[14px] text-gris text-center">Ninguna pregunta coincide. Escríbenos desde Reclamos y sugerencias.</Text>
               ) : (
                 preguntas.map((p, i) => (
                   <View key={p.pregunta}>
@@ -103,8 +103,3 @@ export default function Ayuda() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  titulo: { fontSize: 20, fontWeight: '900', color: colores.tinta },
-  gris: { fontSize: 14, color: colores.gris, textAlign: 'center' },
-});
