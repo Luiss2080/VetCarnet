@@ -41,10 +41,10 @@ export function DialogoApp({
         <Hoja style={estilos.hoja} relleno={espacios.xxl}>
           <View className="items-center" accessibilityViewIsModal>
             <IconoMarca icono={icono} tamano={60} variante={peligro ? 'peligro' : variante} />
-            <Text accessibilityRole="header" className="mt-[12px] text-[19px] font-extrabold text-tinta text-center">
+            <Text accessibilityRole="header" className="mt-[12px] text-[19px] font-extrabold text-tinta dark:text-noche-tinta text-center">
               {titulo}
             </Text>
-            {mensaje ? <Text className="mt-[8px] text-[15px] text-gris text-center leading-[21px]">{mensaje}</Text> : null}
+            {mensaje ? <Text className="mt-[8px] text-[15px] text-gris dark:text-noche-gris text-center leading-[21px]">{mensaje}</Text> : null}
           </View>
           <BotonDegradado texto={textoAceptar} onPress={onAceptar} className="mt-[20px]" variante={peligro ? 'peligro' : 'marca'} />
           {textoCancelar && onCancelar ? (

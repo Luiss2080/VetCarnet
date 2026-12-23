@@ -19,7 +19,7 @@ export function Esqueleto({ ancho = '100%', alto = 14, radio = 8, style }: Props
     return () => bucle.stop();
   }, [reducir, x]);
   return (
-    <View className="bg-linea overflow-hidden" style={[{ width: ancho, height: alto, borderRadius: radio }, style]}>
+    <View className="bg-linea dark:bg-noche-linea overflow-hidden" style={[{ width: ancho, height: alto, borderRadius: radio }, style]}>
       {reducir ? null : (
         <Animated.View style={[StyleSheet.absoluteFill, { transform: [{ translateX: x.interpolate({ inputRange: [0, 1], outputRange: [-220, 420] }) }] }]}>
           <LinearGradient colors={['rgba(255,255,255,0)', 'rgba(255,255,255,0.75)', 'rgba(255,255,255,0)']} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} className="w-[200px] h-full" />

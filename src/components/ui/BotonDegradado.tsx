@@ -5,6 +5,7 @@ import { colores, degradados, radios } from '../../ui/tokens';
 import { FondoDegradado } from './FondoDegradado';
 import { Pulsa } from './Pulsa';
 import { Text } from './Texto';
+import { useTema } from '../../ui/tema';
 
 type Props = {
   texto: string;
@@ -59,14 +60,15 @@ type PropsContorno = {
 
 /** Botón secundario en píldora con borde. */
 export function BotonContorno({ texto, onPress, icono, deshabilitado, style, peligro, className }: PropsContorno) {
-  const color = peligro ? colores.peligro : colores.secundario;
+  const { c, oscuro } = useTema();
+  const color = peligro ? (oscuro ? c.peligro : colores.peligro) : oscuro ? c.marca : colores.secundario;
   return (
     <Pulsa
       onPress={onPress}
       disabled={deshabilitado}
       accessibilityLabel={texto}
       accessibilityState={{ disabled: !!deshabilitado }}
-      className={`h-[54px] rounded-pildora border-[1.5px] justify-center ${deshabilitado ? 'opacity-[0.55]' : ''} ${className ?? ''}`} style={[{ borderColor: peligro ? '#FECACA' : colores.bordeCian, backgroundColor: peligro ? '#FEF2F2' : colores.blanco }, style]}
+      className={`h-[54px] rounded-pildora border-[1.5px] justify-center ${deshabilitado ? 'opacity-[0.55]' : ''} ${className ?? ''}`} style={[{ borderColor: peligro ? (oscuro ? '#6B2A30' : '#FECACA') : c.borde, backgroundColor: peligro ? (oscuro ? '#3B1A1E' : '#FEF2F2') : c.superficie }, style]}
     >
       <View className="flex-row items-center justify-center px-[16px]">
         {icono ? <Ionicons name={icono} size={20} color={color} style={estilos.icono} /> : null}

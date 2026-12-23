@@ -4,6 +4,7 @@ import { Platform, Pressable, StyleSheet, View, type TextInputProps } from 'reac
 
 import { colores, radios } from '../../ui/tokens';
 import { Text, TextInput } from './Texto';
+import { useTema } from '../../ui/tema';
 
 type Props = TextInputProps & {
   etiqueta: string;
@@ -19,20 +20,21 @@ type Props = TextInputProps & {
 
 /** Campo en píldora con ícono en círculo, etiqueta y mensaje de error junto al campo. */
 export function Campo({ etiqueta, icono, error, secreto, ayuda, derecha, style, ...resto }: Props) {
+  const { c, oscuro } = useTema();
   const [visible, setVisible] = useState(false);
   const [enfocado, setEnfocado] = useState(false);
-  const borde = error ? colores.peligro : enfocado ? colores.secundario : colores.linea;
+  const borde = error ? colores.peligro : enfocado ? colores.secundario : c.linea;
 
   return (
     <View className="gap-[6px]">
-      <Text className="text-[13px] font-bold text-tinta ml-[4px]">{etiqueta}</Text>
-      <View style={[estilos.caja, resto.multiline && estilos.cajaVarias, { borderColor: borde }]}>
-        <View className="w-[40px] h-[40px] rounded-[20px] bg-cian-claro items-center justify-center" style={error ? { backgroundColor: '#FEE2E2' } : null}>
+      <Text className="text-[13px] font-bold text-tinta dark:text-noche-tinta ml-[4px]">{etiqueta}</Text>
+      <View style={[estilos.caja, resto.multiline && estilos.cajaVarias, { borderColor: borde, backgroundColor: c.fondo }]}>
+        <View className="w-[40px] h-[40px] rounded-[20px] bg-cian-claro dark:bg-noche-cian items-center justify-center" style={error ? { backgroundColor: oscuro ? '#3B1A1E' : '#FEE2E2' } : null}>
           <Ionicons name={icono} size={18} color={error ? colores.peligro : colores.secundario} />
         </View>
         <TextInput
           accessibilityLabel={etiqueta}
-          placeholderTextColor="#94A3B8"
+          placeholderTextColor={c.gris}
           secureTextEntry={secreto && !visible}
           autoCapitalize={secreto ? 'none' : resto.autoCapitalize}
           {...resto}
@@ -44,7 +46,7 @@ export function Campo({ etiqueta, icono, error, secreto, ayuda, derecha, style, 
             setEnfocado(false);
             resto.onBlur?.(e);
           }}
-          style={[estilos.entrada, resto.multiline && estilos.entradaVarias, style]}
+          style={[estilos.entrada, { color: c.tinta }, resto.multiline && estilos.entradaVarias, style]}
         />
         {secreto ? (
           <Pressable
@@ -54,7 +56,7 @@ export function Campo({ etiqueta, icono, error, secreto, ayuda, derecha, style, 
             hitSlop={10}
             className="p-[4px]"
           >
-            <Ionicons name={visible ? 'eye-off-outline' : 'eye-outline'} size={20} color={colores.gris} />
+            <Ionicons name={visible ? 'eye-off-outline' : 'eye-outline'} size={20} color={c.gris} />
           </Pressable>
         ) : null}
         {derecha}
@@ -62,12 +64,12 @@ export function Campo({ etiqueta, icono, error, secreto, ayuda, derecha, style, 
       {error ? (
         <View className="flex-row items-center gap-[4px] ml-[12px]">
           <Ionicons name="alert-circle" size={14} color={colores.peligro} />
-          <Text className="text-peligro text-[12.5px] font-semibold" accessibilityLiveRegion="polite">
+          <Text className="text-peligro dark:text-noche-peligro text-[12.5px] font-semibold" accessibilityLiveRegion="polite">
             {error}
           </Text>
         </View>
       ) : ayuda ? (
-        <Text className="text-gris text-[12px] ml-[12px]">{ayuda}</Text>
+        <Text className="text-gris dark:text-noche-gris text-[12px] ml-[12px]">{ayuda}</Text>
       ) : null}
     </View>
   );

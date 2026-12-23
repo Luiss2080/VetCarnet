@@ -31,8 +31,8 @@ export function Aviso({ icono = 'information-circle-outline', titulo, mensaje, a
         ) : (
           <IconoMarca icono={icono} tamano={64} />
         )}
-        {titulo ? <Text className="mt-[12px] text-[18px] font-extrabold text-tinta text-center">{titulo}</Text> : null}
-        <Text className="mt-[4px] text-[14.5px] text-gris text-center leading-[20px]">{mensaje}</Text>
+        {titulo ? <Text className="mt-[12px] text-[18px] font-extrabold text-tinta dark:text-noche-tinta text-center">{titulo}</Text> : null}
+        <Text className="mt-[4px] text-[14.5px] text-gris dark:text-noche-gris text-center leading-[20px]">{mensaje}</Text>
       </View>
       {accion && onAccion ? <BotonDegradado texto={accion} icono={iconoAccion} onPress={onAccion} className="mt-[20px] self-stretch" /> : null}
     </>

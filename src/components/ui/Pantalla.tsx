@@ -24,7 +24,7 @@ export function Pantalla({ encabezado, children, solape = 32, refreshControl, pi
   const { tablet } = useDisposicion();
   const abajo = conBarraInferior ? 110 + bottom : espacios.xxl + (pie ? 0 : bottom);
   return (
-    <KeyboardAvoidingView className="flex-1 bg-fondo" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView className="flex-1 bg-fondo dark:bg-noche-fondo" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       {encabezado}
       {/* El margen va en una vista envolvente: en web, el ScrollView aplicaba su marginTop
           también al contenido, que quedaba recortado arriba. */}
@@ -40,7 +40,7 @@ export function Pantalla({ encabezado, children, solape = 32, refreshControl, pi
         </ScrollView>
       </View>
       {pie ? (
-        <View className="px-[20px] pt-[12px] bg-white rounded-tl-[24px] rounded-tr-[24px]" style={[estilos.pie, { paddingBottom: bottom + espacios.m }]}>
+        <View className="px-[20px] pt-[12px] bg-white dark:bg-noche-superficie rounded-tl-[24px] rounded-tr-[24px]" style={[estilos.pie, { paddingBottom: bottom + espacios.m }]}>
           <View className="w-full self-center" style={estilos.pieInterior}>{pie}</View>
         </View>
       ) : null}

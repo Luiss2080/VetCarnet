@@ -8,6 +8,7 @@ import { IconoMarca, type VarianteIcono } from './IconoMarca';
 import { useReducirMovimiento } from './movimiento';
 import { Pulsa } from './Pulsa';
 import { Text } from './Texto';
+import { useTema } from '../../ui/tema';
 
 export type OpcionHojaDatos = {
   icono: keyof typeof Ionicons.glyphMap;
@@ -27,25 +28,26 @@ export type OpcionHojaDatos = {
 
 /** Fila de opción con ícono de marca, texto, detalle y flecha. */
 export function OpcionHoja({ icono, texto, detalle, onPress, peligro, imagen, variante, derecha, marcada }: OpcionHojaDatos) {
+  const { c } = useTema();
   const cuerpo = (
     <>
       {peligro ? (
-        <View className="w-[44px] h-[44px] rounded-icono bg-peligro-claro items-center justify-center">
+        <View className="w-[44px] h-[44px] rounded-icono bg-peligro-claro dark:bg-noche-peligro-claro items-center justify-center">
           <Ionicons name={icono} size={22} color={colores.peligro} />
         </View>
       ) : imagen ? (
-        <View className="w-[52px] h-[52px] rounded-icono bg-cian-suave items-center justify-center">
+        <View className="w-[52px] h-[52px] rounded-icono bg-cian-suave dark:bg-noche-suave items-center justify-center">
           <Image source={imagen} style={estilos.imagen} resizeMode="contain" accessibilityIgnoresInvertColors />
         </View>
       ) : (
         <IconoMarca icono={icono} tamano={44} variante={variante} />
       )}
       <View className="flex-1 ml-[12px] mr-[8px]">
-        <Text className="text-[15.5px] font-extrabold text-tinta" style={peligro ? { color: colores.peligro } : undefined} numberOfLines={1}>
+        <Text className="text-[15.5px] font-extrabold text-tinta dark:text-noche-tinta" style={peligro ? { color: colores.peligro } : undefined} numberOfLines={1}>
           {texto}
         </Text>
         {detalle ? (
-          <Text className="text-[13px] text-gris mt-[2px]" numberOfLines={2}>
+          <Text className="text-[13px] text-gris dark:text-noche-gris mt-[2px]" numberOfLines={2}>
             {detalle}
           </Text>
         ) : null}
@@ -53,7 +55,7 @@ export function OpcionHoja({ icono, texto, detalle, onPress, peligro, imagen, va
       {derecha ?? (marcada !== undefined ? (
         <Ionicons name={marcada ? 'checkmark-circle' : 'ellipse-outline'} size={24} color={marcada ? colores.acento : colores.linea} />
       ) : onPress ? (
-        <Ionicons name="chevron-forward" size={20} color={colores.gris} />
+        <Ionicons name="chevron-forward" size={20} color={c.gris} />
       ) : null)}
     </>
   );
@@ -72,7 +74,7 @@ export function OpcionHoja({ icono, texto, detalle, onPress, peligro, imagen, va
 
 /** Separador fino entre opciones dentro de una hoja. */
 export function Separador() {
-  return <View className="h-[1px] bg-linea ml-[56px]" />;
+  return <View className="h-[1px] bg-linea dark:bg-noche-linea ml-[56px]" />;
 }
 
 type PropsBase = {
@@ -115,10 +117,10 @@ export function HojaBase({ visible, titulo, onCerrar, children, textoCerrar = 'C
         </Animated.View>
         <Animated.View
           accessibilityViewIsModal
-          className="w-full max-w-[560px] self-center max-h-[92%] bg-white rounded-tl-[24px] rounded-tr-[24px] px-[20px] pt-[12px]" style={{ paddingBottom: bottom + espacios.l, transform: [{ translateY: y.interpolate({ inputRange: [0, 1], outputRange: [0, 600] }) }] }}
+          className="w-full max-w-[560px] self-center max-h-[92%] bg-white dark:bg-noche-superficie rounded-tl-[24px] rounded-tr-[24px] px-[20px] pt-[12px]" style={{ paddingBottom: bottom + espacios.l, transform: [{ translateY: y.interpolate({ inputRange: [0, 1], outputRange: [0, 600] }) }] }}
         >
-          <View className="self-center w-[44px] h-[5px] rounded-[3px] bg-linea" />
-          <Text accessibilityRole="header" className="text-[18px] font-extrabold text-tinta my-[16px]">
+          <View className="self-center w-[44px] h-[5px] rounded-[3px] bg-linea dark:bg-noche-linea" />
+          <Text accessibilityRole="header" className="text-[18px] font-extrabold text-tinta dark:text-noche-tinta my-[16px]">
             {titulo}
           </Text>
           {children}

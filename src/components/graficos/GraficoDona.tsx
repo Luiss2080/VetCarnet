@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, G } from 'react-native-svg';
 
-import { colores } from '../../ui/tokens';
 import { Punto } from './GraficoBarras';
 import { useProgreso } from './progreso';
 import { Text } from '../ui/Texto';
+import { useTema } from '../../ui/tema';
 
 export type Porcion = { clave: string; etiqueta: string; valor: number; color: string };
 
@@ -13,6 +13,7 @@ type Props = { datos: Porcion[]; tamano?: number; grosor?: number; centro: strin
 /** Dona que se dibuja girando al aparecer, con total en el centro y leyenda al lado. */
 export function GraficoDona({ datos, tamano = 150, grosor = 20, centro, subtitulo, descripcion }: Props) {
   const p = useProgreso(1000, datos.map((d) => d.valor).join(','));
+  const { c: tema } = useTema();
   const r = (tamano - grosor) / 2;
   const c = 2 * Math.PI * r;
   const total = datos.reduce((s, d) => s + d.valor, 0) || 1;
@@ -23,7 +24,7 @@ export function GraficoDona({ datos, tamano = 150, grosor = 20, centro, subtitul
       <View style={{ width: tamano, height: tamano }}>
         <Svg width={tamano} height={tamano} style={{ transform: [{ rotate: '-90deg' }] }}>
           <G>
-            <Circle cx={tamano / 2} cy={tamano / 2} r={r} stroke={colores.fondo} strokeWidth={grosor} fill="none" />
+            <Circle cx={tamano / 2} cy={tamano / 2} r={r} stroke={tema.suave} strokeWidth={grosor} fill="none" />
             {datos.map((d, i) => {
               const largo = (d.valor / total) * c * p;
               const desplazamiento = -inicios[i] * c * p;
@@ -45,15 +46,15 @@ export function GraficoDona({ datos, tamano = 150, grosor = 20, centro, subtitul
           </G>
         </Svg>
         <View className="items-center justify-center" style={StyleSheet.absoluteFill}>
-          <Text className="text-[26px] font-black text-tinta">{centro}</Text>
-          {subtitulo ? <Text className="text-[11.5px] text-gris font-bold">{subtitulo}</Text> : null}
+          <Text className="text-[26px] font-black text-tinta dark:text-noche-tinta">{centro}</Text>
+          {subtitulo ? <Text className="text-[11.5px] text-gris dark:text-noche-gris font-bold">{subtitulo}</Text> : null}
         </View>
       </View>
       <View className="flex-1 min-w-[140px] gap-[8px]">
         {datos.map((d) => (
           <View key={d.clave} className="flex-row items-center justify-between gap-[8px]">
             <Punto color={d.color} texto={d.etiqueta} />
-            <Text className="text-[14px] font-extrabold text-tinta">{d.valor}</Text>
+            <Text className="text-[14px] font-extrabold text-tinta dark:text-noche-tinta">{d.valor}</Text>
           </View>
         ))}
       </View>

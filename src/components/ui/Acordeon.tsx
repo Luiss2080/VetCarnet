@@ -33,7 +33,7 @@ export function Acordeon({ pregunta, respuesta, abierto: controlado, onAlternar 
     <View className="py-[4px]">
       <Pulsa onPress={alternar} accessibilityState={{ expanded: abierto }} accessibilityLabel={pregunta} className="py-[12px]">
         <View className="flex-row items-center gap-[12px]">
-          <Text className="flex-1 text-[15px] font-extrabold text-tinta">{pregunta}</Text>
+          <Text className="flex-1 text-[15px] font-extrabold text-tinta dark:text-noche-tinta">{pregunta}</Text>
           <Animated.View style={{ transform: [{ rotate: giro.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '180deg'] }) }] }}>
             <Ionicons name="chevron-down" size={20} color={colores.secundario} />
           </Animated.View>
@@ -41,7 +41,7 @@ export function Acordeon({ pregunta, respuesta, abierto: controlado, onAlternar 
       </Pulsa>
       {abierto ? (
         <Animated.View style={{ opacity: giro }}>
-          <Text className="text-[14px] text-gris leading-[21px] pb-[12px]">{respuesta}</Text>
+          <Text className="text-[14px] text-gris dark:text-noche-gris leading-[21px] pb-[12px]">{respuesta}</Text>
         </Animated.View>
       ) : null}
     </View>

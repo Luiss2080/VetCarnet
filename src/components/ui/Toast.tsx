@@ -41,7 +41,7 @@ export function Toast({ datos, onCerrar }: { datos: DatosToast | null; onCerrar:
       <Animated.View
         accessibilityLiveRegion="polite"
         accessibilityRole="alert"
-        className="w-full max-w-[560px] flex-row items-center gap-[12px] bg-tinta rounded-boton py-[14px] px-[16px]" style={[estilos.toast, { opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }) }, { scale: v.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1] }) }] }]}
+        className="w-full max-w-[560px] flex-row items-center gap-[12px] bg-tinta dark:bg-noche-suave rounded-boton py-[14px] px-[16px]" style={[estilos.toast, { opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }) }, { scale: v.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1] }) }] }]}
       >
         <Ionicons name={ICONO[tipo]} size={22} color={COLOR[tipo]} />
         <Text className="flex-1 text-white text-[14.5px] font-semibold" numberOfLines={2}>

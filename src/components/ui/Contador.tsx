@@ -3,6 +3,7 @@ import { type StyleProp, type TextStyle } from 'react-native';
 
 import { useReducirMovimiento } from './movimiento';
 import { Text } from './Texto';
+import { useTema } from '../../ui/tema';
 
 type Props = {
   valor: number;
@@ -16,6 +17,7 @@ type Props = {
 /** Número que sube desde el valor anterior hasta el nuevo con una curva suave. Respeta «reducir movimiento». */
 export function Contador({ valor, style, formato = (n) => String(Math.round(n)), duracion = 700, accessibilityLabel }: Props) {
   const reducir = useReducirMovimiento();
+  const { c } = useTema();
   const [mostrado, setMostrado] = useState(0);
   const desde = useRef(0);
 
@@ -39,7 +41,7 @@ export function Contador({ valor, style, formato = (n) => String(Math.round(n)),
   }, [valor, reducir, duracion]);
 
   return (
-    <Text style={style} accessibilityLabel={accessibilityLabel ?? formato(valor)}>
+    <Text style={[{ color: c.tinta }, style]} accessibilityLabel={accessibilityLabel ?? formato(valor)}>
       {formato(reducir ? valor : mostrado)}
     </Text>
   );

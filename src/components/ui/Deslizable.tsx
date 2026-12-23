@@ -59,7 +59,7 @@ export function Deslizable({ children, derecha, izquierda }: Props) {
           <Text className="text-white font-extrabold text-[14px]">{accion.texto}</Text>
         </View>
       ) : null}
-      <Animated.View className="bg-white" style={{ transform: [{ translateX: x }] }} {...pan.panHandlers}>
+      <Animated.View className="bg-white dark:bg-noche-superficie" style={{ transform: [{ translateX: x }] }} {...pan.panHandlers}>
         {children}
       </Animated.View>
     </View>
@@ -71,7 +71,7 @@ export function AccionesFila({ acciones }: { acciones: AccionDeslizar[] }) {
   return (
     <View className="flex-row gap-[4px]">
       {acciones.map((a) => (
-        <Pressable key={a.texto} onPress={a.onPress} accessibilityRole="button" accessibilityLabel={a.texto} hitSlop={6} className="w-[34px] h-[34px] rounded-[17px] items-center justify-center bg-fondo">
+        <Pressable key={a.texto} onPress={a.onPress} accessibilityRole="button" accessibilityLabel={a.texto} hitSlop={6} className="w-[34px] h-[34px] rounded-[17px] items-center justify-center bg-fondo dark:bg-noche-fondo">
           <Ionicons name={a.icono} size={18} color={a.color} />
         </Pressable>
       ))}

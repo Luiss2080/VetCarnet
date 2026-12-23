@@ -52,7 +52,7 @@ export function BarraInferior({ state, navigateToTab, pestanas, central, onCentr
                 accessibilityLabel={p.titulo}
                 className="flex-1 items-center justify-end gap-[2px]"
               >
-                <View className="w-[68px] h-[68px] rounded-[34px] bg-white items-center justify-center -mt-[34px]">
+                <View className="w-[68px] h-[68px] rounded-[34px] bg-white dark:bg-noche-superficie items-center justify-center -mt-[34px]">
                   <LinearGradient colors={degradados.acento as unknown as [string, string]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} className="w-[58px] h-[58px] rounded-[29px] items-center justify-center">
                     <Ionicons name={p.icono} size={30} color={colores.blanco} />
                   </LinearGradient>
