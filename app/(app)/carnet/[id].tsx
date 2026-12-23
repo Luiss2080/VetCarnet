@@ -96,35 +96,35 @@ export default function Carnet() {
     >
       <Aparece>
         <Hoja relleno={0} style={estilos.carnet}>
-          <View style={estilos.franja}>
+          <View className="bg-profundo px-[20px] py-[16px] overflow-hidden">
             <Image source={imagenCarnet.marca} style={estilos.ondas} resizeMode="cover" accessibilityIgnoresInvertColors />
-            <View style={estilos.filaMarca}>
+            <View className="flex-row items-center gap-[12px]">
               <Image source={marca.icono} style={estilos.logo} />
               <View style={{ flex: 1 }}>
-                <Text style={estilos.clinica} numberOfLines={1}>
+                <Text className="text-white text-[18px] font-black" numberOfLines={1}>
                   {clinica.nombre}
                 </Text>
-                <Text style={estilos.clinicaDato} numberOfLines={1}>
+                <Text className="text-[rgba(255,255,255,0.85)] text-[12.5px] mt-[2px]" numberOfLines={1}>
                   {[clinica.telefono && `Tel. ${clinica.telefono}`, clinica.direccion].filter(Boolean).join(' · ') || 'Carnet de vacunación'}
                 </Text>
               </View>
             </View>
           </View>
-          <View style={estilos.cinta} />
+          <View className="h-[5px] bg-acento" />
 
-          <View style={estilos.cuerpo}>
-            <View style={estilos.cabeza}>
+          <View className="p-[20px] gap-[16px]">
+            <View className="flex-row items-center gap-[16px]">
               <Miniatura especie={mascota.especie} tamano={86} />
               <View style={{ flex: 1 }}>
-                <Text style={estilos.etiqueta}>Paciente</Text>
-                <Text style={estilos.nombre}>{mascota.nombre}</Text>
-                <Text style={estilos.gris}>
+                <Text className="text-[11px] text-gris font-extrabold uppercase tracking-[0.5px]">Paciente</Text>
+                <Text className="text-[26px] font-black text-tinta">{mascota.nombre}</Text>
+                <Text className="text-[13.5px] text-gris">
                   {textoEspecie(mascota.especie)}
                   {mascota.raza ? ` · ${mascota.raza}` : ''}
                 </Text>
               </View>
             </View>
-            <View style={estilos.rejilla}>
+            <View className="flex-row flex-wrap bg-fondo rounded-campo py-[4px]">
               {(
                 [
                   ['Sexo', textoSexo(mascota.sexo)],
@@ -135,45 +135,45 @@ export default function Carnet() {
                   ['Teléfono', mascota.telefono || 'Sin dato'],
                 ] as const
               ).map(([e, v]) => (
-                <View key={e} style={estilos.celda}>
-                  <Text style={estilos.etiqueta}>{e}</Text>
-                  <Text style={estilos.valor} numberOfLines={1}>
+                <View key={e} className="w-[50%] px-[12px] py-[8px]">
+                  <Text className="text-[11px] text-gris font-extrabold uppercase tracking-[0.5px]">{e}</Text>
+                  <Text className="text-[14.5px] font-extrabold text-tinta mt-[2px]" numberOfLines={1}>
                     {v}
                   </Text>
                 </View>
               ))}
             </View>
 
-            <Text style={estilos.seccion}>Registro de dosis</Text>
+            <Text className="text-[16px] font-black text-tinta border-l-[4px] pl-[8px]" style={estilos.seccion}>Registro de dosis</Text>
             {vigentes.length === 0 ? (
               <Aviso plano imagen={vacios.carnet} mensaje="Este carnet todavía no tiene dosis aplicadas." />
             ) : (
-              <View style={estilos.tabla}>
-                <View style={[estilos.filaTabla, estilos.encabezadoTabla]}>
-                  <Text style={[estilos.th, { flex: 1.1 }]}>Fecha</Text>
-                  <Text style={[estilos.th, { flex: 2 }]}>Producto · lote</Text>
-                  <Text style={[estilos.th, { flex: 1.4 }]}>Próxima</Text>
+              <View className="rounded-icono overflow-hidden border border-linea">
+                <View className="flex-row items-center py-[9px] px-[10px] gap-[6px] bg-cian-suave">
+                  <Text className="text-[11px] font-extrabold text-profundo uppercase" style={{ flex: 1.1 }}>Fecha</Text>
+                  <Text className="text-[11px] font-extrabold text-profundo uppercase" style={{ flex: 2 }}>Producto · lote</Text>
+                  <Text className="text-[11px] font-extrabold text-profundo uppercase" style={{ flex: 1.4 }}>Próxima</Text>
                 </View>
                 {vigentes.map((d, i) => (
                   <View key={i} style={[estilos.filaTabla, i % 2 ? estilos.par : null]}>
-                    <Text style={[estilos.td, { flex: 1.1 }]}>{fechaCorta(d.fecha)}</Text>
+                    <Text className="text-[13px] text-tinta" style={{ flex: 1.1 }}>{fechaCorta(d.fecha)}</Text>
                     <View style={{ flex: 2 }}>
-                      <Text style={[estilos.td, estilos.fuerte]} numberOfLines={1}>
+                      <Text className="text-[13px] text-tinta font-extrabold" numberOfLines={1}>
                         {d.nombre}
                       </Text>
-                      <Text style={estilos.lote} numberOfLines={1}>
+                      <Text className="text-[11.5px] text-gris" numberOfLines={1}>
                         {d.lote ? `Lote ${d.lote}` : 'Sin lote'}
                       </Text>
                     </View>
                     <View style={{ flex: 1.4, gap: 3 }}>
-                      <Text style={estilos.td}>{d.proxima ? fechaCorta(d.proxima) : '—'}</Text>
+                      <Text className="text-[13px] text-tinta">{d.proxima ? fechaCorta(d.proxima) : '—'}</Text>
                       {d.proxima ? <ChipEstado estado={estadoDosis(d, hoy)} /> : null}
                     </View>
                   </View>
                 ))}
               </View>
             )}
-            <Text style={estilos.emitido}>Emitido el {fechaLarga(hoy)} · VetCarnet</Text>
+            <Text className="text-[12px] text-gris text-center">Emitido el {fechaLarga(hoy)} · VetCarnet</Text>
           </View>
         </Hoja>
       </Aparece>
@@ -183,29 +183,9 @@ export default function Carnet() {
 
 const estilos = StyleSheet.create({
   carnet: { overflow: 'hidden' },
-  franja: { backgroundColor: colores.profundo, paddingHorizontal: espacios.xl, paddingVertical: espacios.l, overflow: 'hidden' },
   ondas: { position: 'absolute', right: -40, top: 0, bottom: 0, width: 300, opacity: 0.9 },
-  filaMarca: { flexDirection: 'row', alignItems: 'center', gap: espacios.m },
   logo: { width: 48, height: 48, borderRadius: 13 },
-  clinica: { color: colores.blanco, fontSize: 18, fontWeight: '900' },
-  clinicaDato: { color: 'rgba(255,255,255,0.85)', fontSize: 12.5, marginTop: 2 },
-  cinta: { height: 5, backgroundColor: colores.acento },
-  cuerpo: { padding: espacios.xl, gap: espacios.l },
-  cabeza: { flexDirection: 'row', alignItems: 'center', gap: espacios.l },
-  etiqueta: { fontSize: 11, color: colores.gris, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.5 },
-  nombre: { fontSize: 26, fontWeight: '900', color: colores.tinta },
-  gris: { fontSize: 13.5, color: colores.gris },
-  rejilla: { flexDirection: 'row', flexWrap: 'wrap', backgroundColor: colores.fondo, borderRadius: 16, paddingVertical: espacios.xs },
-  celda: { width: '50%', paddingHorizontal: espacios.m, paddingVertical: espacios.s },
-  valor: { fontSize: 14.5, fontWeight: '800', color: colores.tinta, marginTop: 2 },
-  seccion: { fontSize: 16, fontWeight: '900', color: colores.tinta, borderLeftWidth: 4, borderLeftColor: colores.acento, paddingLeft: 8 },
-  tabla: { borderRadius: 14, overflow: 'hidden', borderWidth: 1, borderColor: colores.linea },
+  seccion: { borderLeftColor: colores.acento },
   filaTabla: { flexDirection: 'row', alignItems: 'center', paddingVertical: 9, paddingHorizontal: 10, gap: 6 },
-  encabezadoTabla: { backgroundColor: colores.cianSuave },
   par: { backgroundColor: '#F8FAFC' },
-  th: { fontSize: 11, fontWeight: '800', color: colores.profundo, textTransform: 'uppercase' },
-  td: { fontSize: 13, color: colores.tinta },
-  fuerte: { fontWeight: '800' },
-  lote: { fontSize: 11.5, color: colores.gris },
-  emitido: { fontSize: 12, color: colores.gris, textAlign: 'center' },
 });
