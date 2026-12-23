@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { aFecha, fechaLarga, hoyISO, nombreMes } from '../../lib/fechas';
-import { colores, espacios, radios } from '../../ui/tokens';
+import { colores, espacios } from '../../ui/tokens';
 import { BotonContorno, Hoja } from '../ui';
 
 type Props = {
@@ -56,60 +56,60 @@ export function CampoFecha({ etiqueta, valor, onCambiar, icono = 'calendar-outli
 
   const borde = error ? colores.peligro : colores.linea;
   return (
-    <View style={estilos.bloque}>
-      <Text style={estilos.etiqueta}>{etiqueta}</Text>
+    <View className="gap-[6px]">
+      <Text className="text-[13px] font-bold text-tinta ml-[4px]">{etiqueta}</Text>
       <Pressable
         onPress={abrir}
         accessibilityRole="button"
         accessibilityLabel={`${etiqueta}: ${valor ? fechaLarga(valor) : 'sin elegir'}`}
-        style={[estilos.caja, { borderColor: borde }]}
+        className="flex-row items-center bg-fondo rounded-pildora border-[1.5px] pl-[6px] pr-[14px] h-[54px] gap-[10px]" style={{ borderColor: borde }}
       >
-        <View style={[estilos.circulo, error ? { backgroundColor: '#FEE2E2' } : null]}>
+        <View className="w-[40px] h-[40px] rounded-[20px] bg-cian-claro items-center justify-center" style={error ? { backgroundColor: '#FEE2E2' } : null}>
           <Ionicons name={icono} size={18} color={error ? colores.peligro : colores.secundario} />
         </View>
-        <Text style={[estilos.valor, !valor && estilos.placeholder]} numberOfLines={1}>
+        <Text className={`flex-1 text-[15px] ${!valor ? 'text-gris-claro' : 'text-tinta'}`} numberOfLines={1}>
           {valor ? fechaLarga(valor) : placeholder}
         </Text>
-        {valor === hoy ? <Text style={estilos.hoy}>Hoy</Text> : null}
+        {valor === hoy ? <Text className="text-[12px] font-extrabold text-oscuro bg-cian-claro px-[8px] py-[2px] rounded-pildora">Hoy</Text> : null}
         <Ionicons name="chevron-down" size={18} color={colores.gris} />
       </Pressable>
       {error ? (
-        <View style={estilos.filaError}>
+        <View className="flex-row items-center gap-[4px] ml-[12px]">
           <Ionicons name="alert-circle" size={14} color={colores.peligro} />
-          <Text style={estilos.error} accessibilityLiveRegion="polite">
+          <Text className="text-peligro text-[12.5px] font-semibold shrink" accessibilityLiveRegion="polite">
             {error}
           </Text>
         </View>
       ) : ayuda ? (
-        <Text style={estilos.ayuda}>{ayuda}</Text>
+        <Text className="text-gris text-[12px] ml-[12px]">{ayuda}</Text>
       ) : null}
 
       <Modal visible={abierto} transparent animationType="fade" onRequestClose={() => setAbierto(false)}>
-        <Pressable style={estilos.velo} onPress={() => setAbierto(false)} accessibilityLabel="Cerrar calendario">
+        <Pressable className="flex-1 bg-[rgba(15,23,42,0.55)] justify-center p-[20px]" onPress={() => setAbierto(false)} accessibilityLabel="Cerrar calendario">
           <Pressable onPress={() => undefined} accessible={false}>
             <Hoja relleno={espacios.l} style={{ gap: espacios.m }}>
-              <Text style={estilos.tituloModal}>{etiqueta}</Text>
-              <View style={estilos.cabeceraMes}>
-                <Pressable onPress={() => mover(-1)} accessibilityRole="button" accessibilityLabel="Mes anterior" style={estilos.flecha} hitSlop={6}>
+              <Text className="text-[17px] font-extrabold text-tinta">{etiqueta}</Text>
+              <View className="flex-row items-center justify-between">
+                <Pressable onPress={() => mover(-1)} accessibilityRole="button" accessibilityLabel="Mes anterior" className="w-[40px] h-[40px] rounded-[20px] bg-cian-suave items-center justify-center" hitSlop={6}>
                   <Ionicons name="chevron-back" size={20} color={colores.oscuro} />
                 </Pressable>
-                <Text style={estilos.mes}>
+                <Text className="text-[16px] font-extrabold text-profundo">
                   {nombreMes(mes.m).charAt(0).toUpperCase() + nombreMes(mes.m).slice(1)} {mes.a}
                 </Text>
-                <Pressable onPress={() => mover(1)} accessibilityRole="button" accessibilityLabel="Mes siguiente" style={estilos.flecha} hitSlop={6}>
+                <Pressable onPress={() => mover(1)} accessibilityRole="button" accessibilityLabel="Mes siguiente" className="w-[40px] h-[40px] rounded-[20px] bg-cian-suave items-center justify-center" hitSlop={6}>
                   <Ionicons name="chevron-forward" size={20} color={colores.oscuro} />
                 </Pressable>
               </View>
-              <View style={estilos.semana}>
+              <View className="flex-row">
                 {DIAS.map((d, i) => (
-                  <Text key={i} style={estilos.diaSemana}>
+                  <Text key={i} className="flex-1 text-center text-[12px] font-extrabold text-gris">
                     {d}
                   </Text>
                 ))}
               </View>
-              <View style={estilos.rejilla}>
+              <View className="flex-row flex-wrap">
                 {celdas.map((d, i) => {
-                  if (d === null) return <View key={i} style={estilos.celda} />;
+                  if (d === null) return <View key={i} className="aspect-[1] items-center justify-center" style={estilos.celda} />;
                   const f = iso(mes.a, mes.m, d);
                   const elegida = f === valor;
                   const inactiva = !!fuera(f);
@@ -121,16 +121,16 @@ export function CampoFecha({ etiqueta, valor, onCambiar, icono = 'calendar-outli
                       accessibilityRole="button"
                       accessibilityState={{ selected: elegida, disabled: inactiva }}
                       accessibilityLabel={fechaLarga(f)}
-                      style={estilos.celda}
+                      className="aspect-[1] items-center justify-center" style={estilos.celda}
                     >
-                      <View style={[estilos.dia, f === hoy && estilos.diaHoy, elegida && estilos.diaElegido]}>
-                        <Text style={[estilos.textoDia, inactiva && estilos.textoInactivo, elegida && estilos.textoElegido]}>{d}</Text>
+                      <View className={`w-[38px] h-[38px] rounded-[19px] items-center justify-center ${f === hoy ? 'border-[1.5px] border-primario' : ''} ${elegida ? 'bg-secundario border-secundario' : ''}`}>
+                        <Text className={`text-[14.5px] ${inactiva ? 'text-[#CBD5E1]' : 'text-tinta'} ${elegida ? 'text-white font-extrabold' : 'font-semibold'}`}>{d}</Text>
                       </View>
                     </Pressable>
                   );
                 })}
               </View>
-              <View style={estilos.acciones}>
+              <View className="flex-row gap-[8px]">
                 {!fuera(hoy) ? <BotonContorno texto="Hoy" icono="today-outline" onPress={() => elegir(hoy)} style={{ flex: 1 }} /> : null}
                 {opcional && valor ? (
                   <BotonContorno
@@ -154,40 +154,5 @@ export function CampoFecha({ etiqueta, valor, onCambiar, icono = 'calendar-outli
 }
 
 const estilos = StyleSheet.create({
-  bloque: { gap: 6 },
-  etiqueta: { fontSize: 13, fontWeight: '700', color: colores.tinta, marginLeft: 4 },
-  caja: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colores.fondo,
-    borderRadius: radios.pildora,
-    borderWidth: 1.5,
-    paddingLeft: 6,
-    paddingRight: 14,
-    height: 54,
-    gap: 10,
-  },
-  circulo: { width: 40, height: 40, borderRadius: 20, backgroundColor: colores.cianClaro, alignItems: 'center', justifyContent: 'center' },
-  valor: { flex: 1, fontSize: 15, color: colores.tinta },
-  placeholder: { color: '#94A3B8' },
-  hoy: { fontSize: 12, fontWeight: '800', color: colores.oscuro, backgroundColor: colores.cianClaro, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999 },
-  filaError: { flexDirection: 'row', alignItems: 'center', gap: 4, marginLeft: 12 },
-  error: { color: colores.peligro, fontSize: 12.5, fontWeight: '600', flexShrink: 1 },
-  ayuda: { color: colores.gris, fontSize: 12, marginLeft: 12 },
-  velo: { flex: 1, backgroundColor: 'rgba(15,23,42,0.55)', justifyContent: 'center', padding: espacios.xl },
-  tituloModal: { fontSize: 17, fontWeight: '800', color: colores.tinta },
-  cabeceraMes: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  flecha: { width: 40, height: 40, borderRadius: 20, backgroundColor: colores.cianSuave, alignItems: 'center', justifyContent: 'center' },
-  mes: { fontSize: 16, fontWeight: '800', color: colores.profundo },
-  semana: { flexDirection: 'row' },
-  diaSemana: { flex: 1, textAlign: 'center', fontSize: 12, fontWeight: '800', color: colores.gris },
-  rejilla: { flexDirection: 'row', flexWrap: 'wrap' },
-  celda: { width: `${100 / 7}%`, aspectRatio: 1, alignItems: 'center', justifyContent: 'center' },
-  dia: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
-  diaHoy: { borderWidth: 1.5, borderColor: colores.primario },
-  diaElegido: { backgroundColor: colores.secundario, borderColor: colores.secundario },
-  textoDia: { fontSize: 14.5, fontWeight: '600', color: colores.tinta },
-  textoInactivo: { color: '#CBD5E1' },
-  textoElegido: { color: colores.blanco, fontWeight: '800' },
-  acciones: { flexDirection: 'row', gap: espacios.s },
+  celda: { width: `${100 / 7}%` },
 });
