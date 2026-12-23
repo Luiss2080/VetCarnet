@@ -115,7 +115,7 @@ export default function Mascotas() {
       <Aparece>
         <Hoja style={{ gap: espacios.m }}>
           <Buscador valor={busqueda} onCambiar={setBusqueda} placeholder={sesion?.rol === 'tutor' ? 'Buscar por nombre o raza' : 'Buscar por mascota, tutor o teléfono'} />
-          <View style={estilos.filtros} accessibilityRole="radiogroup" accessibilityLabel="Estado del carnet">
+          <View className="flex-row flex-wrap gap-[8px]" accessibilityRole="radiogroup" accessibilityLabel="Estado del carnet">
             {(
               [
                 ['todas', `Todas · ${lista?.length ?? 0}`],
@@ -131,12 +131,12 @@ export default function Mascotas() {
                 onPress={() => setEstado(v)}
                 style={[estilos.filtro, estado === v && (v === 'vencidas' ? estilos.filtroPeligro : estilos.filtroActivo)]}
               >
-                <Text style={[estilos.textoFiltro, estado === v && estilos.textoActivo]}>{t}</Text>
+                <Text className={`text-[13px] font-bold ${estado === v ? 'text-white' : 'text-tinta'}`}>{t}</Text>
               </Pulsa>
             ))}
           </View>
           {presentes.length > 1 ? (
-            <View style={estilos.especies} accessibilityRole="radiogroup" accessibilityLabel="Especie">
+            <View className="flex-row flex-wrap gap-[8px]" accessibilityRole="radiogroup" accessibilityLabel="Especie">
               {presentes.map((e) => {
                 const activa = especie === e.valor;
                 return (
@@ -146,11 +146,11 @@ export default function Mascotas() {
                     accessibilityState={{ selected: activa }}
                     accessibilityLabel={e.plural}
                     onPress={() => setEspecie(activa ? null : e.valor)}
-                    style={[estilos.especie, activa && estilos.especieActiva]}
+                    className={`rounded-pildora border-[1.5px] py-[4px] pl-[4px] pr-[12px] ${activa ? 'border-secundario bg-cian-suave' : 'border-linea bg-white'}`}
                   >
-                    <View style={estilos.interiorEspecie}>
+                    <View className="flex-row items-center gap-[6px]">
                       <Image source={imagenes[e.valor]} style={estilos.imagenEspecie} resizeMode="contain" />
-                      <Text style={[estilos.textoEspecie, activa && { color: colores.oscuro }]}>{e.plural}</Text>
+                      <Text className="text-[13px] font-bold text-tinta" style={activa && { color: colores.oscuro }}>{e.plural}</Text>
                     </View>
                   </Pulsa>
                 );
@@ -229,16 +229,8 @@ export default function Mascotas() {
 }
 
 const estilos = StyleSheet.create({
-  filtros: { flexDirection: 'row', flexWrap: 'wrap', gap: espacios.s },
   filtro: { minHeight: 36, paddingHorizontal: 12, borderRadius: radios.pildora, borderWidth: 1.5, borderColor: colores.linea, justifyContent: 'center', backgroundColor: colores.blanco },
   filtroActivo: { backgroundColor: colores.secundario, borderColor: colores.secundario },
   filtroPeligro: { backgroundColor: colores.peligro, borderColor: colores.peligro },
-  textoFiltro: { fontSize: 13, fontWeight: '700', color: colores.tinta },
-  textoActivo: { color: colores.blanco },
-  especies: { flexDirection: 'row', flexWrap: 'wrap', gap: espacios.s },
-  especie: { borderRadius: radios.pildora, borderWidth: 1.5, borderColor: colores.linea, paddingVertical: 4, paddingLeft: 4, paddingRight: 12, backgroundColor: colores.blanco },
-  especieActiva: { borderColor: colores.secundario, backgroundColor: colores.cianSuave },
-  interiorEspecie: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   imagenEspecie: { width: 30, height: 30 },
-  textoEspecie: { fontSize: 13, fontWeight: '700', color: colores.tinta },
 });
