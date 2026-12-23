@@ -25,8 +25,8 @@
 - **Favoritas**: estrella en la ficha y en la lista, bloque en el inicio y filtro en Mascotas.
 - **Ayuda**: preguntas frecuentes en acordeón por rol, contacto con la clínica y **reclamos** con seguimiento
   en 3 pasos (abierto, en revisión, resuelto); el personal responde desde el detalle.
-- **Perfil** (foto desde galería o cámara, nombre), **Preferencias** (avisos, días del recordatorio, texto
-  grande, reducir animaciones), **Acerca de** con versión, términos y privacidad.
+- **Perfil** (foto desde galería o cámara, nombre), **Preferencias** (avisos, días del recordatorio, tema,
+  tamaño del texto, reducir animaciones), **Acerca de** con versión, términos y privacidad.
 - **Bienvenida guiada** de 3 pasos con imágenes, puntos y «Saltar» (solo la primera vez).
 - **Opciones**: hojas de acciones, deslizar filas, ordenar y filtrar, mantener pulsado en la lista, diálogos
   propios y «Deshacer» en el aviso flotante.
@@ -39,11 +39,21 @@
 - **Migración 3** idempotente (columna `foto`, tablas `avisos`, `favoritos`, `reclamos`) y sin carreras: cola por
   base y `user_version` releído dentro de la transacción.
 
+## Tercera vuelta (auditoría)
+Ver [AUDITORIA.md](AUDITORIA.md): 12 hallazgos arreglados y la tabla de cumplimiento de todos los documentos.
+- **Tema oscuro** real (paleta `noche`, variantes `dark:`, `useTema()`), con Claro / Oscuro / Sistema guardado.
+- **Tamaño del texto** en toda la app: Normal, Grande y Muy grande (`src/components/ui/Texto.tsx`).
+- **Listas largas** por tandas de 40 con «Ver más» (probado con 1.000 mascotas).
+- **Límite de intentos**: 5 errores al entrar o con el código de recuperación → 5 minutos de espera.
+- **Borrar un tutor** quita también sus reclamos, sus avisos y su acceso a la app.
+- **Reclamos de demostración** en los tres estados; flujo completo probado (el tutor escribe, la clínica responde).
+- **Respaldo** probado con un archivo y una base SQLite reales, y en el navegador eligiendo el archivo.
+
 ## Límites honestos
 - Todo vive en el teléfono: el tutor ve su carnet y pide turnos **entrando en el mismo teléfono de la clínica**
   (o con un respaldo restaurado). Sincronizar entre teléfonos requiere un servidor, que no está en este alcance.
 - Falta probar en un teléfono real (avisos, PDF, cámara y compartir); en el navegador de pruebas se reemplazan.
-- Sin tema oscuro ni otros idiomas. Los reclamos y avisos son locales: no llegan a otro teléfono.
+- Solo en español. Los reclamos y avisos son locales: no llegan a otro teléfono.
 
 ## Cómo empezar
 ```bash
