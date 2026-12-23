@@ -1,5 +1,5 @@
 import { usePreventRemove } from 'expo-router';
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useDialogos } from '../components/ui';
 
@@ -10,8 +10,10 @@ import { useDialogos } from '../components/ui';
 export function useAvisoCambios(hayCambios: boolean) {
   const dialogos = useDialogos();
   const desactivar = useRef<() => void>(() => undefined);
+  // Una vez guardado no se vuelve a bloquear, aunque el formulario se re-dibuje antes de salir.
+  const [libre, setLibre] = useState(false);
 
-  const quitarBloqueo = usePreventRemove(hayCambios, ({ repeat }) => {
+  const quitarBloqueo = usePreventRemove(hayCambios && !libre, ({ repeat }) => {
     dialogos
       .confirmar({
         titulo: '¿Salir sin guardar?',
@@ -33,5 +35,10 @@ export function useAvisoCambios(hayCambios: boolean) {
     desactivar.current = quitarBloqueo;
   }, [quitarBloqueo]);
 
-  return { permitirSalida: quitarBloqueo };
+  const permitirSalida = useCallback(() => {
+    setLibre(true);
+    quitarBloqueo();
+  }, [quitarBloqueo]);
+
+  return { permitirSalida };
 }
