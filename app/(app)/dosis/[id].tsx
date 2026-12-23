@@ -104,9 +104,9 @@ export default function DetalleDosis() {
           <View className="flex-row items-center gap-[16px]">
             <Miniatura tipo={d.tipo} tamano={84} />
             <View style={{ flex: 1, gap: 6 }}>
-              <Text className="text-[22px] font-black text-tinta">{d.nombre}</Text>
+              <Text className="text-[22px] font-black text-tinta dark:text-noche-tinta">{d.nombre}</Text>
               <ChipEstado estado={estado} />
-              {pendiente ? <Text className="text-[13.5px] text-gris">{relativo(d.proxima!, hoy)} · {fechaLarga(d.proxima!)}</Text> : null}
+              {pendiente ? <Text className="text-[13.5px] text-gris dark:text-noche-gris">{relativo(d.proxima!, hoy)} · {fechaLarga(d.proxima!)}</Text> : null}
             </View>
           </View>
           <View>

@@ -14,6 +14,7 @@ import { usePermiso, useSesion } from '../../../src/lib/sesion';
 import { vacios } from '../../../src/ui/imagenes';
 import { colores, espacios } from '../../../src/ui/tokens';
 import { Text } from '../../../src/components/ui/Texto';
+import { useTema } from '../../../src/ui/tema';
 
 export default function PantallaTutor() {
   return (
@@ -24,6 +25,7 @@ export default function PantallaTutor() {
 }
 
 function Tutor() {
+  const { c } = useTema();
   const { id } = useLocalSearchParams<{ id: string }>();
   const tutorId = Number(id);
   const db = useSQLiteContext();
@@ -93,22 +95,22 @@ function Tutor() {
           <View className="flex-row items-center gap-[16px]">
             <Avatar nombre={t.nombre} tamano={64} />
             <View style={{ flex: 1 }}>
-              <Text className="text-[22px] font-black text-tinta">{t.nombre}</Text>
-              <Text className="text-[13.5px] text-gris">Tutor/a de la clínica</Text>
+              <Text className="text-[22px] font-black text-tinta dark:text-noche-tinta">{t.nombre}</Text>
+              <Text className="text-[13.5px] text-gris dark:text-noche-gris">Tutor/a de la clínica</Text>
             </View>
           </View>
           <FilaDato etiqueta="Teléfono" valor={t.telefono || 'Sin teléfono'} />
           <FilaDato etiqueta="Dirección" valor={t.direccion || 'Sin dato'} separador={false} />
           {t.telefono ? (
             <View className="flex-row gap-[8px]">
-              <Pressable className="flex-1 h-[46px] rounded-pildora bg-cian-claro flex-row items-center justify-center gap-[6px]" onPress={() => Linking.openURL(`tel:${t.telefono}`)} accessibilityRole="button" accessibilityLabel="Llamar">
-                <Ionicons name="call" size={18} color={colores.oscuro} />
-                <Text className="text-[14.5px] font-extrabold text-oscuro">Llamar</Text>
+              <Pressable className="flex-1 h-[46px] rounded-pildora bg-cian-claro dark:bg-noche-cian flex-row items-center justify-center gap-[6px]" onPress={() => Linking.openURL(`tel:${t.telefono}`)} accessibilityRole="button" accessibilityLabel="Llamar">
+                <Ionicons name="call" size={18} color={c.marca} />
+                <Text className="text-[14.5px] font-extrabold text-oscuro dark:text-noche-marca">Llamar</Text>
               </Pressable>
               {wa ? (
-                <Pressable className="flex-1 h-[46px] rounded-pildora bg-cian-claro flex-row items-center justify-center gap-[6px] bg-[#D1FAE5]" onPress={() => Linking.openURL(wa)} accessibilityRole="button" accessibilityLabel="Escribir por WhatsApp">
+                <Pressable className="flex-1 h-[46px] rounded-pildora bg-cian-claro dark:bg-noche-cian flex-row items-center justify-center gap-[6px] bg-[#D1FAE5] dark:bg-noche-exito" onPress={() => Linking.openURL(wa)} accessibilityRole="button" accessibilityLabel="Escribir por WhatsApp">
                   <Ionicons name="logo-whatsapp" size={18} color={colores.exitoOscuro} />
-                  <Text className="text-[14.5px] font-extrabold text-oscuro" style={{ color: colores.exitoOscuro }}>WhatsApp</Text>
+                  <Text className="text-[14.5px] font-extrabold text-oscuro dark:text-noche-marca" style={{ color: colores.exitoOscuro }}>WhatsApp</Text>
                 </Pressable>
               ) : null}
             </View>

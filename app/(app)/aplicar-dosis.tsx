@@ -22,6 +22,7 @@ import { leerNumero, validarDosis, type Errores, type FormDosis } from '../../sr
 import { tratamientos, vacios } from '../../src/ui/imagenes';
 import { colores, espacios } from '../../src/ui/tokens';
 import { Text } from '../../src/components/ui/Texto';
+import { useTema } from '../../src/ui/tema';
 
 export default function PantallaAplicarDosis() {
   return (
@@ -32,6 +33,7 @@ export default function PantallaAplicarDosis() {
 }
 
 function AplicarDosis() {
+  const { c } = useTema();
   const params = useLocalSearchParams<{ mascota?: string; tipo?: string; id?: string; nombre?: string }>();
   const editando = params.id ? Number(params.id) : null;
   const db = useSQLiteContext();
@@ -169,23 +171,23 @@ function AplicarDosis() {
           <Aparece>
             <Hoja relleno={espacios.xl} style={{ gap: espacios.l }}>
               <TituloSeccion titulo="Paciente" />
-              <View className="border-[1.5px] border-linea rounded-boton px-[8px]" style={errores.mascotaId ? { borderColor: colores.peligro } : null}>
+              <View className="border-[1.5px] border-linea dark:border-noche-linea rounded-boton px-[8px]" style={errores.mascotaId ? { borderColor: colores.peligro } : null}>
                 {mascota ? (
                   <Pressable className="flex-row items-center gap-[12px] py-[12px]" onPress={elegirMascota} accessibilityRole="button" accessibilityLabel={`Mascota: ${mascota.nombre}. Cambiar`}>
                     <Miniatura especie={mascota.especie} tamano={48} />
                     <View style={{ flex: 1 }}>
-                      <Text className="text-[16px] font-extrabold text-tinta">{mascota.nombre}</Text>
-                      <Text className="text-[13.5px] text-gris">
+                      <Text className="text-[16px] font-extrabold text-tinta dark:text-noche-tinta">{mascota.nombre}</Text>
+                      <Text className="text-[13.5px] text-gris dark:text-noche-gris">
                         {textoEspecie(mascota.especie)} · {mascota.tutor}
                       </Text>
                     </View>
-                    <Text className="text-[13.5px] font-extrabold text-oscuro">Cambiar</Text>
+                    <Text className="text-[13.5px] font-extrabold text-oscuro dark:text-noche-marca">Cambiar</Text>
                   </Pressable>
                 ) : (
                   <OpcionHoja icono="paw-outline" texto="Elegir mascota" detalle={`${mascotas.length} en la clínica`} onPress={elegirMascota} />
                 )}
               </View>
-              {errores.mascotaId ? <Text className="text-peligro text-[12.5px] font-semibold ml-[12px] -mt-[8px]">{errores.mascotaId}</Text> : null}
+              {errores.mascotaId ? <Text className="text-peligro dark:text-noche-peligro text-[12.5px] font-semibold ml-[12px] -mt-[8px]">{errores.mascotaId}</Text> : null}
             </Hoja>
           </Aparece>
 
@@ -211,9 +213,9 @@ function AplicarDosis() {
                         onPress={() => setF((p) => ({ ...p, nombre: e.vacuna }))}
                         accessibilityRole="button"
                         accessibilityLabel={`Usar ${e.vacuna}`}
-                        className={`px-[12px] py-[7px] rounded-pildora border ${activa ? 'bg-secundario border-secundario' : 'bg-cian-suave border-borde-cian'}`}
+                        className={`px-[12px] py-[7px] rounded-pildora border ${activa ? 'bg-secundario border-secundario' : 'bg-cian-suave dark:bg-noche-suave border-borde-cian dark:border-noche-borde'}`}
                       >
-                        <Text className="text-[13px] font-bold text-profundo" style={activa && { color: colores.blanco }}>{e.vacuna}</Text>
+                        <Text className="text-[13px] font-bold text-profundo dark:text-noche-marca" style={activa && { color: colores.blanco }}>{e.vacuna}</Text>
                       </Pressable>
                     );
                   })}
@@ -230,15 +232,15 @@ function AplicarDosis() {
             <Hoja relleno={espacios.xl} style={{ gap: espacios.l }}>
               <TituloSeccion titulo="Próxima dosis" subtitulo="Se calcula con el esquema de la especie" />
               {sugerencia ? (
-                <View className="flex-row items-center gap-[8px] bg-cian-suave rounded-icono p-[12px]">
-                  <Ionicons name="calculator" size={20} color={colores.oscuro} />
-                  <Text className="flex-1 text-[13.5px] text-profundo leading-[19px]">
+                <View className="flex-row items-center gap-[8px] bg-cian-suave dark:bg-noche-suave rounded-icono p-[12px]">
+                  <Ionicons name="calculator" size={20} color={c.marca} />
+                  <Text className="flex-1 text-[13.5px] text-profundo dark:text-noche-marca leading-[19px]">
                     Sugerida: <Text className="font-extrabold">{fechaCorta(sugerencia.fecha)}</Text> ({sugerencia.intervalo} días,{' '}
                     {sugerencia.origen === 'esquema' ? 'según el esquema' : 'intervalo típico del tipo'})
                   </Text>
                 </View>
               ) : (
-                <Text className="text-[13.5px] text-gris">Escribe el producto para sugerir la fecha, o elígela a mano.</Text>
+                <Text className="text-[13.5px] text-gris dark:text-noche-gris">Escribe el producto para sugerir la fecha, o elígela a mano.</Text>
               )}
               <CampoFecha
                 etiqueta="Fecha de la próxima dosis"
@@ -254,9 +256,9 @@ function AplicarDosis() {
                 placeholder="Sin refuerzo"
               />
               {cambiada ? (
-                <View className="flex-row items-center gap-[8px] bg-[#FEF3C7] rounded-icono p-[12px]">
+                <View className="flex-row items-center gap-[8px] bg-[#FEF3C7] dark:bg-noche-aviso rounded-icono p-[12px]">
                   <Ionicons name="create" size={18} color={colores.avisoOscuro} />
-                  <Text className="flex-1 text-[13px] text-aviso-oscuro leading-[18px]">El veterinario puede cambiar la fecha sugerida: se usará la que elegiste.</Text>
+                  <Text className="flex-1 text-[13px] text-aviso-oscuro dark:text-noche-aviso-texto leading-[18px]">El veterinario puede cambiar la fecha sugerida: se usará la que elegiste.</Text>
                   <Pressable
                     onPress={() => {
                       setProximaTocada(false);
@@ -264,7 +266,7 @@ function AplicarDosis() {
                     accessibilityRole="button"
                     hitSlop={6}
                   >
-                    <Text className="text-[13.5px] font-extrabold text-oscuro">Usar sugerida</Text>
+                    <Text className="text-[13.5px] font-extrabold text-oscuro dark:text-noche-marca">Usar sugerida</Text>
                   </Pressable>
                 </View>
               ) : null}

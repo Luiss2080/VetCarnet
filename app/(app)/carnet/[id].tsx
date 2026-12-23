@@ -20,10 +20,12 @@ import { enlaceWhatsApp } from '../../../src/lib/mensajes';
 import { volver } from '../../../src/lib/navegacion';
 import { useSesion } from '../../../src/lib/sesion';
 import { carnet as imagenCarnet, marca, vacios } from '../../../src/ui/imagenes';
+import { useTema } from '../../../src/ui/tema';
 import { colores, espacios } from '../../../src/ui/tokens';
 import { Text } from '../../../src/components/ui/Texto';
 
 export default function Carnet() {
+  const { c } = useTema();
   const { id } = useLocalSearchParams<{ id: string }>();
   const db = useSQLiteContext();
   const router = useRouter();
@@ -117,15 +119,15 @@ export default function Carnet() {
             <View className="flex-row items-center gap-[16px]">
               <Miniatura especie={mascota.especie} tamano={86} />
               <View style={{ flex: 1 }}>
-                <Text className="text-[11px] text-gris font-extrabold uppercase tracking-[0.5px]">Paciente</Text>
-                <Text className="text-[26px] font-black text-tinta">{mascota.nombre}</Text>
-                <Text className="text-[13.5px] text-gris">
+                <Text className="text-[11px] text-gris dark:text-noche-gris font-extrabold uppercase tracking-[0.5px]">Paciente</Text>
+                <Text className="text-[26px] font-black text-tinta dark:text-noche-tinta">{mascota.nombre}</Text>
+                <Text className="text-[13.5px] text-gris dark:text-noche-gris">
                   {textoEspecie(mascota.especie)}
                   {mascota.raza ? ` · ${mascota.raza}` : ''}
                 </Text>
               </View>
             </View>
-            <View className="flex-row flex-wrap bg-fondo rounded-campo py-[4px]">
+            <View className="flex-row flex-wrap bg-fondo dark:bg-noche-fondo rounded-campo py-[4px]">
               {(
                 [
                   ['Sexo', textoSexo(mascota.sexo)],
@@ -137,44 +139,44 @@ export default function Carnet() {
                 ] as const
               ).map(([e, v]) => (
                 <View key={e} className="w-[50%] px-[12px] py-[8px]">
-                  <Text className="text-[11px] text-gris font-extrabold uppercase tracking-[0.5px]">{e}</Text>
-                  <Text className="text-[14.5px] font-extrabold text-tinta mt-[2px]" numberOfLines={1}>
+                  <Text className="text-[11px] text-gris dark:text-noche-gris font-extrabold uppercase tracking-[0.5px]">{e}</Text>
+                  <Text className="text-[14.5px] font-extrabold text-tinta dark:text-noche-tinta mt-[2px]" numberOfLines={1}>
                     {v}
                   </Text>
                 </View>
               ))}
             </View>
 
-            <Text className="text-[16px] font-black text-tinta border-l-[4px] pl-[8px]" style={estilos.seccion}>Registro de dosis</Text>
+            <Text className="text-[16px] font-black text-tinta dark:text-noche-tinta border-l-[4px] pl-[8px]" style={estilos.seccion}>Registro de dosis</Text>
             {vigentes.length === 0 ? (
               <Aviso plano imagen={vacios.carnet} mensaje="Este carnet todavía no tiene dosis aplicadas." />
             ) : (
-              <View className="rounded-icono overflow-hidden border border-linea">
-                <View className="flex-row items-center py-[9px] px-[10px] gap-[6px] bg-cian-suave">
-                  <Text className="text-[11px] font-extrabold text-profundo uppercase" style={{ flex: 1.1 }}>Fecha</Text>
-                  <Text className="text-[11px] font-extrabold text-profundo uppercase" style={{ flex: 2 }}>Producto · lote</Text>
-                  <Text className="text-[11px] font-extrabold text-profundo uppercase" style={{ flex: 1.4 }}>Próxima</Text>
+              <View className="rounded-icono overflow-hidden border border-linea dark:border-noche-linea">
+                <View className="flex-row items-center py-[9px] px-[10px] gap-[6px] bg-cian-suave dark:bg-noche-suave">
+                  <Text className="text-[11px] font-extrabold text-profundo dark:text-noche-marca uppercase" style={{ flex: 1.1 }}>Fecha</Text>
+                  <Text className="text-[11px] font-extrabold text-profundo dark:text-noche-marca uppercase" style={{ flex: 2 }}>Producto · lote</Text>
+                  <Text className="text-[11px] font-extrabold text-profundo dark:text-noche-marca uppercase" style={{ flex: 1.4 }}>Próxima</Text>
                 </View>
                 {vigentes.map((d, i) => (
-                  <View key={i} style={[estilos.filaTabla, i % 2 ? estilos.par : null]}>
-                    <Text className="text-[13px] text-tinta" style={{ flex: 1.1 }}>{fechaCorta(d.fecha)}</Text>
+                  <View key={i} style={[estilos.filaTabla, i % 2 ? { backgroundColor: c.suave } : null]}>
+                    <Text className="text-[13px] text-tinta dark:text-noche-tinta" style={{ flex: 1.1 }}>{fechaCorta(d.fecha)}</Text>
                     <View style={{ flex: 2 }}>
-                      <Text className="text-[13px] text-tinta font-extrabold" numberOfLines={1}>
+                      <Text className="text-[13px] text-tinta dark:text-noche-tinta font-extrabold" numberOfLines={1}>
                         {d.nombre}
                       </Text>
-                      <Text className="text-[11.5px] text-gris" numberOfLines={1}>
+                      <Text className="text-[11.5px] text-gris dark:text-noche-gris" numberOfLines={1}>
                         {d.lote ? `Lote ${d.lote}` : 'Sin lote'}
                       </Text>
                     </View>
                     <View style={{ flex: 1.4, gap: 3 }}>
-                      <Text className="text-[13px] text-tinta">{d.proxima ? fechaCorta(d.proxima) : '—'}</Text>
+                      <Text className="text-[13px] text-tinta dark:text-noche-tinta">{d.proxima ? fechaCorta(d.proxima) : '—'}</Text>
                       {d.proxima ? <ChipEstado estado={estadoDosis(d, hoy)} /> : null}
                     </View>
                   </View>
                 ))}
               </View>
             )}
-            <Text className="text-[12px] text-gris text-center">Emitido el {fechaLarga(hoy)} · VetCarnet</Text>
+            <Text className="text-[12px] text-gris dark:text-noche-gris text-center">Emitido el {fechaLarga(hoy)} · VetCarnet</Text>
           </View>
         </Hoja>
       </Aparece>
@@ -188,5 +190,4 @@ const estilos = StyleSheet.create({
   logo: { width: 48, height: 48, borderRadius: 13 },
   seccion: { borderLeftColor: colores.acento },
   filaTabla: { flexDirection: 'row', alignItems: 'center', paddingVertical: 9, paddingHorizontal: 10, gap: 6 },
-  par: { backgroundColor: '#F8FAFC' },
 });

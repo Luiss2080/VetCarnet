@@ -16,6 +16,7 @@ import { leerNumero, validarMascota, type Errores, type FormMascota } from '../.
 import { especies as imagenes } from '../../src/ui/imagenes';
 import { colores, espacios } from '../../src/ui/tokens';
 import { Text } from '../../src/components/ui/Texto';
+import { useTema } from '../../src/ui/tema';
 
 const VACIO: FormMascota = {
   tutorId: '',
@@ -40,6 +41,7 @@ export default function PantallaFormularioMascota() {
 }
 
 function FormularioMascota() {
+  const { c } = useTema();
   const params = useLocalSearchParams<{ id?: string; tutor?: string }>();
   const editando = params.id ? Number(params.id) : null;
   const db = useSQLiteContext();
@@ -183,7 +185,7 @@ function FormularioMascota() {
                 </>
               ) : (
                 <View style={{ gap: 6 }}>
-                  <View className="border-[1.5px] border-linea rounded-boton px-[8px]" style={errores.tutorId ? { borderColor: colores.peligro } : null}>
+                  <View className="border-[1.5px] border-linea dark:border-noche-linea rounded-boton px-[8px]" style={errores.tutorId ? { borderColor: colores.peligro } : null}>
                     <OpcionHoja
                       icono={tutor ? 'person' : 'person-add-outline'}
                       texto={tutor ? tutor.nombre : 'Elegir tutor'}
@@ -191,7 +193,7 @@ function FormularioMascota() {
                       onPress={elegirTutor}
                     />
                   </View>
-                  {errores.tutorId ? <Text className="text-peligro text-[12.5px] font-semibold ml-[12px]">{errores.tutorId}</Text> : null}
+                  {errores.tutorId ? <Text className="text-peligro dark:text-noche-peligro text-[12.5px] font-semibold ml-[12px]">{errores.tutorId}</Text> : null}
                 </View>
               )}
             </Hoja>
@@ -205,9 +207,9 @@ function FormularioMascota() {
                 <Campo etiqueta="Raza" icono="ribbon-outline" placeholder="Mestizo, caniche, siamés…" value={f.raza} onChangeText={set('raza')} error={errores.raza} autoCapitalize="sentences" />
               </FilaCampos>
               {iguales.length > 0 ? (
-                <View className="flex-row gap-[8px] bg-cian-suave rounded-icono p-[12px] border border-borde-cian -mt-[6px]" accessibilityLiveRegion="polite">
-                  <Ionicons name="information-circle" size={18} color={colores.oscuro} />
-                  <Text className="flex-1 text-[13px] text-profundo leading-[18px]">
+                <View className="flex-row gap-[8px] bg-cian-suave dark:bg-noche-suave rounded-icono p-[12px] border border-borde-cian dark:border-noche-borde -mt-[6px]" accessibilityLiveRegion="polite">
+                  <Ionicons name="information-circle" size={18} color={c.marca} />
+                  <Text className="flex-1 text-[13px] text-profundo dark:text-noche-marca leading-[18px]">
                     Dos mascotas pueden llamarse igual. Ya hay {iguales.length === 1 ? 'otra' : `${iguales.length}`} con este nombre:{' '}
                     {iguales.map((x) => `${textoEspecie(x.especie).toLowerCase()} de ${x.tutor}`).join(', ')}.
                   </Text>
@@ -223,7 +225,7 @@ function FormularioMascota() {
               />
               <FilaCampos>
               <View style={{ gap: 6 }}>
-                <Text className="text-[13px] font-bold text-tinta ml-[4px]">Sexo</Text>
+                <Text className="text-[13px] font-bold text-tinta dark:text-noche-tinta ml-[4px]">Sexo</Text>
                 <Chips<Sexo>
                   etiqueta="Sexo"
                   valor={f.sexo as Sexo}

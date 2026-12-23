@@ -20,6 +20,7 @@ import { estadoPermiso, pedirPermiso, reprogramarAvisos, type EstadoPermiso } fr
 import { vacios } from '../../src/ui/imagenes';
 import { colores, espacios } from '../../src/ui/tokens';
 import { Text } from '../../src/components/ui/Texto';
+import { useTema } from '../../src/ui/tema';
 
 type Rango = '7' | '14' | '30';
 
@@ -32,6 +33,7 @@ export default function PantallaRecordatorios() {
 }
 
 function Recordatorios() {
+  const { c } = useTema();
   const db = useSQLiteContext();
   const router = useRouter();
   const dialogos = useDialogos();
@@ -97,10 +99,10 @@ function Recordatorios() {
                   onPress={() => router.push({ pathname: '/dosis/[id]', params: { id: d.id } })}
                   derecha={
                     <View className="items-center gap-[4px]">
-                      <Pressable onPress={() => avisar(d)} accessibilityRole="button" accessibilityLabel={`Avisar a ${d.tutor} por WhatsApp`} className="w-[44px] h-[44px] rounded-[22px] bg-[#D1FAE5] items-center justify-center">
+                      <Pressable onPress={() => avisar(d)} accessibilityRole="button" accessibilityLabel={`Avisar a ${d.tutor} por WhatsApp`} className="w-[44px] h-[44px] rounded-[22px] bg-[#D1FAE5] dark:bg-noche-exito items-center justify-center">
                         <Ionicons name="logo-whatsapp" size={22} color={colores.exitoOscuro} />
                       </Pressable>
-                      <Text className="text-[11px] font-bold text-gris max-w-[70px] text-center">{relativo(d.proxima!, hoy)}</Text>
+                      <Text className="text-[11px] font-bold text-gris dark:text-noche-gris max-w-[70px] text-center">{relativo(d.proxima!, hoy)}</Text>
                     </View>
                   }
                 />
@@ -121,7 +123,7 @@ function Recordatorios() {
     <Pantalla encabezado={<EncabezadoApp titulo="Recordatorios" subtitulo={grupos ? `${total} dosis por avisar` : 'Cargando…'} onAtras={() => volver(router)} />}>
       <Aparece>
         <Hoja style={{ gap: espacios.m }}>
-          <Text className="text-[13px] font-bold text-tinta ml-[4px]">Mostrar próximos</Text>
+          <Text className="text-[13px] font-bold text-tinta dark:text-noche-tinta ml-[4px]">Mostrar próximos</Text>
           <Chips<Rango>
             etiqueta="Rango de días"
             valor={rango}
@@ -133,16 +135,16 @@ function Recordatorios() {
             ]}
           />
           {permiso === 'no-disponible' ? (
-            <View className="flex-row gap-[8px] bg-cian-suave rounded-icono p-[12px] border border-borde-cian">
-              <Ionicons name="phone-portrait-outline" size={18} color={colores.profundo} />
-              <Text className="flex-1 text-[13px] text-profundo leading-[18px]">En el teléfono llega un aviso a las 9:00 del día anterior a cada dosis. Aquí tienes la lista para escribir a los tutores.</Text>
+            <View className="flex-row gap-[8px] bg-cian-suave dark:bg-noche-suave rounded-icono p-[12px] border border-borde-cian dark:border-noche-borde">
+              <Ionicons name="phone-portrait-outline" size={18} color={c.marca} />
+              <Text className="flex-1 text-[13px] text-profundo dark:text-noche-marca leading-[18px]">En el teléfono llega un aviso a las 9:00 del día anterior a cada dosis. Aquí tienes la lista para escribir a los tutores.</Text>
             </View>
           ) : permiso && permiso !== 'concedido' ? (
             <BotonDegradado texto="Activar avisos en este teléfono" icono="notifications-outline" onPress={activarAvisos} />
           ) : permiso === 'concedido' ? (
-            <View className="flex-row gap-[8px] bg-cian-suave rounded-icono p-[12px] border border-borde-cian">
-              <Ionicons name="notifications" size={18} color={colores.profundo} />
-              <Text className="flex-1 text-[13px] text-profundo leading-[18px]">Avisos activos. Aplicar la dosis cancela el aviso.</Text>
+            <View className="flex-row gap-[8px] bg-cian-suave dark:bg-noche-suave rounded-icono p-[12px] border border-borde-cian dark:border-noche-borde">
+              <Ionicons name="notifications" size={18} color={c.marca} />
+              <Text className="flex-1 text-[13px] text-profundo dark:text-noche-marca leading-[18px]">Avisos activos. Aplicar la dosis cancela el aviso.</Text>
             </View>
           ) : null}
         </Hoja>

@@ -25,10 +25,12 @@ import { usePermiso, useSesion } from '../../../src/lib/sesion';
 import { vacios } from '../../../src/ui/imagenes';
 import { colores, espacios } from '../../../src/ui/tokens';
 import { Text } from '../../../src/components/ui/Texto';
+import { useTema } from '../../../src/ui/tema';
 
 type Pestana = 'vacunas' | 'parasitos' | 'visitas' | 'turnos';
 
 export default function DetalleMascota() {
+  const { c } = useTema();
   const { id } = useLocalSearchParams<{ id: string }>();
   const mascotaId = Number(id);
   const db = useSQLiteContext();
@@ -200,7 +202,7 @@ export default function DetalleMascota() {
               ) : null}
             </Pressable>
             <View style={{ flex: 1, gap: 6 }}>
-              <Text className="text-[26px] font-black text-tinta" numberOfLines={1}>
+              <Text className="text-[26px] font-black text-tinta dark:text-noche-tinta" numberOfLines={1}>
                 {m.nombre}
               </Text>
               <View className="flex-row flex-wrap gap-[6px]">
@@ -208,13 +210,13 @@ export default function DetalleMascota() {
                 <Chip tono="neutro" icono={m.sexo === 'hembra' ? 'female' : m.sexo === 'macho' ? 'male' : 'help'} texto={textoSexo(m.sexo)} />
               </View>
               {proxima ? (
-                <Text className="text-[13.5px] text-gris">
-                  Próxima: <Text className="font-extrabold text-tinta">{proxima.nombre}</Text> el {fechaCorta(proxima.proxima)}
+                <Text className="text-[13.5px] text-gris dark:text-noche-gris">
+                  Próxima: <Text className="font-extrabold text-tinta dark:text-noche-tinta">{proxima.nombre}</Text> el {fechaCorta(proxima.proxima)}
                 </Text>
               ) : null}
             </View>
           </View>
-          <View className="flex-row flex-wrap bg-fondo rounded-boton py-[8px]">
+          <View className="flex-row flex-wrap bg-fondo dark:bg-noche-fondo rounded-boton py-[8px]">
             {(
               [
                 ['Edad', edad(m.nacimiento, hoy)],
@@ -224,31 +226,31 @@ export default function DetalleMascota() {
               ] as const
             ).map(([e, v]) => (
               <View key={e} className="w-[50%] py-[8px] px-[16px]">
-                <Text className="text-[12px] text-gris font-bold uppercase tracking-[0.4px]">{e}</Text>
-                <Text className="text-[15.5px] font-extrabold text-tinta mt-[2px]" numberOfLines={1}>
+                <Text className="text-[12px] text-gris dark:text-noche-gris font-bold uppercase tracking-[0.4px]">{e}</Text>
+                <Text className="text-[15.5px] font-extrabold text-tinta dark:text-noche-tinta mt-[2px]" numberOfLines={1}>
                   {v}
                 </Text>
               </View>
             ))}
           </View>
           {personal ? (
-            <View className="flex-row items-center gap-[8px] border-t pt-[16px]" style={estilos.tutor}>
+            <View className="flex-row items-center gap-[8px] border-t pt-[16px]" style={{ borderTopColor: c.linea }}>
               <Pressable
                 style={{ flex: 1 }}
                 accessibilityRole="button"
                 accessibilityLabel={`Ver ficha de ${m.tutor}`}
                 onPress={() => router.push({ pathname: '/tutor/[id]', params: { id: m.dueno_id } })}
               >
-                <Text className="text-[12px] text-gris font-bold uppercase tracking-[0.4px]">Tutor/a</Text>
-                <Text className="text-[15.5px] font-extrabold text-tinta mt-[2px]">{m.tutor}</Text>
-                <Text className="text-[13.5px] text-gris">{m.telefono || 'Sin teléfono'}</Text>
+                <Text className="text-[12px] text-gris dark:text-noche-gris font-bold uppercase tracking-[0.4px]">Tutor/a</Text>
+                <Text className="text-[15.5px] font-extrabold text-tinta dark:text-noche-tinta mt-[2px]">{m.tutor}</Text>
+                <Text className="text-[13.5px] text-gris dark:text-noche-gris">{m.telefono || 'Sin teléfono'}</Text>
               </Pressable>
               {m.telefono ? (
                 <>
-                  <Pressable onPress={() => Linking.openURL(`tel:${m.telefono}`)} accessibilityRole="button" accessibilityLabel={`Llamar a ${m.tutor}`} className="w-[46px] h-[46px] rounded-[23px] bg-cian-claro items-center justify-center">
-                    <Ionicons name="call" size={20} color={colores.oscuro} />
+                  <Pressable onPress={() => Linking.openURL(`tel:${m.telefono}`)} accessibilityRole="button" accessibilityLabel={`Llamar a ${m.tutor}`} className="w-[46px] h-[46px] rounded-[23px] bg-cian-claro dark:bg-noche-cian items-center justify-center">
+                    <Ionicons name="call" size={20} color={c.marca} />
                   </Pressable>
-                  <Pressable onPress={whatsapp} accessibilityRole="button" accessibilityLabel={`Escribir a ${m.tutor} por WhatsApp`} className="w-[46px] h-[46px] rounded-[23px] bg-cian-claro items-center justify-center bg-[#D1FAE5]">
+                  <Pressable onPress={whatsapp} accessibilityRole="button" accessibilityLabel={`Escribir a ${m.tutor} por WhatsApp`} className="w-[46px] h-[46px] rounded-[23px] bg-cian-claro dark:bg-noche-cian items-center justify-center bg-[#D1FAE5] dark:bg-noche-exito">
                     <Ionicons name="logo-whatsapp" size={21} color={colores.exitoOscuro} />
                   </Pressable>
                 </>
@@ -260,9 +262,9 @@ export default function DetalleMascota() {
 
       {iguales.length > 0 ? (
         <Aparece indice={1}>
-          <Hoja relleno={espacios.l} style={estilos.nota}>
-            <Ionicons name="information-circle" size={22} color={colores.oscuro} />
-            <Text className="flex-1 text-[13.5px] text-profundo leading-[19px]">
+          <Hoja relleno={espacios.l} style={[estilos.nota, { backgroundColor: c.suave, borderColor: c.borde }]}>
+            <Ionicons name="information-circle" size={22} color={c.marca} />
+            <Text className="flex-1 text-[13.5px] text-profundo dark:text-noche-marca leading-[19px]">
               Dos mascotas pueden llamarse igual: también está {iguales.map((x) => `${x.nombre} (${textoEspecie(x.especie).toLowerCase()} de ${x.tutor})`).join(', ')}. Revisa el tutor antes de aplicar una dosis.
             </Text>
           </Hoja>
@@ -308,13 +310,13 @@ export default function DetalleMascota() {
                       texto={v.motivo}
                       detalle={[fechaCorta(v.fecha), v.diagnostico, v.tratamiento].filter(Boolean).join(' · ')}
                       onPress={aplica ? () => router.push({ pathname: '/visita-form', params: { mascota: m.id, id: v.id } }) : undefined}
-                      derecha={<Text className="text-[14px] font-extrabold text-tinta">{formatearMonto(v.costo)}</Text>}
+                      derecha={<Text className="text-[14px] font-extrabold text-tinta dark:text-noche-tinta">{formatearMonto(v.costo)}</Text>}
                     />
                   </View>
                 ))}
-                <View className="flex-row justify-between items-center border-t pt-[12px]" style={estilos.total}>
-                  <Text className="text-[13.5px] text-gris">Total en consultas</Text>
-                  <Text className="text-[17px] font-black text-tinta">{formatearMonto(total)}</Text>
+                <View className="flex-row justify-between items-center border-t pt-[12px]" style={{ borderTopColor: c.linea }}>
+                  <Text className="text-[13.5px] text-gris dark:text-noche-gris">Total en consultas</Text>
+                  <Text className="text-[17px] font-black text-tinta dark:text-noche-tinta">{formatearMonto(total)}</Text>
                 </View>
               </>
             )
@@ -358,7 +360,7 @@ export default function DetalleMascota() {
         <Aparece indice={4}>
           <TituloSeccion titulo="Notas" />
           <Hoja relleno={espacios.l} style={{ marginTop: espacios.m }}>
-            <Text className="text-[14.5px] text-tinta leading-[21px]">{m.notas}</Text>
+            <Text className="text-[14.5px] text-tinta dark:text-noche-tinta leading-[21px]">{m.notas}</Text>
           </Hoja>
         </Aparece>
       ) : null}
@@ -373,7 +375,5 @@ export default function DetalleMascota() {
 }
 
 const estilos = StyleSheet.create({
-  tutor: { borderTopColor: colores.linea },
   nota: { flexDirection: 'row', gap: espacios.m, backgroundColor: colores.cianSuave, borderWidth: 1, borderColor: colores.bordeCian },
-  total: { borderTopColor: colores.linea },
 });
