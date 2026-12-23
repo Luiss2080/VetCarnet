@@ -1,21 +1,22 @@
 import { Stack } from 'expo-router';
-import { SQLiteProvider } from 'expo-sqlite';
 import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { DB_NAME, migrarBaseDeDatos } from '../src/db';
-import { NOMBRE, colores } from '../src/theme';
+import { DialogosProvider } from '../src/components/ui';
+import { colores } from '../src/ui/tokens';
 
 export default function RootLayout() {
   return (
-    <SQLiteProvider databaseName={DB_NAME} onInit={migrarBaseDeDatos}>
-      <StatusBar style="light" />
-      <Stack
-        screenOptions={{
-          title: NOMBRE,
-          headerStyle: { backgroundColor: colores.primario },
-          headerTintColor: colores.blanco,
-        }}
-      />
-    </SQLiteProvider>
+    <SafeAreaProvider>
+      <DialogosProvider>
+        <StatusBar style="light" />
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colores.fondo } }}>
+          <Stack.Screen name="(app)" />
+          <Stack.Screen name="login" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="registro" />
+          <Stack.Screen name="recuperar" />
+        </Stack>
+      </DialogosProvider>
+    </SafeAreaProvider>
   );
 }
