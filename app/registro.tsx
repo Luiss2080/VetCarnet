@@ -67,8 +67,8 @@ export default function Registro() {
       </Aparece>
       <Aparece indice={1}>
         <Hoja relleno={espacios.xl} style={estilos.nota}>
-          <Text style={estilos.notaTitulo}>Sin servidor ni suscripciones</Text>
-          <Text style={estilos.notaTexto}>
+          <Text className="text-[15px] font-extrabold text-oscuro">Sin servidor ni suscripciones</Text>
+          <Text className="text-[13.5px] text-profundo leading-[19px]">
             Las fichas, los carnets y los turnos viven en este teléfono. Después puedes poner el nombre de la clínica en Ajustes › Clínica y dar acceso a recepción y a los tutores desde Ajustes › Equipo.
           </Text>
         </Hoja>
@@ -80,6 +80,4 @@ export default function Registro() {
 
 const estilos = StyleSheet.create({
   nota: { backgroundColor: colores.cianSuave, gap: 4 },
-  notaTitulo: { fontSize: 15, fontWeight: '800', color: colores.oscuro },
-  notaTexto: { fontSize: 13.5, color: colores.profundo, lineHeight: 19 },
 });
