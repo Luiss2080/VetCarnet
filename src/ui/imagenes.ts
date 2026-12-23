@@ -35,7 +35,18 @@ export const vacios = {
   equipo: require('../../assets/images/vacios/vacio-equipo.png'),
   error: require('../../assets/images/vacios/vacio-error.png'),
   tutores: require('../../assets/images/vacios/vacio-tutores.png'),
+  notificaciones: require('../../assets/images/vacios/vacio-notificaciones.png'),
+  favoritos: require('../../assets/images/vacios/vacio-favoritos.png'),
+  ayuda: require('../../assets/images/vacios/vacio-ayuda.png'),
 };
+
+/** Bienvenida guiada (900×600, transparente). */
+export const bienvenida = [
+  require('../../assets/images/ilustraciones/onboarding-1.png'),
+  require('../../assets/images/ilustraciones/onboarding-2.png'),
+  require('../../assets/images/ilustraciones/onboarding-3.png'),
+] as const;
+export const proporcionBienvenida = 900 / 600;
 
 /** Catálogo de especies (512×512, transparente). */
 export const especies: Record<Especie, number> = {
