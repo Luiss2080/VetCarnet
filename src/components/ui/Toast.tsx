@@ -3,8 +3,6 @@ import { useEffect, useState } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { ANCHO_HOJA } from '../../ui/responsivo';
-import { colores, espacios } from '../../ui/tokens';
 import { useReducirMovimiento } from './movimiento';
 
 export type DatosToast = { id: number; mensaje: string; tipo?: 'exito' | 'info' | 'error'; accion?: string; onAccion?: () => void };
@@ -37,14 +35,14 @@ export function Toast({ datos, onCerrar }: { datos: DatosToast | null; onCerrar:
   if (!visible) return null;
   const tipo = visible.tipo ?? 'exito';
   return (
-    <View pointerEvents="box-none" style={[estilos.capa, { bottom: bottom + 96 }]}>
+    <View pointerEvents="box-none" className="absolute left-0 right-0 items-center px-[16px] z-[50]" style={{ bottom: bottom + 96 }}>
       <Animated.View
         accessibilityLiveRegion="polite"
         accessibilityRole="alert"
-        style={[estilos.toast, { opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }) }, { scale: v.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1] }) }] }]}
+        className="w-full max-w-[560px] flex-row items-center gap-[12px] bg-tinta rounded-boton py-[14px] px-[16px]" style={[estilos.toast, { opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }) }, { scale: v.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1] }) }] }]}
       >
         <Ionicons name={ICONO[tipo]} size={22} color={COLOR[tipo]} />
-        <Text style={estilos.texto} numberOfLines={2}>
+        <Text className="flex-1 text-white text-[14.5px] font-semibold" numberOfLines={2}>
           {visible.mensaje}
         </Text>
         {visible.accion && visible.onAccion ? (
@@ -56,7 +54,7 @@ export function Toast({ datos, onCerrar }: { datos: DatosToast | null; onCerrar:
               onCerrar();
             }}
           >
-            <Text style={estilos.accion}>{visible.accion}</Text>
+            <Text className="text-[#67E8F9] font-black text-[14.5px]">{visible.accion}</Text>
           </Pressable>
         ) : null}
       </Animated.View>
@@ -65,23 +63,5 @@ export function Toast({ datos, onCerrar }: { datos: DatosToast | null; onCerrar:
 }
 
 const estilos = StyleSheet.create({
-  capa: { position: 'absolute', left: 0, right: 0, alignItems: 'center', paddingHorizontal: espacios.l, zIndex: 50 },
-  toast: {
-    width: '100%',
-    maxWidth: ANCHO_HOJA,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: espacios.m,
-    backgroundColor: colores.tinta,
-    borderRadius: 18,
-    paddingVertical: 14,
-    paddingHorizontal: espacios.l,
-    shadowColor: '#0F172A',
-    shadowOpacity: 0.25,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 10,
-  },
-  texto: { flex: 1, color: colores.blanco, fontSize: 14.5, fontWeight: '600' },
-  accion: { color: '#67E8F9', fontWeight: '900', fontSize: 14.5 },
+  toast: { shadowColor: '#0F172A', shadowOpacity: 0.25, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 10 },
 });
