@@ -16,10 +16,34 @@
 - **Agenda y panel semanal** (HU-05) con totales y carga por día.
 - **Esquemas de dosis** por especie, **datos de la clínica**, **respaldo** JSON/CSV y restauración.
 
+## Segunda pasada (nivel CrucePass)
+- **Avisos dentro de la app** (`notificaciones`): dosis por vencer o vencidas, turnos nuevos o respondidos y
+  reclamos; leídos y sin leer, «Marcar todo», deslizar para ocultar con «Deshacer», contador en la campana del inicio.
+- **Estadísticas** con gráficos SVG animados (anillo de cumplimiento, dona de turnos, barras por especie y por mes),
+  período elegible en una hoja y compartir el resumen.
+- **Historial clínico** con buscador, chips por tipo, orden, agrupado por fecha y compartir.
+- **Favoritas**: estrella en la ficha y en la lista, bloque en el inicio y filtro en Mascotas.
+- **Ayuda**: preguntas frecuentes en acordeón por rol, contacto con la clínica y **reclamos** con seguimiento
+  en 3 pasos (abierto, en revisión, resuelto); el personal responde desde el detalle.
+- **Perfil** (foto desde galería o cámara, nombre), **Preferencias** (avisos, días del recordatorio, texto
+  grande, reducir animaciones), **Acerca de** con versión, términos y privacidad.
+- **Bienvenida guiada** de 3 pasos con imágenes, puntos y «Saltar» (solo la primera vez).
+- **Opciones**: hojas de acciones, deslizar filas, ordenar y filtrar, mantener pulsado en la lista, diálogos
+  propios y «Deshacer» en el aviso flotante.
+- **Animaciones**: entrada escalonada, escala al pulsar, contadores, esqueletos con brillo, resorte en la hoja
+  inferior y en la pestaña activa, gráficos que crecen. Todas respetan «reducir movimiento».
+- **Tableta**: contenido centrado con ancho máximo, rejillas de 2 a 3 columnas, formularios en 2 columnas,
+  hojas y diálogos con ancho máximo y barra inferior centrada (probado a 412×915 y 820×1180).
+- **Estilos con Tailwind** (NativeWind 4): las pantallas y componentes usan `className`; `StyleSheet` queda solo
+  para sombras, transformaciones y valores calculados.
+- **Migración 3** idempotente (columna `foto`, tablas `avisos`, `favoritos`, `reclamos`) y sin carreras: cola por
+  base y `user_version` releído dentro de la transacción.
+
 ## Límites honestos
 - Todo vive en el teléfono: el tutor ve su carnet y pide turnos **entrando en el mismo teléfono de la clínica**
   (o con un respaldo restaurado). Sincronizar entre teléfonos requiere un servidor, que no está en este alcance.
-- Falta probar en un teléfono real (avisos, PDF y compartir); en el navegador de pruebas se reemplazan.
+- Falta probar en un teléfono real (avisos, PDF, cámara y compartir); en el navegador de pruebas se reemplazan.
+- Sin tema oscuro ni otros idiomas. Los reclamos y avisos son locales: no llegan a otro teléfono.
 
 ## Cómo empezar
 ```bash
