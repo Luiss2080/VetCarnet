@@ -19,8 +19,8 @@ type Props<T extends string> = {
 export function SelectorImagen<T extends string>({ etiqueta, opciones, valor, onCambiar, error, tamano = 92 }: Props<T>) {
   return (
     <View style={{ gap: 6 }}>
-      <Text style={estilos.etiqueta}>{etiqueta}</Text>
-      <View style={estilos.rejilla} accessibilityRole="radiogroup" accessibilityLabel={etiqueta}>
+      <Text className="text-[13px] font-bold text-tinta ml-[4px]">{etiqueta}</Text>
+      <View className="flex-row flex-wrap gap-[8px]" accessibilityRole="radiogroup" accessibilityLabel={etiqueta}>
         {opciones.map((o) => {
           const activa = o.valor === valor;
           return (
@@ -32,9 +32,9 @@ export function SelectorImagen<T extends string>({ etiqueta, opciones, valor, on
               onPress={() => onCambiar(o.valor)}
               style={[estilos.opcion, { width: tamano }, activa && estilos.activa, error && !valor ? estilos.conError : null]}
             >
-              <View style={estilos.centro}>
+              <View className="items-center gap-[4px]">
                 <Image source={o.imagen} style={{ width: tamano * 0.62, height: tamano * 0.62 }} resizeMode="contain" />
-                <Text style={[estilos.texto, activa && estilos.textoActivo]} numberOfLines={2}>
+                <Text className={`text-[12px] font-bold text-center ${activa ? 'text-oscuro' : 'text-tinta'}`} numberOfLines={2}>
                   {o.texto}
                 </Text>
               </View>
@@ -42,19 +42,13 @@ export function SelectorImagen<T extends string>({ etiqueta, opciones, valor, on
           );
         })}
       </View>
-      {error ? <Text style={estilos.error}>{error}</Text> : null}
+      {error ? <Text className="text-peligro text-[12.5px] font-semibold ml-[12px]">{error}</Text> : null}
     </View>
   );
 }
 
 const estilos = StyleSheet.create({
-  etiqueta: { fontSize: 13, fontWeight: '700', color: colores.tinta, marginLeft: 4 },
-  rejilla: { flexDirection: 'row', flexWrap: 'wrap', gap: espacios.s },
   opcion: { borderRadius: radios.boton, borderWidth: 1.5, borderColor: colores.linea, backgroundColor: colores.blanco, paddingVertical: espacios.s, paddingHorizontal: 4 },
-  centro: { alignItems: 'center', gap: 4 },
   activa: { borderColor: colores.secundario, backgroundColor: colores.cianSuave },
   conError: { borderColor: '#FECACA' },
-  texto: { fontSize: 12, fontWeight: '700', color: colores.tinta, textAlign: 'center' },
-  textoActivo: { color: colores.oscuro },
-  error: { color: colores.peligro, fontSize: 12.5, fontWeight: '600', marginLeft: 12 },
 });
