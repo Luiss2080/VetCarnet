@@ -16,7 +16,7 @@ export const colores = {
   peligro: '#DC2626',
   fondo: '#F0F9FB',
   tinta: '#0F172A',
-  gris: '#64748B',
+  gris: '#5F6F86',
   linea: '#E2E8F0',
   blanco: '#FFFFFF',
   cianClaro: '#CFFAFE',

@@ -4,7 +4,8 @@
  * @type {import('tailwindcss').Config}
  */
 module.exports = {
-  darkMode: 'class', // el modo oscuro queda fuera; evita errores de NativeWind con el tema del sistema
+  // Tema oscuro por clase: la persona elige Claro / Oscuro / Sistema en Preferencias (colorScheme.set() de NativeWind).
+  darkMode: 'class',
   content: ['./app/**/*.{ts,tsx}', './src/**/*.{ts,tsx}'],
   presets: [require('nativewind/preset')],
   theme: {
@@ -20,11 +21,29 @@ module.exports = {
         peligro: { DEFAULT: '#DC2626', claro: '#FEE2E2' },
         fondo: '#F0F9FB',
         tinta: '#0F172A',
-        gris: { DEFAULT: '#64748B', claro: '#94A3B8' },
+        gris: { DEFAULT: '#5F6F86', claro: '#94A3B8' },
         linea: '#E2E8F0',
         'cian-claro': '#CFFAFE',
         'cian-suave': '#ECFEFF',
         'borde-cian': '#A5F3FC',
+        // Paleta oscura (variantes dark:). Los mismos valores están en src/ui/tema.ts para los estilos en línea.
+        noche: {
+          fondo: '#071A21',
+          superficie: '#0F2731',
+          suave: '#163642',
+          cian: '#1A4452',
+          borde: '#24576A',
+          tinta: '#E6F4F7',
+          gris: '#9DB7C1',
+          linea: '#21424F',
+          marca: '#67E8F9',
+          peligro: '#FCA5A5',
+          'peligro-claro': '#3B1A1E',
+          exito: '#123A30',
+          'exito-texto': '#6EE7B7',
+          aviso: '#3A2E10',
+          'aviso-texto': '#FCD34D',
+        },
       },
       borderRadius: {
         tarjeta: '24px',
