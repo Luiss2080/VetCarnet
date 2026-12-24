@@ -1,47 +1,24 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { useSQLiteContext, type SQLiteDatabase } from 'expo-sqlite';
+import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { Image, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
+import { Image, Pressable, RefreshControl, View } from 'react-native';
 
+import { cargarInicio } from '../../../src/components/inicio/cargarInicio';
+import { estilosInicio as estilos } from '../../../src/components/inicio/estilos';
+import { Pastilla } from '../../../src/components/inicio/Pastilla';
+import { VistaTutor } from '../../../src/components/inicio/VistaTutor';
 import { AccesoRapido, Aparece, Avatar, Aviso, BotonRedondo, Cargando, Contador, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Rejilla, Separador, TituloSeccion, useDialogos } from '../../../src/components/ui';
-import { ChipReserva, FilaDosis, FilaMascota, Miniatura } from '../../../src/components/vet';
-import { datosClinica } from '../../../src/db/ajustes';
-import { contarNoLeidos, destinatarios, sincronizarAvisos } from '../../../src/db/avisos';
-import { idsFavoritos } from '../../../src/db/favoritos';
-import { dosisPendientes, ultimasAplicaciones } from '../../../src/db/dosis';
-import { listarMascotas } from '../../../src/db/mascotas';
-import { contarPendientes, turnosEntre } from '../../../src/db/reservas';
+import { ChipReserva, FilaDosis, FilaMascota } from '../../../src/components/vet';
 import { useDatos } from '../../../src/hooks/useDatos';
 import { useFotoPerfil } from '../../../src/hooks/useFotoPerfil';
-import { preferenciasActuales } from '../../../src/lib/preferencias';
 import { textoFranja } from '../../../src/lib/catalogo';
-import { fechaConDia, fechaCorta, fechaDiaMes, hoyISO, relativo, sumarDias } from '../../../src/lib/fechas';
-import { fechaVigente } from '../../../src/lib/reservas';
+import { fechaConDia, hoyISO, relativo } from '../../../src/lib/fechas';
 import { saludoPorHora } from '../../../src/lib/format';
 import { etiquetaRol } from '../../../src/lib/roles';
-import { cerrarSesion, filtroTutor, useSesion, type Sesion } from '../../../src/lib/sesion';
+import { cerrarSesion, filtroTutor, useSesion } from '../../../src/lib/sesion';
 import { marca, vacios } from '../../../src/ui/imagenes';
 import { colores, espacios } from '../../../src/ui/tokens';
 import { Text } from '../../../src/components/ui/Texto';
-import { useTema } from '../../../src/ui/tema';
-
-async function cargarInicio(db: SQLiteDatabase, filtro: number | null, hoy: string, sesion: Sesion | null) {
-  const para = sesion ? destinatarios(sesion) : [];
-  if (preferenciasActuales().avisosApp) await sincronizarAvisos(db, hoy).catch(() => undefined);
-  const [clinica, mascotas, pendientes, ultimas, turnosHoy, porResponder, proximosTurnos, noLeidos, favoritas] = await Promise.all([
-    datosClinica(db),
-    listarMascotas(db, filtro),
-    dosisPendientes(db, { hasta: sumarDias(hoy, 7), duenoId: filtro }),
-    ultimasAplicaciones(db, 4, filtro),
-    turnosEntre(db, hoy, hoy, filtro),
-    contarPendientes(db, filtro),
-    turnosEntre(db, hoy, sumarDias(hoy, 30), filtro),
-    para.length ? contarNoLeidos(db, para) : Promise.resolve(0),
-    sesion ? idsFavoritos(db, sesion.cuentaId) : Promise.resolve(new Set<number>()),
-  ]);
-  return { clinica, mascotas, pendientes, ultimas, turnosHoy, porResponder, proximosTurnos, noLeidos, favoritas: mascotas.filter((m) => favoritas.has(m.id)) };
-}
 
 export default function Inicio() {
   const db = useSQLiteContext();
@@ -249,122 +226,3 @@ export default function Inicio() {
     </Pantalla>
   );
 }
-
-function Pastilla({ icono, color, etiqueta, valor, onPress }: { icono: keyof typeof Ionicons.glyphMap; color: string; etiqueta: string; valor: number; onPress: () => void }) {
-  const { c } = useTema();
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${etiqueta}: ${valor}`} style={({ pressed }) => [estilos.pildora, { backgroundColor: c.fondo }, pressed && { opacity: 0.8 }]}>
-      <Ionicons name={icono} size={20} color={color} />
-      <View>
-        <Text className="text-[12px] text-gris dark:text-noche-gris">{etiqueta}</Text>
-        <Text className="text-[15px] font-extrabold text-tinta dark:text-noche-tinta">{valor}</Text>
-      </View>
-    </Pressable>
-  );
-}
-
-type Datos = Awaited<ReturnType<typeof cargarInicio>>;
-
-/** Inicio del tutor: sus mascotas, la próxima dosis y sus turnos. */
-function VistaTutor({ datos, hoy }: { datos: Datos; hoy: string }) {
-  const { c } = useTema();
-  const router = useRouter();
-  const proxima = datos.pendientes[0];
-  if (datos.mascotas.length === 0) {
-    return (
-      <Aparece>
-        <Aviso
-          imagen={vacios.mascotas}
-          titulo="Todavía no hay mascotas"
-          mensaje={`Cuando ${datos.clinica.nombre} cargue la ficha de tu mascota, vas a ver aquí su carnet de vacunas.`}
-        />
-      </Aparece>
-    );
-  }
-  return (
-    <>
-      <Aparece>
-        <Hoja acento relleno={espacios.xl} style={{ gap: espacios.m }}>
-          <View className="flex-row items-center gap-[12px]">
-            <Image source={marca.icono} style={estilos.logo} accessibilityIgnoresInvertColors />
-            <View style={{ flex: 1 }}>
-              <Text className="text-[20px] font-black text-tinta dark:text-noche-tinta">Carnet de tus mascotas</Text>
-              <Text className="text-[13.5px] text-gris dark:text-noche-gris">Atendidas en {datos.clinica.nombre}</Text>
-            </View>
-          </View>
-          {proxima ? (
-            <View className="flex-row items-center gap-[12px] bg-cian-suave dark:bg-noche-suave rounded-boton p-[12px] border border-borde-cian dark:border-noche-borde">
-              <Miniatura tipo={proxima.tipo} tamano={56} fondo={c.superficie} />
-              <View style={{ flex: 1 }}>
-                <Text className="text-[12px] font-extrabold text-oscuro dark:text-noche-marca uppercase tracking-[0.4px]">{proxima.proxima! < hoy ? 'Dosis vencida' : 'Próxima dosis'}</Text>
-                <Text className="text-[16px] font-extrabold text-tinta dark:text-noche-tinta" numberOfLines={1}>
-                  {proxima.mascota}: {proxima.nombre}
-                </Text>
-                <Text className="text-[13.5px] text-gris dark:text-noche-gris">
-                  {relativo(proxima.proxima!, hoy)} · {fechaCorta(proxima.proxima)}
-                </Text>
-              </View>
-            </View>
-          ) : (
-            <Text className="text-[13.5px] text-gris dark:text-noche-gris">Todas las vacunas están al día en los próximos 7 días.</Text>
-          )}
-        </Hoja>
-      </Aparece>
-
-      <Aparece indice={1} className="flex-row gap-[12px]">
-        <AccesoRapido icono="calendar-number" titulo="Pedir turno" subtitulo="a la clínica" variante="acento" onPress={() => router.push('/reserva-nueva')} />
-        <AccesoRapido icono="chatbubbles" titulo="Mis turnos" subtitulo={datos.porResponder ? `${datos.porResponder} por responder` : 'y respuestas'} onPress={() => router.push('/reservas')} />
-        <AccesoRapido icono="paw" titulo="Mascotas" subtitulo={`${datos.mascotas.length} con carnet`} variante="oscuro" onPress={() => router.push('/mascotas')} />
-      </Aparece>
-      <Aparece indice={1} className="flex-row gap-[12px]">
-        <AccesoRapido icono="time" titulo="Historial" subtitulo="de vacunas" onPress={() => router.push('/historial')} />
-        <AccesoRapido icono="bar-chart" titulo="Resumen" subtitulo="con gráficos" variante="oscuro" onPress={() => router.push('/estadisticas')} />
-        <AccesoRapido icono="help-buoy" titulo="Ayuda" subtitulo="y reclamos" variante="acento" onPress={() => router.push('/ayuda')} />
-      </Aparece>
-
-      <Aparece indice={2}>
-        <TituloSeccion titulo="Mis mascotas" subtitulo="Toca una para ver su carnet" icono="paw" />
-      </Aparece>
-      <Aparece indice={3}>
-        <Hoja relleno={espacios.m}>
-          {datos.mascotas.map((m, i) => (
-            <View key={m.id}>
-              {i > 0 ? <Separador /> : null}
-              <FilaMascota m={m} conTutor={false} onPress={() => router.push({ pathname: '/mascota/[id]', params: { id: m.id } })} />
-            </View>
-          ))}
-        </Hoja>
-      </Aparece>
-
-      <Aparece indice={4}>
-        <TituloSeccion titulo="Próximos turnos" accion="Ver todos" onAccion={() => router.push('/reservas')} />
-      </Aparece>
-      <Aparece indice={5}>
-        <Hoja relleno={espacios.m}>
-          {datos.proximosTurnos.length === 0 ? (
-            <Aviso plano imagen={vacios.reservas} mensaje="No tienes turnos pedidos. Pide uno con el botón del centro." />
-          ) : (
-            datos.proximosTurnos.slice(0, 4).map((t, i) => (
-              <View key={t.id}>
-                {i > 0 ? <Separador /> : null}
-                <OpcionHoja
-                  icono="calendar"
-                  texto={`${fechaDiaMes(fechaVigente(t))} · ${t.mascota}`}
-                  detalle={textoFranja(t.franja)}
-                  onPress={() => router.push({ pathname: '/reserva/[id]', params: { id: t.id } })}
-                  derecha={<ChipReserva estado={t.estado} />}
-                />
-              </View>
-            ))
-          )}
-        </Hoja>
-      </Aparece>
-    </>
-  );
-}
-
-const estilos = StyleSheet.create({
-  logo: { width: 56, height: 56, borderRadius: 16 },
-  numero: { fontSize: 52, fontWeight: '900', letterSpacing: -1 },
-  pildora: { flexGrow: 1, flexBasis: 90, flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 999, paddingVertical: 9, paddingHorizontal: 12 },
-});
