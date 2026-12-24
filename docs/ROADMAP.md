@@ -9,10 +9,11 @@
 | 1. Completar la base | Hecha: alta, edición, borrado con confirmación, migraciones limpias y pruebas. |
 | 2. Núcleo de la propuesta | Hecha: fichas y carnet (HU-01), calendario de dosis (HU-02) y recordatorios (HU-03). |
 | 3. Diferenciador | Hecha sin servidor: turnos (HU-04) y panel (HU-05) funcionan en el teléfono de la clínica. Falta el servidor para usarlos desde otro teléfono. |
-| 4. Piloto y lanzamiento | Pendiente: datos de ejemplo y respaldo listos; faltan APK, piloto y publicación. |
+| 4. Piloto y lanzamiento | Datos de ejemplo, respaldo (probado con archivo real), íconos y capturas listos. Faltan APK en un teléfono, piloto y publicación (decisiones del usuario). |
 
 Además: avisos dentro de la app, estadísticas, historial, favoritas, ayuda con reclamos, perfil, preferencias,
-bienvenida guiada, diseño para tableta y estilos con Tailwind (ver [ESTADO.md](ESTADO.md)). Falta probar en un teléfono real.
+bienvenida guiada, diseño para tableta, estilos con Tailwind, tema oscuro, tamaño de texto y listas de 1.000 registros
+(ver [ESTADO.md](ESTADO.md) y [AUDITORIA.md](AUDITORIA.md)). Falta probar en un teléfono real.
 
 ## Resumen
 - **Objetivo:** La veterinaria envía recordatorios y el dueño reserva la vacuna desde el carnet.
