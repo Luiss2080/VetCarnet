@@ -6,9 +6,9 @@
 
 | Chip | Usuario | Contraseña | Rol | Qué muestra |
 |---|---|---|---|---|
-| Veterinaria | `veterinaria` | `vet12345` | Veterinario/a titular | Clínica «Veterinaria Huellitas» con 8 tutores, 13 mascotas de 6 especies, dosis vencidas, de hoy y próximas, visitas y turnos en todos los estados. Ve todo. |
+| Veterinaria | `veterinaria` | `vet12345` | Veterinario/a titular | Clínica «Veterinaria Huellitas» con 8 tutores, 13 mascotas de 6 especies, dosis vencidas, de hoy y próximas, visitas, turnos en todos los estados y 4 reclamos (recibidos, en revisión y resuelto). Ve todo. |
 | Recepción | `recepcion` | `recep123` | Recepción | La misma clínica; no ve esquemas, equipo, datos de la clínica ni respaldo, y no borra. |
-| Tutor | `tutor` | `tutor123` | Tutor/a | Carlos Ríos: solo ve a Toby y Michi, su carnet, sus turnos (uno pendiente y una propuesta de otra fecha) y puede pedir turno. |
+| Tutor | `tutor` | `tutor123` | Tutor/a | Carlos Ríos: solo ve a Toby y Michi, su carnet, sus turnos (uno pendiente y una propuesta de otra fecha), sus 3 reclamos y puede pedir turno. |
 | Nueva | `nueva` | `nueva123` | Veterinario/a titular | Clínica vacía: estados vacíos y primer uso. |
 
 Códigos de recuperación (para «¿Olvidaste tu contraseña?»): `veterinaria` → `ANAS-2026`, `nueva` → `PABL-2026`.
