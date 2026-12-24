@@ -2,7 +2,7 @@ import { FontAwesome6, Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Image, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Image, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Aparece, BotonDegradado, Campo, CuentasDemo, Hoja, ImagenAncha, useDialogos, type CuentaDemo } from '../src/components/ui';
@@ -14,7 +14,7 @@ import { cargarPreferencias } from '../src/lib/preferencias';
 import { abrirSesion, recordarCuenta } from '../src/lib/sesion';
 import { cabeceras, marca } from '../src/ui/imagenes';
 import { colores, espacios } from '../src/ui/tokens';
-import { Text } from '../src/components/ui/Texto';
+import { EscalaTexto, Text } from '../src/components/ui/Texto';
 import { useTema } from '../src/ui/tema';
 
 /** Cuentas sembradas en la base local para probar cada rol (docs/CREDENCIALES.md). */
@@ -36,6 +36,8 @@ export default function Login() {
   const router = useRouter();
   const dialogos = useDialogos();
   const { top, bottom } = useSafeAreaInsets();
+  // En celular el letrero de la ilustración queda cerca: la marca se achica un poco para no taparlo.
+  const compacto = useWindowDimensions().width < 600;
   const [usuario, setUsuario] = useState('');
   const [clave, setClave] = useState('');
   const [recordar, setRecordar] = useState(true);
@@ -109,18 +111,21 @@ export default function Login() {
           <View>
             <ImagenAncha source={cabeceras.login} proporcion={cabeceras.proporcionLogin} accessibilityIgnoresInvertColors />
             <View
-              className="absolute left-[20px] max-w-[50%]" style={{ top: top + espacios.xl }}
+              className="absolute left-[20px]" style={{ top: top + espacios.xl, maxWidth: compacto ? 150 : 300 }}
               accessible
               accessibilityRole="header"
               accessibilityLabel="VetCarnet. El carnet de vacunas de tus pacientes, siempre al día"
             >
-              <View className="flex-row items-center gap-[10px]">
-                <Image source={marca.icono} style={estilos.logo} />
-                <Text className="text-[25px] font-black text-profundo dark:text-noche-marca -tracking-[0.5px]">
-                  Vet<Text style={{ color: colores.primario }}>Carnet</Text>
-                </Text>
-              </View>
-              <Text className="mt-[6px] text-[14px] font-bold text-tinta dark:text-noche-tinta leading-[19px]">El carnet de vacunas de tus pacientes, siempre al día</Text>
+              {/* La marca va sobre la ilustración con ancho fijo: no se agranda con «Tamaño del texto» para no taparla. */}
+              <EscalaTexto.Provider value={1}>
+                <View className={`flex-row items-center ${compacto ? 'gap-[8px]' : 'gap-[10px]'}`}>
+                  <Image source={marca.icono} style={[estilos.logo, compacto && estilos.logoCompacto]} />
+                  <Text className={`${compacto ? 'text-[20px]' : 'text-[25px]'} font-black text-profundo dark:text-noche-marca -tracking-[0.5px]`}>
+                    Vet<Text style={{ color: colores.primario }}>Carnet</Text>
+                  </Text>
+                </View>
+                <Text className={`mt-[6px] ${compacto ? 'text-[13px] leading-[17px]' : 'text-[14px] leading-[19px]'} font-bold text-tinta dark:text-noche-tinta`}>El carnet de vacunas de tus pacientes, siempre al día</Text>
+              </EscalaTexto.Provider>
             </View>
           </View>
 
@@ -231,4 +236,5 @@ export default function Login() {
 
 const estilos = StyleSheet.create({
   logo: { width: 46, height: 46, borderRadius: 13 },
+  logoCompacto: { width: 36, height: 36, borderRadius: 10 },
 });
