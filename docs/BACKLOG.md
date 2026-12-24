@@ -30,7 +30,8 @@ Total: **42 tareas**, ~197.5 horas.
 
 > **Estado:** fases 1 a 3 hechas, salvo las tareas de servidor (`F3-T4`, `F3-T10`) y las verificaciones en un
 > teléfono real (`F2-T5`, `F2-T10`, `F2-T15`, `F3-T6`, `F3-T12`). De la fase 4 están hechas `F4-T1` (datos de
-> ejemplo) y `F4-T2` (respaldo y restauración); el resto sigue pendiente.
+> ejemplo, ahora con reclamos), `F4-T2` (respaldo y restauración, probado con archivo real) y `F4-T7` (íconos, textos y
+> capturas); el resto (APK, piloto, release) depende del usuario. Detalle en [AUDITORIA.md](AUDITORIA.md).
 
 ### Fase 1 — Completar la base
 
