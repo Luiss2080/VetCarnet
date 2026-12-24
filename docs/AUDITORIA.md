@@ -124,7 +124,7 @@ precio, publicación).
 
 | Ítem | Estado | Dónde |
 |---|---|---|
-| Unitarias, tipos y datos | hecho | `npm test` (20 suites), `npm run typecheck` |
+| Unitarias, tipos y datos | hecho | `npm test` (19 suites, 92 pruebas), `npm run typecheck` |
 | CB-01 … CB-05 | hecho | base nueva («nueva»), validaciones, persistencia SQLite, total de visitas |
 | CP-01 … CP-05 (a, b, c) | hecho | pruebas de `src/lib/__tests__` y flujos del navegador |
 | CP-0xd Modo avión / sin conexión | hecho (sin red por diseño) / requiere teléfono para modo avión real | |
