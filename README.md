@@ -34,9 +34,11 @@ La veterinaria envía recordatorios y el dueño reserva la vacuna desde el carne
 - Turnos pedidos por el tutor, bandeja de la clínica, agenda y panel semanal.
 - Estadísticas con gráficos animados, historial clínico con filtros, ayuda con reclamos y seguimiento.
 - Roles (veterinario/a, recepción, tutor/a), perfil, preferencias, respaldo JSON/CSV y bienvenida guiada.
+- Tema claro u oscuro (o el del sistema) y tamaño del texto ajustable en toda la app.
+- Listas fluidas con 1.000 registros (tandas de 40 con «Ver más») y límite de intentos al iniciar sesión.
 - Funciona sin internet; se adapta a teléfono y tableta.
 
-Lo que falta está en [ESTADO.md](docs/ESTADO.md) y en el [backlog](docs/BACKLOG.md).
+Lo que falta está en [ESTADO.md](docs/ESTADO.md), en el [backlog](docs/BACKLOG.md) y en la [auditoría](docs/AUDITORIA.md).
 
 ## Stack
 
