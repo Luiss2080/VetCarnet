@@ -14,7 +14,7 @@
 <img src="https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge" alt="Licencia-MIT"/>
 </p>
 
-[💡 Propuesta](#-propuesta) · [🚀 Características](#-características) · [🧰 Stack](#-stack) · [📂 Estructura](#-estructura) · [🔧 Configuración](#-configuración) · [🧪 Pruebas](#-pruebas) · [🤝 Contribuir](#-contribuir) · [📄 Licencia](#-licencia)
+[💡 Propuesta](#-propuesta) · [📱 Capturas](#-capturas) · [🚀 Características](#-características) · [📝 Cómo se usa](#-cómo-se-usa) · [🧰 Stack](#-stack) · [📂 Estructura](#-estructura) · [🔧 Configuración](#-configuración) · [🧪 Pruebas](#-pruebas) · [🤝 Contribuir](#-contribuir) · [📄 Licencia](#-licencia)
 
 </div>
 
@@ -24,7 +24,15 @@
 
 La veterinaria envía recordatorios y el dueño reserva la vacuna desde el carnet.
 
-**Para:** Veterinarias · **Estado:** en desarrollo (base programada, sin probar en teléfono)
+**Para:** Veterinarias · **Estado:** en desarrollo (base programada y ejecutada en versión web, sin probar en teléfono)
+
+## 📱 Capturas
+
+| Inicio | Formulario | Detalle |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/inicio.png" width="240" alt="Lista de registros de VetCarnet"/> | <img src="docs/screenshots/nuevo.png" width="240" alt="Formulario para registrar mascota"/> | <img src="docs/screenshots/detalle.png" width="240" alt="Detalle de un registro de VetCarnet"/> |
+
+Capturas de la app ejecutada en su versión web, a tamaño de teléfono y con datos de ejemplo. En Android o iOS puede verse con pequeñas diferencias.
 
 ## 🚀 Características
 
@@ -33,11 +41,52 @@ La veterinaria envía recordatorios y el dueño reserva la vacuna desde el carne
 - Base de datos local SQLite y validaciones con pruebas.
 
 ### Planificado
-- [ ] Fichas y carnet
+- [ ] Editar y borrar registros
+- [ ] Carnet (la ficha de la mascota ya existe)
 - [ ] Calendario de dosis
 - [ ] Recordatorios
 - [ ] Solicitud de reserva (requiere servidor)
 - [ ] Panel de la clínica (requiere servidor)
+
+## 📝 Cómo se usa
+
+1. En **Inicio**, toca **Registrar mascota** y completa el formulario.
+2. Toca un registro de la lista para volver a abrirlo; al guardar uno nuevo se abre solo.
+3. En el detalle se ve **total en consultas** y se agregan: vacunas, consultas.
+
+### Datos que registra
+
+**Mascota**
+
+| Campo | Tipo | Obligatorio |
+|---|---|---|
+| Dueño | Texto | Sí |
+| Teléfono | Texto | No |
+| Nombre de la mascota | Texto | Sí |
+| Especie | Texto | Sí |
+
+**Vacunas**
+
+| Campo | Tipo | Obligatorio |
+|---|---|---|
+| Vacuna | Texto | Sí |
+| Fecha (AAAA-MM-DD) | Fecha | Usa la de hoy si se deja vacío |
+| Próxima dosis (AAAA-MM-DD) | Fecha | No |
+
+**Consultas**
+
+| Campo | Tipo | Obligatorio |
+|---|---|---|
+| Motivo | Texto | Sí |
+| Tratamiento | Texto | No |
+| Costo (Bs) | Número (puede ser cero) | Sí |
+
+### Reglas que aplica la app
+
+- Al registrar una mascota se crea también su dueño.
+- Cada vacuna puede guardar la fecha de la próxima dosis, pero la app todavía no avisa.
+- El total suma el costo de todas las consultas de la mascota.
+- Los datos se guardan solo en el dispositivo: no hay cuentas, servidor ni copia de seguridad.
 
 ## 🧰 Stack
 
