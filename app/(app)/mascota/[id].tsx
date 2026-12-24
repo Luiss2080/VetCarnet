@@ -2,10 +2,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Linking, Platform, StyleSheet } from 'react-native';
 
-import { AccesoRapido, Aparece, Aviso, BotonContorno, BotonRedondo, Cargando, Chip, Chips, EncabezadoApp, Hoja, OpcionHoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../../../src/components/ui';
-import { ChipEstado, ChipReserva, FilaDosis, Miniatura } from '../../../src/components/vet';
+import { FichaMascota } from '../../../src/components/mascota/FichaMascota';
+import { PestanasCarnet, type Pestana } from '../../../src/components/mascota/PestanasCarnet';
+import { AccesoRapido, Aparece, Aviso, BotonContorno, BotonRedondo, Cargando, EncabezadoApp, Hoja, Pantalla, TituloSeccion, useDialogos } from '../../../src/components/ui';
 import { datosClinica } from '../../../src/db/ajustes';
 import { dosisDeMascota } from '../../../src/db/dosis';
 import { alternarFavorito, esFavorito } from '../../../src/db/favoritos';
@@ -14,10 +15,9 @@ import { reservasDeMascota } from '../../../src/db/reservas';
 import { totalVisitas, visitasDeMascota } from '../../../src/db/visitas';
 import { useDatos } from '../../../src/hooks/useDatos';
 import { estadoCarnet } from '../../../src/lib/carnet';
-import { textoEspecie, textoFranja, textoSexo } from '../../../src/lib/catalogo';
-import { edad, fechaCorta, hoyISO } from '../../../src/lib/fechas';
+import { textoEspecie } from '../../../src/lib/catalogo';
+import { hoyISO } from '../../../src/lib/fechas';
 import { elegirFoto, type OrigenFoto } from '../../../src/lib/foto';
-import { formatearMonto, formatearPeso } from '../../../src/lib/format';
 import { armarMensaje, enlaceWhatsApp } from '../../../src/lib/mensajes';
 import { volver } from '../../../src/lib/navegacion';
 import { esPersonal } from '../../../src/lib/roles';
@@ -27,7 +27,6 @@ import { colores, espacios } from '../../../src/ui/tokens';
 import { Text } from '../../../src/components/ui/Texto';
 import { useTema } from '../../../src/ui/tema';
 
-type Pestana = 'vacunas' | 'parasitos' | 'visitas' | 'turnos';
 
 export default function DetalleMascota() {
   const { c } = useTema();
@@ -170,8 +169,6 @@ export default function DetalleMascota() {
     }
   }
 
-  const lista = pestana === 'vacunas' ? vacunas : parasitos;
-
   return (
     <Pantalla
       solape={36}
@@ -191,73 +188,7 @@ export default function DetalleMascota() {
       }
     >
       <Aparece>
-        <Hoja acento relleno={espacios.xl} style={{ gap: espacios.l }}>
-          <View className="flex-row items-center gap-[16px]">
-            <Pressable onPress={gestiona ? opcionesFoto : undefined} disabled={!gestiona} accessibilityRole="button" accessibilityLabel={gestiona ? `Cambiar foto de ${m.nombre}` : m.nombre}>
-              <Miniatura especie={m.especie} foto={m.foto} tamano={92} />
-              {gestiona ? (
-                <View className="absolute right-0 bottom-0 w-[30px] h-[30px] rounded-[15px] bg-acento items-center justify-center border-[2px] border-white">
-                  <Ionicons name="camera" size={15} color={colores.blanco} />
-                </View>
-              ) : null}
-            </Pressable>
-            <View style={{ flex: 1, gap: 6 }}>
-              <Text className="text-[26px] font-black text-tinta dark:text-noche-tinta" numberOfLines={1}>
-                {m.nombre}
-              </Text>
-              <View className="flex-row flex-wrap gap-[6px]">
-                <ChipEstado estado={estado} texto={estado === 'sin-dosis' ? 'Carnet sin dosis' : undefined} />
-                <Chip tono="neutro" icono={m.sexo === 'hembra' ? 'female' : m.sexo === 'macho' ? 'male' : 'help'} texto={textoSexo(m.sexo)} />
-              </View>
-              {proxima ? (
-                <Text className="text-[13.5px] text-gris dark:text-noche-gris">
-                  Próxima: <Text className="font-extrabold text-tinta dark:text-noche-tinta">{proxima.nombre}</Text> el {fechaCorta(proxima.proxima)}
-                </Text>
-              ) : null}
-            </View>
-          </View>
-          <View className="flex-row flex-wrap bg-fondo dark:bg-noche-fondo rounded-boton py-[8px]">
-            {(
-              [
-                ['Edad', edad(m.nacimiento, hoy)],
-                ['Peso', formatearPeso(m.peso)],
-                ['Color', m.color || 'Sin dato'],
-                ['Nació', m.nacimiento ? fechaCorta(m.nacimiento) : 'Sin dato'],
-              ] as const
-            ).map(([e, v]) => (
-              <View key={e} className="w-[50%] py-[8px] px-[16px]">
-                <Text className="text-[12px] text-gris dark:text-noche-gris font-bold uppercase tracking-[0.4px]">{e}</Text>
-                <Text className="text-[15.5px] font-extrabold text-tinta dark:text-noche-tinta mt-[2px]" numberOfLines={1}>
-                  {v}
-                </Text>
-              </View>
-            ))}
-          </View>
-          {personal ? (
-            <View className="flex-row items-center gap-[8px] border-t pt-[16px]" style={{ borderTopColor: c.linea }}>
-              <Pressable
-                style={{ flex: 1 }}
-                accessibilityRole="button"
-                accessibilityLabel={`Ver ficha de ${m.tutor}`}
-                onPress={() => router.push({ pathname: '/tutor/[id]', params: { id: m.dueno_id } })}
-              >
-                <Text className="text-[12px] text-gris dark:text-noche-gris font-bold uppercase tracking-[0.4px]">Tutor/a</Text>
-                <Text className="text-[15.5px] font-extrabold text-tinta dark:text-noche-tinta mt-[2px]">{m.tutor}</Text>
-                <Text className="text-[13.5px] text-gris dark:text-noche-gris">{m.telefono || 'Sin teléfono'}</Text>
-              </Pressable>
-              {m.telefono ? (
-                <>
-                  <Pressable onPress={() => Linking.openURL(`tel:${m.telefono}`)} accessibilityRole="button" accessibilityLabel={`Llamar a ${m.tutor}`} className="w-[46px] h-[46px] rounded-[23px] bg-cian-claro dark:bg-noche-cian items-center justify-center">
-                    <Ionicons name="call" size={20} color={c.marca} />
-                  </Pressable>
-                  <Pressable onPress={whatsapp} accessibilityRole="button" accessibilityLabel={`Escribir a ${m.tutor} por WhatsApp`} className="w-[46px] h-[46px] rounded-[23px] bg-cian-claro dark:bg-noche-cian items-center justify-center bg-[#D1FAE5] dark:bg-noche-exito">
-                    <Ionicons name="logo-whatsapp" size={21} color={colores.exitoOscuro} />
-                  </Pressable>
-                </>
-              ) : null}
-            </View>
-          ) : null}
-        </Hoja>
+        <FichaMascota m={m} estado={estado} proxima={proxima} hoy={hoy} gestiona={gestiona} personal={personal} onFoto={opcionesFoto} onWhatsapp={whatsapp} />
       </Aparece>
 
       {iguales.length > 0 ? (
@@ -284,76 +215,7 @@ export default function DetalleMascota() {
       </Aparece>
 
       <Aparece indice={3}>
-        <Hoja style={{ gap: espacios.m }}>
-          <Chips<Pestana>
-            etiqueta="Sección del carnet"
-            valor={pestana}
-            onCambiar={setPestana}
-            opciones={[
-              { valor: 'vacunas', texto: `Vacunas · ${vacunas.length}`, icono: 'shield-checkmark' },
-              { valor: 'parasitos', texto: `Desparasitación · ${parasitos.length}`, icono: 'medkit' },
-              { valor: 'visitas', texto: `Visitas · ${visitas.length}`, icono: 'clipboard' },
-              { valor: 'turnos', texto: `Turnos · ${turnos.length}`, icono: 'calendar' },
-            ]}
-          />
-          {pestana === 'visitas' ? (
-            visitas.length === 0 ? (
-              <Aviso plano imagen={vacios.visitas} mensaje="Sin visitas registradas." accion={aplica ? 'Registrar visita' : undefined} onAccion={() => router.push({ pathname: '/visita-form', params: { mascota: m.id } })} />
-            ) : (
-              <>
-                {visitas.map((v, i) => (
-                  <View key={v.id}>
-                    {i > 0 ? <Separador /> : null}
-                    <OpcionHoja
-                      icono="clipboard"
-                      variante="oscuro"
-                      texto={v.motivo}
-                      detalle={[fechaCorta(v.fecha), v.diagnostico, v.tratamiento].filter(Boolean).join(' · ')}
-                      onPress={aplica ? () => router.push({ pathname: '/visita-form', params: { mascota: m.id, id: v.id } }) : undefined}
-                      derecha={<Text className="text-[14px] font-extrabold text-tinta dark:text-noche-tinta">{formatearMonto(v.costo)}</Text>}
-                    />
-                  </View>
-                ))}
-                <View className="flex-row justify-between items-center border-t pt-[12px]" style={{ borderTopColor: c.linea }}>
-                  <Text className="text-[13.5px] text-gris dark:text-noche-gris">Total en consultas</Text>
-                  <Text className="text-[17px] font-black text-tinta dark:text-noche-tinta">{formatearMonto(total)}</Text>
-                </View>
-              </>
-            )
-          ) : pestana === 'turnos' ? (
-            turnos.length === 0 ? (
-              <Aviso plano imagen={vacios.reservas} mensaje="Sin turnos pedidos." accion="Pedir turno" onAccion={() => router.push({ pathname: '/reserva-nueva', params: { mascota: m.id } })} />
-            ) : (
-              turnos.map((t, i) => (
-                <View key={t.id}>
-                  {i > 0 ? <Separador /> : null}
-                  <OpcionHoja
-                    icono="calendar"
-                    texto={fechaCorta(t.estado === 'propuesta' && t.fecha_propuesta ? t.fecha_propuesta : t.fecha)}
-                    detalle={`${textoFranja(t.franja)}${t.motivo ? ` · ${t.motivo}` : ''}`}
-                    onPress={() => router.push({ pathname: '/reserva/[id]', params: { id: t.id } })}
-                    derecha={<ChipReserva estado={t.estado} />}
-                  />
-                </View>
-              ))
-            )
-          ) : lista.length === 0 ? (
-            <Aviso
-              plano
-              imagen={vacios.carnet}
-              mensaje={pestana === 'vacunas' ? 'Todavía no tiene vacunas en el carnet.' : 'Todavía no tiene desparasitaciones.'}
-              accion={aplica ? 'Aplicar la primera' : undefined}
-              onAccion={() => router.push({ pathname: '/aplicar-dosis', params: { mascota: m.id, tipo: pestana === 'vacunas' ? 'vacuna' : 'interna' } })}
-            />
-          ) : (
-            lista.map((d, i) => (
-              <View key={d.id}>
-                {i > 0 ? <Separador /> : null}
-                <FilaDosis d={d} onPress={() => router.push({ pathname: '/dosis/[id]', params: { id: d.id } })} />
-              </View>
-            ))
-          )}
-        </Hoja>
+        <PestanasCarnet mascotaId={m.id} pestana={pestana} onCambiar={setPestana} vacunas={vacunas} parasitos={parasitos} visitas={visitas} total={total} turnos={turnos} aplica={aplica} />
       </Aparece>
 
       {m.notas ? (
