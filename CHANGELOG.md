@@ -4,6 +4,18 @@ Todos los cambios notables de este proyecto se documentan aquí. El formato sigu
 
 ## [Sin publicar]
 
+### Tercera vuelta (auditoría, ver docs/AUDITORIA.md)
+- Agregado: tema oscuro con Claro / Oscuro / Sistema en Preferencias.
+- Agregado: tamaño del texto Normal, Grande o Muy grande en toda la app.
+- Agregado: listas por tandas de 40 con «Ver más» (fluidas con 1.000 registros).
+- Agregado: límite de 5 intentos al iniciar sesión y con el código de recuperación.
+- Agregado: reclamos de demostración en los tres estados.
+- Cambiado: borrar un tutor borra también sus reclamos, sus avisos y su acceso a la app.
+- Cambiado: para resolver un reclamo hay que escribir la respuesta.
+- Corregido: el detalle del reclamo mostraba «no encontrado» mientras cargaba.
+- Corregido: contraste del texto gris (4,8:1 sobre el fondo).
+- Pruebas: respaldo con archivo y SQLite reales, intentos, tandas, tema, escala del texto, datos demo y borrado de tutor.
+
 ### Agregado
 - Diseño estilo CrucePass en cian: cabeceras ilustradas, hojas blancas, botones con degradado, diálogos propios,
   estados vacíos ilustrados y animaciones que respetan «reducir movimiento».
