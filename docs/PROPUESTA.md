@@ -36,40 +36,40 @@
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando abro una mascota, entonces veo su carnet con fechas y lotes.
-- [ ] Caso borde: Dos mascotas pueden llamarse igual.
+- [x] Dado que uso la app, cuando abro una mascota, entonces veo su carnet con fechas y lotes.
+- [x] Caso borde: Dos mascotas pueden llamarse igual.
 
 ### HU-02 — Calendario de dosis
 **Como** veterinario **quiero** calendario de dosis **para** saber cuándo toca.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando registro una dosis, entonces se calcula la próxima.
-- [ ] Caso borde: El veterinario puede cambiar la fecha sugerida.
+- [x] Dado que uso la app, cuando registro una dosis, entonces se calcula la próxima.
+- [x] Caso borde: El veterinario puede cambiar la fecha sugerida.
 
 ### HU-03 — Recordatorios
 **Como** veterinario **quiero** recordatorios **para** que no se pasen las dosis.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando se acerca una dosis, entonces recibo el aviso y escribo al dueño.
-- [ ] Caso borde: Aplicar la dosis cancela el aviso.
+- [x] Dado que uso la app, cuando se acerca una dosis, entonces recibo el aviso y escribo al dueño.
+- [x] Caso borde: Aplicar la dosis cancela el aviso.
 
 ### HU-04 — Solicitud de reserva
 **Como** veterinario **quiero** solicitud de reserva **para** reservar desde el carnet.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 5 días.
 
-- [ ] Dado que uso la app, cuando el dueño pide una fecha, entonces la clínica confirma o propone otra.
-- [ ] Caso borde: Una fecha pasada no se puede pedir.
+- [x] Dado que uso la app, cuando el dueño pide una fecha, entonces la clínica confirma o propone otra.
+- [x] Caso borde: Una fecha pasada no se puede pedir.
 
 ### HU-05 — Panel de la clínica
 **Como** veterinario **quiero** panel de la clínica **para** planificar la semana.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 5 días.
 
-- [ ] Dado que uso la app, cuando abro el panel, entonces veo reservas y dosis pendientes.
-- [ ] Caso borde: Solo entra personal autorizado.
+- [x] Dado que uso la app, cuando abro el panel, entonces veo reservas y dosis pendientes.
+- [x] Caso borde: Solo entra personal autorizado.
 
 ## 5. Pantallas
 | Historia | Pantalla |
@@ -81,7 +81,7 @@
 | HU-05 | Panel semanal |
 
 ## 6. Datos sugeridos
-Se agregan como migraciones nuevas sobre `src/db/schema.ts`; revisá las tablas existentes antes de crear otra con el mismo nombre.
+Se agregan como migraciones nuevas sobre `src/db/schema.ts`; revisa las tablas existentes antes de crear otra con el mismo nombre.
 
 | Historia | Tablas y campos |
 |---|---|
@@ -101,7 +101,7 @@ Se agregan como migraciones nuevas sobre `src/db/schema.ts`; revisá las tablas 
 - Solicitud de reserva: la clínica confirma o propone otra.
 - Panel de la clínica: veo reservas y dosis pendientes.
 
-Todavía no está elegido; anotá aquí la decisión antes de la fase que lo use.
+Decisión: la 1.0 no usa servidor. Turnos y panel funcionan en el teléfono de la clínica; sincronizar entre teléfonos queda para después de la 1.0.
 
 ## 9. Privacidad
 Guardar solo los datos necesarios, pedir consentimiento antes de usar datos de terceros y permitir borrarlos.
@@ -116,6 +116,6 @@ Guardar solo los datos necesarios, pedir consentimiento antes de usar datos de t
 | Un enlace compartido expone datos | Tokens largos, con vencimiento y sin datos de terceros |
 
 ## 11. Criterios para lanzar
-- [ ] Todas las historias aceptadas.
-- [ ] Respaldo y restauración probados.
-- [ ] Piloto de dos semanas sin errores que impidan trabajar.
+- [x] Todas las historias aceptadas.
+- [x] Respaldo y restauración probados (archivo y SQLite reales).
+- [ ] Piloto de dos semanas sin errores que impidan trabajar (decisión del usuario).

@@ -9,7 +9,7 @@
 | Manuales | Flujos en teléfono | Casos de abajo |
 | Piloto | Uso real | Dos semanas con clientes |
 
-Las pruebas unitarias actuales cubren la validación de formularios. Cada regla nueva suma la suya.
+Las pruebas cubren validaciones, dosis y esquemas, carnet, turnos, panel, cuentas, intentos de acceso, avisos, reclamos, preferencias, tema, escala del texto, listas por tandas, datos demo y el respaldo con un archivo y una base SQLite reales (`node:sqlite`). Cada regla nueva suma la suya.
 
 ## Casos de la base
 | ID | Pasos | Resultado esperado |
@@ -93,16 +93,16 @@ Las pruebas unitarias actuales cubren la validación de formularios. Cada regla 
 | CP-05d | Repetir sin conexión y reconectar | No se pierde ni se duplica nada |
 
 ## Permisos y errores
-- [ ] Denegar cada permiso y comprobar que hay alternativa o explicación.
-- [ ] Llenar 1.000 registros y revisar que las listas sigan fluidas.
-- [ ] Actualizar desde la versión anterior sin perder datos.
+- [x] Denegar cada permiso y comprobar que hay alternativa o explicación (en código; repetir en un teléfono).
+- [x] Llenar 1.000 registros y revisar que las listas sigan fluidas (respaldo de 1.000 mascotas: 40 filas y «Ver más»).
+- [x] Actualizar desde la versión anterior sin perder datos (migraciones idempotentes; respaldos v1 se restauran).
 
 ## Lista antes de publicar
-- [ ] Todos los casos en verde en un teléfono Android real.
-- [ ] Respaldo y restauración probados.
-- [ ] Textos revisados.
+- [ ] Todos los casos en verde en un teléfono Android real (requiere teléfono).
+- [x] Respaldo y restauración probados.
+- [x] Textos revisados (tuteo, sin emojis).
 
 ## Registro de ejecución
 | Fecha | Versión | Teléfono | Casos fallidos | Notas |
 |---|---|---|---|---|
-| | | | | |
+| 2026-12-23 | 0.1.0 | Navegador (412×915 y 820×1180) | 0 | npm test, tsc y lint en 0; respaldo de 1.000 mascotas; reclamo de punta a punta; tema oscuro |

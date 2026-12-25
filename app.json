@@ -5,21 +5,44 @@
     "scheme": "vetcarnet",
     "version": "0.1.0",
     "orientation": "portrait",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.luiss2080.vetcarnet"
     },
     "android": {
-      "package": "com.luiss2080.vetcarnet"
+      "package": "com.luiss2080.vetcarnet",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/marca/adaptive-icon.png",
+        "backgroundColor": "#0891B2"
+      }
     },
     "plugins": [
       "expo-router",
-      "expo-notifications"
+      [
+        "expo-notifications",
+        {
+          "color": "#06B6D4"
+        }
+      ],
+      "expo-sqlite",
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "icon": "./assets/images/marca/app-icon.png",
+    "splash": {
+      "image": "./assets/images/marca/splash.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#164E63"
+    },
+    "web": {
+      "favicon": "./assets/images/marca/favicon.png",
+      "name": "VetCarnet",
+      "themeColor": "#164E63",
+      "backgroundColor": "#F0F9FB"
     }
   }
 }

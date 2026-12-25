@@ -14,50 +14,53 @@
 <img src="https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge" alt="Licencia-MIT"/>
 </p>
 
-[💡 Propuesta](#-propuesta) · [🚀 Características](#-características) · [🧰 Stack](#-stack) · [📂 Estructura](#-estructura) · [🔧 Configuración](#-configuración) · [🧪 Pruebas](#-pruebas) · [🤝 Contribuir](#-contribuir) · [📄 Licencia](#-licencia)
+[Propuesta](#propuesta) · [Características](#características) · [Stack](#stack) · [Estructura](#estructura) · [Configuración](#configuración) · [Pruebas](#pruebas) · [Contribuir](#contribuir) · [Licencia](#licencia)
 
 </div>
 
 ---
 
-## 💡 Propuesta
+## Propuesta
 
 La veterinaria envía recordatorios y el dueño reserva la vacuna desde el carnet.
 
-**Para:** Veterinarias · **Estado:** en desarrollo (base programada, sin probar en teléfono)
+**Para:** Veterinarias · **Estado:** app completa sin internet; falta probar en un teléfono real · [Estado](docs/ESTADO.md) · [Cuentas de prueba](docs/CREDENCIALES.md)
 
-## 🚀 Características
+## Características
 
-### Ya programado
-- Lista y alta, pantalla de detalle y formularios: mascotas con vacunas, consultas y total en consultas.
-- Base de datos local SQLite y validaciones con pruebas.
+- Mascotas y tutores con foto, especie ilustrada, favoritas y estado del carnet (al día, por vencer, vencida).
+- Carnet de vacunas y desparasitaciones con próxima dosis sugerida por esquema; carnet en PDF y por WhatsApp.
+- Recordatorios con plantilla de WhatsApp y avisos locales; avisos dentro de la app con contador.
+- Turnos pedidos por el tutor, bandeja de la clínica, agenda y panel semanal.
+- Estadísticas con gráficos animados, historial clínico con filtros, ayuda con reclamos y seguimiento.
+- Roles (veterinario/a, recepción, tutor/a), perfil, preferencias, respaldo JSON/CSV y bienvenida guiada.
+- Tema claro u oscuro (o el del sistema) y tamaño del texto ajustable en toda la app.
+- Listas fluidas con 1.000 registros (tandas de 40 con «Ver más») y límite de intentos al iniciar sesión.
+- Funciona sin internet; se adapta a teléfono y tableta.
 
-### Planificado
-- [ ] Fichas y carnet
-- [ ] Calendario de dosis
-- [ ] Recordatorios
-- [ ] Solicitud de reserva (requiere servidor)
-- [ ] Panel de la clínica (requiere servidor)
+Lo que falta está en [ESTADO.md](docs/ESTADO.md), en el [backlog](docs/BACKLOG.md) y en la [auditoría](docs/AUDITORIA.md).
 
-## 🧰 Stack
+## Stack
 
 | Capa | Tecnología |
 |---|---|
-| App | React Native + Expo (TypeScript) |
+| App | React Native + Expo SDK 58 (TypeScript) |
+| Estilos | NativeWind 4 (Tailwind CSS) |
+| Gráficos | react-native-svg |
 | Navegación | Expo Router |
 | Datos | SQLite local (expo-sqlite) |
 | Pruebas | Jest |
 
-## 🗺️ Roadmap
+## Roadmap
 
 1. Completar la base (4 días)
 2. Núcleo de la propuesta (7 días)
 3. Diferenciador (10 días)
 4. Piloto y lanzamiento (12 días)
 
-📋 [Propuesta](docs/PROPUESTA.md) · [Especificación base](docs/SPEC.md) · [Plan](docs/PLAN.md) · [Planning](docs/PLANNING.md) · [Roadmap](docs/ROADMAP.md) · [Backlog](docs/BACKLOG.md) · [Estado del código](docs/ESTADO.md)
+[Propuesta](docs/PROPUESTA.md) · [Especificación base](docs/SPEC.md) · [Plan](docs/PLAN.md) · [Planning](docs/PLANNING.md) · [Roadmap](docs/ROADMAP.md) · [Backlog](docs/BACKLOG.md) · [Estado del código](docs/ESTADO.md)
 
-## 📂 Estructura
+## Estructura
 
 ```
 VetCarnet/
@@ -67,7 +70,7 @@ VetCarnet/
 └── .github/    # CI y plantillas
 ```
 
-## 🔧 Configuración
+## Configuración
 
 Requisitos: Node.js 20+ y Expo Go o un emulador.
 
@@ -75,21 +78,23 @@ Requisitos: Node.js 20+ y Expo Go o un emulador.
 git clone https://github.com/Luiss2080/VetCarnet.git
 cd VetCarnet
 npm install
-npx expo start
+npx expo start      # Expo Go
+npm run web         # navegador en http://localhost:8087
 ```
 
-## 🧪 Pruebas
+## Pruebas
 
 ```bash
 npm test
 npx tsc --noEmit
+npm run lint
 ```
 
-## 🤝 Contribuir
+## Contribuir
 
-Leé la [guía de contribución](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). Seguridad: [SECURITY.md](SECURITY.md). Ayuda: [SUPPORT.md](SUPPORT.md).
+Lee la [guía de contribución](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). Seguridad: [SECURITY.md](SECURITY.md). Ayuda: [SUPPORT.md](SUPPORT.md).
 
-## 📄 Licencia
+## Licencia
 
 Licencia MIT. Ver [LICENSE](LICENSE).
 
