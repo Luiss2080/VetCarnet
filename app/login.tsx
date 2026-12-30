@@ -16,6 +16,7 @@ import { cabeceras, marca } from '../src/ui/imagenes';
 import { colores, espacios } from '../src/ui/tokens';
 import { EscalaTexto, Text } from '../src/components/ui/Texto';
 import { useTema } from '../src/ui/tema';
+import { MODO_DEMO } from '../src/modoDemo';
 
 /** Cuentas sembradas en la base local para probar cada rol (docs/CREDENCIALES.md). */
 const CUENTAS_DEMO: CuentaDemo[] = [
@@ -63,7 +64,7 @@ export default function Login() {
     if (e.usuario || e.clave) return;
     setEntrando(true);
     try {
-      if (__DEV__) await sembrarCuentasDemo();
+      if (MODO_DEMO) await sembrarCuentasDemo();
       const previos = await intentosDe(usuario);
       const espera = esperaRestante(previos, Date.now());
       if (espera > 0) {

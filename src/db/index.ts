@@ -4,6 +4,7 @@ import { idsCuentasDemo } from './cuentas';
 import { BASE_DEMO_CON_DATOS, sembrarDatosDemo, sembrarReclamosDemo } from './demo';
 import { sembrarEsquemasBase } from './esquemas';
 import { MIGRACIONES } from './schema';
+import { MODO_DEMO } from '../modoDemo';
 
 /** Migraciones en curso por archivo: si se pide dos veces a la vez, la segunda espera a la primera. */
 const enCurso = new Map<string, Promise<void>>();
@@ -27,8 +28,8 @@ async function migrar(db: SQLiteDatabase): Promise<void> {
 
   // Toda clínica nueva empieza con los esquemas sugeridos (se pueden editar o borrar).
   await sembrarEsquemasBase(db);
-  // Datos de demostración solo en la base de la clínica demo y solo en desarrollo.
-  if (__DEV__ && db.databasePath?.endsWith(BASE_DEMO_CON_DATOS)) {
+  // Datos de demostración solo en la base de la clínica demo y solo en modo demostración.
+  if (MODO_DEMO && db.databasePath?.endsWith(BASE_DEMO_CON_DATOS)) {
     await sembrarDatosDemo(db);
     await sembrarReclamosDemo(db, await idsCuentasDemo().catch(() => ({ tutor: null, recepcion: null })));
   }
