@@ -9,6 +9,7 @@
   <img src="https://img.shields.io/badge/NativeWind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="NativeWind 4" />
   <img src="https://img.shields.io/badge/SQLite-local-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite local" />
   <img src="https://img.shields.io/github/actions/workflow/status/Luiss2080/VetCarnet/ci.yml?branch=main&style=for-the-badge&label=CI" alt="Estado de CI" />
+  <img src="https://img.shields.io/badge/tests-92%20pasan-339933?style=for-the-badge&logo=jest&logoColor=white" alt="92 pruebas con Jest, todas en verde" />
   <img src="https://img.shields.io/badge/licencia-MIT-green?style=for-the-badge" alt="licencia MIT" />
   <img src="https://img.shields.io/github/last-commit/Luiss2080/VetCarnet?style=for-the-badge&color=0ea5e9" alt="Último commit" />
   <p>
@@ -27,22 +28,25 @@
 
 ## 🎬 Vista rápida
 
-Capturas reales de la app en el navegador, a tamaño de celular, con datos de ejemplo ficticios.
+<p align="center">
+  <img src="docs/screenshots/app-inicio.png" width="85%" alt="Inicio de la clínica Veterinaria Huellitas en pantalla ancha: saludo a la veterinaria, cifras de dosis vencidas, de los próximos 7 días y turnos, y accesos a aplicar vacuna, mascota, avisos, turnos, panel, tutores, estadísticas, historial y ayuda" />
+</p>
 
-<table>
- <tr>
-  <td align="center" valign="top"><img src="docs/screenshots/app-acceso.png" width="240" alt="Inicio de sesión"><br><sub>Inicio de sesión</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/app-inicio.png" width="240" alt="Inicio de la clínica"><br><sub>Inicio de la clínica</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/app-mascotas.png" width="240" alt="Mascotas"><br><sub>Mascotas</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/app-mascota.png" width="240" alt="Ficha de la mascota"><br><sub>Ficha de la mascota</sub></td>
- </tr>
- <tr>
-  <td align="center" valign="top"><img src="docs/screenshots/app-agenda.png" width="240" alt="Agenda de turnos"><br><sub>Agenda de turnos</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/app-recordatorios.png" width="240" alt="Recordatorios"><br><sub>Recordatorios</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/app-estadisticas.png" width="240" alt="Estadísticas"><br><sub>Estadísticas</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/app-panel.png" width="240" alt="Panel semanal"><br><sub>Panel semanal</sub></td>
- </tr>
-</table>
+<sub>Capturas reales de la versión web de la app (Chromium headless, datos de la demo local; la vista rápida a 1440×900 y el resto a 390×844 con escala 2).</sub>
+
+| Mascotas con filtros | Ficha de la mascota |
+|---|---|
+| <p align="center"><img src="docs/screenshots/app-mascotas.png" width="300" alt="Lista de 13 mascotas con buscador, filtros por estado del carnet y por especie, y el estado de cada carnet"></p> | <p align="center"><img src="docs/screenshots/app-mascota.png" width="300" alt="Ficha de Luna, perra caniche, con carnet al día, edad, peso, datos del tutor y accesos para aplicar dosis, carnet en PDF y visita"></p> |
+| **Agenda de turnos** | **Recordatorios de dosis** |
+| <p align="center"><img src="docs/screenshots/app-agenda.png" width="300" alt="Agenda semanal con turnos, dosis que vencen, aviso de dosis vencidas y el turno confirmado del día"></p> | <p align="center"><img src="docs/screenshots/app-recordatorios.png" width="300" alt="Recordatorios con dosis vencidas por tutor y botón de WhatsApp para avisar"></p> |
+| **Estadísticas** | **Panel semanal** |
+| <p align="center"><img src="docs/screenshots/app-estadisticas.png" width="300" alt="Estadísticas de la clínica con cifras, cumplimiento de dosis en porcentaje y turnos por estado"></p> | <p align="center"><img src="docs/screenshots/app-panel.png" width="300" alt="Panel semanal con turnos, dosis que vencen, vencidas sin aplicar y carga por día en barras"></p> |
+
+**Acceso y vista del tutor (390×844)**
+
+| Inicio de sesión | Inicio del tutor | Carnet de la mascota |
+|---|---|---|
+| <img src="docs/screenshots/movil-acceso.png" width="260" alt="Inicio de sesión con usuario y contraseña, fila de acceso rápido de prueba por rol y redes sociales"> | <img src="docs/screenshots/movil-tutor.png" width="260" alt="Inicio del tutor con su dosis vencida, accesos para pedir turno, ver turnos, mascotas, historial y ayuda"> | <img src="docs/screenshots/movil-carnet.png" width="260" alt="Carnet de Toby con datos, estado vencido, acciones de carnet en PDF y turno, y lista de vacunas"> |
 
 ```text
 Tutor y mascota → carnet de vacunas → próxima dosis → recordatorio
@@ -116,6 +120,14 @@ VetCarnet/
 
 Cuentas de prueba (solo en desarrollo): [docs/CREDENCIALES.md](docs/CREDENCIALES.md).
 
+## ⚙️ Variables de entorno
+
+Solo una, opcional (ver [.env.example](.env.example)):
+
+| Variable | Uso |
+|---|---|
+| `EXPO_PUBLIC_DEMO` | Con valor `1` activa las cuentas y datos de demostración en una exportación web o en el APK; en desarrollo ya están activos. |
+
 ## 🧪 Pruebas
 
 ```bash
@@ -123,6 +135,8 @@ npm test
 npx tsc --noEmit
 npm run lint
 ```
+
+Última ejecución: Jest con **92 pruebas en 19 suites, todas en verde**; `tsc --noEmit` y `npm run lint` sin errores.
 
 ## 🔒 Seguridad
 
